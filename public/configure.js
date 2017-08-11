@@ -10,8 +10,7 @@
 
 window.urls = {
   "../entities/Account": "entities/Account",
-  "../particles/CreateAccounts": "http://localhost/arcs-playground/particles/CreateAccounts",
-  "../particles/ShowAccounts": "http://localhost/arcs-playground/particles/ShowAccounts"
+  "../particles/ShowAccounts": "http://massive-okra.glitch.me/particles/ShowAccounts"
 };
 
 window.db = {
@@ -36,18 +35,7 @@ window.db = {
 
 window.recipes = [
 {
-  //name: "Create shortlist with [product, ...]",
   particles: [{
-    name: "CreateAccounts",
-    constrain: {
-      "newList": "list"
-    }
-  },{
-    name: "SaveList",
-    constrain: {
-      "list": "list"
-    }
-  },{
     name: "ShowAccounts",
     constrain: {
       "list": "list"
