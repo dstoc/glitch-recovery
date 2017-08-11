@@ -10,7 +10,7 @@
 
 window.urls = {
   "../entities/Account": "entities/Account",
-  "../particles/ShowAccounts": "https://massive-okra.glitch.me/particles/ShowAccounts"
+  "../particles/ShowAccounts": "particles/ShowAccounts"
 };
 
 window.db = {

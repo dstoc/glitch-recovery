@@ -12,12 +12,12 @@ defineParticle(({DomParticle}) => {
 
   let template = `
 <div show-products>
-  <div style="padding: 6px;">Found <span>{{count}}</span> item(s).</div>
+  <div style="padding: 6px;">Found <span>{{count}}</span> account(s).</div>
   <hr>
   <x-list items="{{items}}">
     <template>
       <div style="padding: 6px; border-bottom: 1px dotted silver;">
-        <span>{{name}}</span>: <span>{{balance}}</span>
+        <span>{{name}}</span>: $<span>{{balance}}</span>
       </div>
     </template>
   </x-list>
