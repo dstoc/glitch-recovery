@@ -8,24 +8,8 @@
  * http://polymer.github.io/PATENTS.txt
  */
 
-window.urls = {
-};
-
 window.db = {
-  views: {
-  },
   model: {
-    Product: [
-      {
-        name: "Minecraft Book",
-        category: "Books",
-        seller: "denile.com",
-        price: "$14.50",
-        shipDays: 7,
-        image: "assets/products/book.png"
-      }
-    ]
-    /*
     Account: [
       {
         name: "Fred's Bank",
@@ -36,6 +20,5 @@ window.db = {
         balance: "9876.54"
       }
     ]
-  */
   }
 };

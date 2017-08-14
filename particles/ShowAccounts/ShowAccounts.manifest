@@ -11,14 +11,4 @@ import '../../entities/Account.manifest'
 particle ShowAccounts in 'ShowAccounts.js'
   ShowAccounts(in [Account] list)
   consume root
-    provide action
-      view list
-    provide preamble
-    provide annotation
-      view list
-    provide annotation2
-      view list
-    provide annotation3
-      view list
-    provide postamble
   description `Show ${list}`
