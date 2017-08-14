@@ -9,3 +9,8 @@ import 'particles/ShowAccounts/ShowAccounts.manifest'
 
 recipe
    ShowAccounts
+   
+import 'https://sjmiles.github.io/arcs-cdn/v0.01/particles/ShowProducts/ShowProducts.manifest'
+
+recipe
+   ShowProducts

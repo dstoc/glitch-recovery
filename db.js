@@ -19,6 +19,16 @@ window.db = {
         name: "Savings and Koan",
         balance: "9876.54"
       }
+    ],
+    Product: [
+      {
+        name: "Minecraft Book",
+        category: "Books",
+        seller: "denile.com",
+        price: "$14.50",
+        shipDays: 7,
+        image: "assets/products/book.png"
+      }
     ]
   }
 };
