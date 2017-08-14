@@ -9,17 +9,22 @@
  */
 
 window.urls = {
-  //"../entities/Account": "entities/Account",
-  //"../particles/ShowAccounts": "particles/ShowAccounts"
 };
 
 window.db = {
-  entities: [
-    //'Account'
-  ],
   views: {
   },
   model: {
+    Product: [
+      {
+        name: "Minecraft Book",
+        category: "Books",
+        seller: "denile.com",
+        price: "$14.50",
+        shipDays: 7,
+        image: "assets/products/book.png"
+      }
+    ]
     /*
     Account: [
       {
@@ -31,19 +36,6 @@ window.db = {
         balance: "9876.54"
       }
     ]
-      */
+  */
   }
 };
-
-window.recipes = [
-  /*
-{
-  particles: [{
-    name: "ShowAccounts",
-    constrain: {
-      "list": "list"
-    }
-  }]
-}
-*/
-];

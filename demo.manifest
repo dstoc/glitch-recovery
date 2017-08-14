@@ -7,6 +7,5 @@
 
 import 'https://sjmiles.github.io/arcs-cdn/v0.01/particles/ShowProducts/ShowProducts.manifest'
 
-# Create shortlist with [product, ...]
 recipe
    ShowProducts
