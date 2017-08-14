@@ -9,17 +9,18 @@
  */
 
 window.urls = {
-  "../entities/Account": "entities/Account",
-  "../particles/ShowAccounts": "particles/ShowAccounts"
+  //"../entities/Account": "entities/Account",
+  //"../particles/ShowAccounts": "particles/ShowAccounts"
 };
 
 window.db = {
   entities: [
-    'Account'
+    //'Account'
   ],
   views: {
   },
   model: {
+    /*
     Account: [
       {
         name: "Fred's Bank",
@@ -30,10 +31,12 @@ window.db = {
         balance: "9876.54"
       }
     ]
+      */
   }
 };
 
 window.recipes = [
+  /*
 {
   particles: [{
     name: "ShowAccounts",
@@ -42,4 +45,5 @@ window.recipes = [
     }
   }]
 }
+*/
 ];
