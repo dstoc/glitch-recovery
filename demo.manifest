@@ -5,7 +5,7 @@
 # subject to an additional IP rights grant found at
 # http://polymer.github.io/PATENTS.txt
 
-import 'https://sjmiles.github.io/arcs-cdn/v0.01/particles/ShowProducts/ShowProducts.manifest'
+import 'particles/ShowAccounts/ShowAccounts.manifest'
 
 recipe
-   ShowProducts
+   ShowAccounts
