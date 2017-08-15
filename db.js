@@ -14,6 +14,11 @@ window.db = {
       {
         message: "Hello; World"
       }
+    ],
+    Person: [
+      {
+        name: "Fred"
+      }
     ]
   }
 };

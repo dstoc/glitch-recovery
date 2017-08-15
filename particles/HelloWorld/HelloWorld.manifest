@@ -11,6 +11,10 @@ import '../../entities/Message.manifest'
 particle Greet in 'Greet.js'
   Greet(in [Message] message)
   consume root
+    provide customgreeting
   description `Hello`
 
-particle 
+particle PersonalGreet in 'PersonalGreet.js'
+  PersonalGreet(in [Person person)
+  consume customgreeting
+  description: `Greetings ${person}`
