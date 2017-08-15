@@ -14,7 +14,9 @@ particle Greet in 'Greet.js'
     provide customgreeting
   description `Hello`
 
+import 'https://sjmiles.github.io/arcs-cdn/v0.01/entities/Person.manifest'
+
 particle PersonalGreet in 'PersonalGreet.js'
-  PersonalGreet(in Person person)
+  PersonalGreet(in [Person] person)
   consume customgreeting
-  description: `Greetings ${person}`
+  description `Greetings ${person}`

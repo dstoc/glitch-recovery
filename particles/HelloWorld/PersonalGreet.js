@@ -49,8 +49,8 @@ defineParticle(({ DomParticle }) => {
     // Greet.js) we skip that step and render the name from the props
     // directly to keep the particle code simpler.
     _render(props, state) {
-      if (props.person && props.person.name) {
-        const name = props.person.name;
+      if (props.person && props.person[0].name) {
+        const name = props.person[0].name;
         const animal = animals[name.toUpperCase()[0]] || animals[''];
         return {
           name: name,

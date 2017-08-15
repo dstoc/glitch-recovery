@@ -9,3 +9,4 @@ import 'particles/HelloWorld/HelloWorld.manifest'
 
 recipe
    Greet
+   PersonalGreet
