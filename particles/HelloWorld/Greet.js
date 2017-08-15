@@ -51,7 +51,7 @@ defineParticle(({DomParticle}) => {
       // Copies the greeting message from the input view (i.e., particle input
       // parameter) to the particle's internal state.
       if (props.message) {
-        this._setState({ message: props.message.message });
+        this._setState({ message: props.message[0].message });
       }
     }
     // Main rendering function called whenever the state of the particle changes.

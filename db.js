@@ -10,9 +10,9 @@
 
 window.db = {
   model: {
-    Messsage: [
+    Message: [
       {
-        name: "Hello; World"
+        message: "Hello; World"
       }
     ]
   }

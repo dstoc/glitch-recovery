@@ -9,6 +9,6 @@
 import '../../entities/Message.manifest'
 
 particle Greet in 'Greet.js'
-  Greet(in Message message)
+  Greet(in [Message] message)
   consume root
   description `Hello`
