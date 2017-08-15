@@ -5,12 +5,7 @@
 # subject to an additional IP rights grant found at
 # http://polymer.github.io/PATENTS.txt
 
-import 'particles/ShowAccounts/ShowAccounts.manifest'
+import 'particles/HelloWorld/HelloWorld.manifest'
 
 recipe
-   ShowAccounts
-   
-import 'https://sjmiles.github.io/arcs-cdn/v0.01/particles/ShowProducts/ShowProducts.manifest'
-
-recipe
-   ShowProducts
+   Greet

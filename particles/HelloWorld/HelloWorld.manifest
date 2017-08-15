@@ -8,6 +8,11 @@
 
 import 'https://sjmiles.github.io/arcs-cdn/v0.01/entities/Thing.manifest'
 
-schema Account extends Thing
+schema Message extends Thing
   normative
-    Text balance
+    Text message
+
+particle Greet in 'Greet.js'
+  Greet(in Message message)
+  consume root
+  description `Hello`
