@@ -15,6 +15,6 @@ particle Greet in 'Greet.js'
   description `Hello`
 
 particle PersonalGreet in 'PersonalGreet.js'
-  PersonalGreet(in [Person person)
+  PersonalGreet(in Person person)
   consume customgreeting
   description: `Greetings ${person}`
