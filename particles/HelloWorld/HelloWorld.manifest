@@ -12,3 +12,5 @@ particle Greet in 'Greet.js'
   Greet(in [Message] message)
   consume root
   description `Hello`
+
+particle 
