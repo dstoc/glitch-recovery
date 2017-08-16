@@ -5,8 +5,11 @@
 # subject to an additional IP rights grant found at
 # http://polymer.github.io/PATENTS.txt
 
-import 'particles/HelloWorld/HelloWorld.manifest'
+import 'particles/Greet/Greet.manifest'
+import 'particles/PersonalGreet/PersonalGreet.manifest'
 
 recipe
    Greet
    PersonalGreet
+
+
