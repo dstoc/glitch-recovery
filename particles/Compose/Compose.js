@@ -42,7 +42,7 @@ defineParticle(({DomParticle}) => {
       return {message: ''};
     }
     _willReceiveProps(props) {
-      if (!props.me) {
+      if (!props.me || !props.me.length) {
         return;
       }
       this._setState({

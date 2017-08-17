@@ -99,6 +99,9 @@ defineParticle(({DomParticle}) => {
     _willReceiveProps(props) {
       // TODO(noelutz): figure out why person isn't set properly when
       // it's defined as a singleton.
+      if (!props.me || !props.me.length) {
+        return;
+      }
       let me = props.me[0].name
 
       // Create new composition slots of a chat talks about a certain keyword.
