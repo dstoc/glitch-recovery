@@ -9,16 +9,24 @@
  */
 
 window.db = {
-  model: {
-    Message: [
-      {
-        message: "Hello; World"
-      }
-    ],
-    Person: [
-      {
-        name: "Fred"
-      }
-    ]
-  }
+  views: [
+    {
+      type: "Person",
+      name: "person",
+      model: [
+        {
+          name: "Claire"
+        }
+      ]
+    },
+    {
+      name: "message",
+      type: "Message",
+      model: [
+        {
+          message: "Hello; World"
+        }
+      ]
+    }
+  ]
 };
