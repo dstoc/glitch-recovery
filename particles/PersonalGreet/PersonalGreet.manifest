@@ -11,4 +11,4 @@ import 'https://polymerlabs.github.io/arcs-cdn/v0.02/entities/Person.manifest'
 particle PersonalGreet in 'PersonalGreet.js'
   PersonalGreet(in [Person] person)
   consume customgreeting
-  description `Greetings ${person}`
+  description `Greetings to you`

@@ -44,7 +44,12 @@ defineParticle(({ DomParticle }) => {
       return template;
     }
 
-    // _render() gets called whenever props change or _setState() gets called.
+    // return true if there is enough information to consume a slot and render
+    _shouldRender(props, state) {
+      return (props.person && props.person[0].name);
+    }
+
+    // _render() gets called whenever props or state are set.
     // Rather than copying the name into the particle's state (as in
     // Greet.js) we skip that step and render the name from the props
     // directly to keep the particle code simpler.

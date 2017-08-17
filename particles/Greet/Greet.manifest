@@ -9,8 +9,12 @@
 import '../../entities/Message.manifest'
 
 particle Greet in 'Greet.js'
+  # TODO: the particle should take a singleton Message. Why doesn't
+  # that work?
   Greet(in [Message] message)
   consume root
     provide customgreeting
+      # TODO: why is this necessary here? The slot isn't related to
+      # the message view at all.
       view message
   description `Hello`
