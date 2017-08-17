@@ -10,10 +10,7 @@ import 'particles/RenderTranscript/RenderTranscript.manifest'
 
 
 recipe
-   RenderTranscript
+  RenderTranscript
 
 recipe
-   RenderTranscript.chats -> 
-   Compose
-
-
+  RenderTranscript.chats -> Compose.chats
