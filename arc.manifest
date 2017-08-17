@@ -10,6 +10,9 @@ import 'particles/PersonalGreet/PersonalGreet.manifest'
 
 recipe
    Greet
+   
+recipe
+   Greet
    PersonalGreet
 
 
