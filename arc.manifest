@@ -11,10 +11,9 @@ import 'particles/RenderTranscript/RenderTranscript.manifest'
 
 recipe
    RenderTranscript
-   Compose
 
 recipe
-   RenderTranscript.chats -> Compose.chats
+   RenderTranscript.chats -> 
    Compose
 
 
