@@ -8,11 +8,13 @@
 import 'particles/Compose/Compose.manifest'
 import 'particles/RenderTranscript/RenderTranscript.manifest'
 
+
 recipe
    RenderTranscript
    Compose
 
 recipe
-   RenderTranscript
+   RenderTranscript.chats -> Compose.chats
+   Compose
 
 

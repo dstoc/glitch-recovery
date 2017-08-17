@@ -11,6 +11,6 @@ import '../../entities/Chat.manifest'
 
 particle Compose in 'Compose.js'
   # TODO: me should really be a singleton instead of a list view.
-  Compose(in [Person] me, in [Chat] chats)
+  Compose(in [Person] me, out [Chat] chats)
   consume compose
   description `Compose chat`
