@@ -11,20 +11,29 @@
 window.db = {
   views: [
     {
-      type: "Person",
-      name: "person",
+      type: "Chat",
+      name: "chats",
       model: [
         {
-          name: "Claire"
+          name: "Claire",
+          content: "Hello, "
+        },
+        {
+          name: "Claire",
+          content: "World;"
+        },
+        {
+          name: "Moritz",
+          content: "grüezi mitenand",
         }
       ]
     },
     {
-      name: "message",
-      type: "Message",
+      name: "person",
+      type: "Person",
       model: [
         {
-          message: "Hello; World"
+          name: "Claire"
         }
       ]
     }

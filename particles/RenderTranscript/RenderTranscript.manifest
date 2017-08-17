@@ -10,10 +10,11 @@ import 'https://polymerlabs.github.io/arcs-cdn/v0.02/entities/Person.manifest'
 import '../../entities/Chat.manifest'
 
 particle RenderTranscript in 'RenderTranscript.js'
+  # TODO: me should really be a singleton instead of a list view.
   RenderTranscript(in [Person] me, in [Chat] chats)
   consume root
     provide message
       view chats
     provide compose
-    # Provide also moustache and bro??
+    # TODO: provide slots where other types of messages can be rendered into.
   description `See chats`

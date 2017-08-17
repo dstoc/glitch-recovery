@@ -1,12 +1,10 @@
-/**
- * @license
- * Copyright (c) 2017 Google Inc. All rights reserved.
- * This code may only be used under the BSD style license found at
- * http://polymer.github.io/LICENSE.txt
- * Code distributed by Google as part of this project is also
- * subject to an additional IP rights grant found at
- * http://polymer.github.io/PATENTS.txt
- */
+# @license
+# Copyright (c) 2017 Google Inc. All rights reserved.
+# This code may only be used under the BSD style license found at
+# http://polymer.github.io/LICENSE.txt
+# Code distributed by Google as part of this project is also
+# subject to an additional IP rights grant found at
+# http://polymer.github.io/PATENTS.txt
 
 Compose(in [Person] me, in [Chat] chats)
 
@@ -15,3 +13,17 @@ renders: compose none-need
 Description {
   pattern: Compose chat
 }
+
+
+import 'https://polymerlabs.github.io/arcs-cdn/v0.02/entities/Person.manifest'
+import '../../entities/Chat.manifest'
+
+particle Compose in 'RenderTranscript.js'
+  # TODO: me should really be a singleton instead of a list view.
+  Compose(in [Person] me, in [Chat] chats)
+  consume root
+    provide message
+      view chats
+    provide compose
+    # TODO: provide slots where other types of messages can be rendered into.
+  description `See chats`
