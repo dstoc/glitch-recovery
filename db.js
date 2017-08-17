@@ -12,7 +12,6 @@ window.db = {
   views: [
     {
       type: "Chat",
-      name: "chats",
       model: [
         {
           name: "Claire",
@@ -29,7 +28,6 @@ window.db = {
       ]
     },
     {
-      name: "person",
       type: "Person",
       model: [
         {

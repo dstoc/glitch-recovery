@@ -41,6 +41,10 @@ defineParticle(({DomParticle}) => {
     _getInitialState() {
       return {message: ''};
     }
+    // return true if there is enough information to consume a slot and render
+    _shouldRender(props, state) {
+      return (props.me && props.chats);
+    }
     _willReceiveProps(props) {
       this._setState({
         // TODO(noelutz): figure out why person isn't set properly when

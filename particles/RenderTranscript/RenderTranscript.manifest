@@ -13,8 +13,7 @@ particle RenderTranscript in 'RenderTranscript.js'
   # TODO: me should really be a singleton instead of a list view.
   RenderTranscript(in [Person] me, in [Chat] chats)
   consume root
-    provide message
-      view chats
     provide compose
+      view chats
     # TODO: provide slots where other types of messages can be rendered into.
   description `See chats`

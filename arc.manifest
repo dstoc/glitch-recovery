@@ -5,7 +5,12 @@
 # subject to an additional IP rights grant found at
 # http://polymer.github.io/PATENTS.txt
 
+import 'particles/Compose/Compose.manifest'
 import 'particles/RenderTranscript/RenderTranscript.manifest'
+
+recipe
+   RenderTranscript
+   Compose
 
 recipe
    RenderTranscript

@@ -6,24 +6,11 @@
 # subject to an additional IP rights grant found at
 # http://polymer.github.io/PATENTS.txt
 
-Compose(in [Person] me, in [Chat] chats)
-
-renders: compose none-need
-
-Description {
-  pattern: Compose chat
-}
-
-
 import 'https://polymerlabs.github.io/arcs-cdn/v0.02/entities/Person.manifest'
 import '../../entities/Chat.manifest'
 
-particle Compose in 'RenderTranscript.js'
+particle Compose in 'Compose.js'
   # TODO: me should really be a singleton instead of a list view.
   Compose(in [Person] me, in [Chat] chats)
-  consume root
-    provide message
-      view chats
-    provide compose
-    # TODO: provide slots where other types of messages can be rendered into.
-  description `See chats`
+  consume compose
+  description `Compose chat`
