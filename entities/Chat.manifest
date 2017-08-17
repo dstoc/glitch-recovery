@@ -8,6 +8,9 @@
 
 import 'https://polymerlabs.github.io/arcs-cdn/v0.02/entities/Thing.manifest'
 
-schema Message extends Thing
+schema Chat extends Thing
   normative
-    Text message
+    Text content
+  optional
+    # Used for pseudo-polymorphism.
+    Text type
