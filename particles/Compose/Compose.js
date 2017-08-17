@@ -42,6 +42,9 @@ defineParticle(({DomParticle}) => {
       return {message: ''};
     }
     _willReceiveProps(props) {
+      if (!props.me) {
+        return;
+      }
       this._setState({
         // TODO(noelutz): figure out why person isn't set properly when
         // it's defined as a singleton.

@@ -14,3 +14,4 @@ recipe
 
 recipe
   RenderTranscript.chats -> Compose.chats
+  RenderTranscript.me -> Compose.me
