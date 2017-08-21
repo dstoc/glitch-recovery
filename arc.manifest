@@ -16,6 +16,6 @@ import 'particles/RenderTranscript/RenderTranscript.manifest'
 
 recipe
   # Copying chats around stopped working.
-  # copy Chats #chats
+  use Chats
   RenderTranscript.chats -> Compose.chats
   RenderTranscript.me -> Compose.me

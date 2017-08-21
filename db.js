@@ -1,7 +1,21 @@
 window.db = {
-  views: {
-    name: "chats",
-    type: "Chat",
-    view
-  }
-}
+  views: [
+    {
+      type: "Chat",
+      model: [
+        {
+          name: "Claire",
+          content: "Hello, "
+        },
+        {
+          name: "Claire",
+          content: "World;"
+        },
+        {
+          name: "Moritz",
+          content: "grüezi mitenand",
+        }
+      ]
+    },
+  ]
+};
