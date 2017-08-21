@@ -6,12 +6,11 @@
 # subject to an additional IP rights grant found at
 # http://polymer.github.io/PATENTS.txt
 
-import 'https://polymerlabs.github.io/arcs-cdn/v0.02/entities/Person.manifest'
+import 'https://polymerlabs.github.io/arcs-cdn/v0.03/entities/Person.manifest'
 import '../../entities/Chat.manifest'
 
 particle Compose in 'Compose.js'
-  # TODO: me should really be a singleton instead of a list view.
   # TODO: chats should be an output view (or append view).
-  Compose(in [Person] me, out [Chat] chats)
+  Compose(in Person me, out [Chat] chats)
   consume compose
   description `Compose chat`

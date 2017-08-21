@@ -27,14 +27,5 @@ window.db = {
         }
       ]
     },
-    {
-      name: "me",
-      type: "Person",
-      model: [
-        {
-          name: "Claire"
-        }
-      ]
-    }
   ]
 };

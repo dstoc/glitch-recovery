@@ -6,12 +6,11 @@
 # subject to an additional IP rights grant found at
 # http://polymer.github.io/PATENTS.txt
 
-import 'https://polymerlabs.github.io/arcs-cdn/v0.02/entities/Person.manifest'
+import 'https://polymerlabs.github.io/arcs-cdn/v0.03/entities/Person.manifest'
 import '../../entities/Chat.manifest'
 
 particle RenderTranscript in 'RenderTranscript.js'
-  # TODO: me should really be a singleton instead of a list view.
-  RenderTranscript(in [Person] me, in [Chat] chats)
+  RenderTranscript(in Person me, in [Chat] chats)
   consume root
     provide compose
       view chats
