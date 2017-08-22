@@ -6,16 +6,15 @@
 # http://polymer.github.io/PATENTS.txt
 
 import 'https://polymerlabs.github.io/arcs-cdn/v0.03/entities/Person.manifest'
-import 'entities/Chat.manifest'
 
 view Me of Person in 'artifacts/person.json'
-view Chats of [Chat] in 'artifacts/chat.json'
+
+# import 'entities/Chat.manifest'
+# view Chats of [Chat] in 'artifacts/chat.json'
 
 import 'particles/Compose/Compose.manifest'
 import 'particles/RenderTranscript/RenderTranscript.manifest'
 
 recipe
-  # Copying chats around stopped working.
-  # use Chats
   RenderTranscript.chats -> Compose.chats
   RenderTranscript.me -> Compose.me
