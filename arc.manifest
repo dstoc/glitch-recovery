@@ -19,3 +19,5 @@ recipe
   copy as view1
   RenderTranscript.chats -> Compose.chats
   RenderTranscript.me -> Compose.me
+  Compose
+    chats = view1
