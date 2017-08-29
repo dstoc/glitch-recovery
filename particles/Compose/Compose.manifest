@@ -12,5 +12,6 @@ import '../../entities/Chat.manifest'
 particle Compose in 'Compose.js'
   # TODO: chats should be an output view (or append view).
   Compose(in Person me, out [Chat] chats)
+  affordance dom  
   consume compose
   description `Compose chat`

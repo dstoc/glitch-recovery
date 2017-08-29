@@ -20,4 +20,4 @@ recipe
   RenderTranscript.chats -> Compose.chats
   RenderTranscript.me -> Compose.me
   Compose
-    chats = view1
+    chats -> view1
