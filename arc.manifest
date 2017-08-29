@@ -16,7 +16,7 @@ import 'particles/Compose/Compose.manifest'
 import 'particles/RenderTranscript/RenderTranscript.manifest'
 
 recipe
-  copy as view1
-  copy as view2
+  copy Me as view1
+  #copy Chats as view2
   RenderTranscript.chats -> Compose.chats
   RenderTranscript.me -> Compose.me
