@@ -98,6 +98,7 @@ defineParticle(({DomParticle}) => {
       return template;
     } 
     _willReceiveProps(props) {
+      console.log(props);
       if (!props.me || !props.me.name) {
         return;
       }
@@ -117,6 +118,7 @@ defineParticle(({DomParticle}) => {
         // TODO(sjmiles): arcana: translates object-with-name-getter to POJO-with-name-property
         // TODO(noelutz): why is person not set in the props?
         chats: props.chats.map(({name, content, type}, i) => {
+          console.log(name, content, type);
           // Annotate the first chat in a sequence of chat messages from the same author.
           let styles = [];
           if (i == 0 || name != props.chats[i -1].name) {
