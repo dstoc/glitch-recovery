@@ -1,0 +1,5 @@
+schema Issue
+  URL url
+  Text title
+  DateTime?? updatedAt
+  
