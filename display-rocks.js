@@ -30,11 +30,13 @@ defineParticle(({DomParticle}) => {
       return template;
     }
     _willReceiveProps(props) {
-      this.setState({prioprops.rocksView});
+      // console.log(props.rocksView);
+      // this._setState({prioritized: props.rocksView});
     }
     _render(props, state) {
+      debugger;
       return {
-        items: state.rocksView
+        items: props.rocks
       }
     }
   };

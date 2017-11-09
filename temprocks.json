@@ -1,1 +1,4 @@
-[{"name":"add a Number type", "priority":"0"},{"name":"add query view", "priority": "1"}]
+[
+  {"name":"add a Number type", "priority":"0"},
+  {"name":"add query view", "priority": "1"}
+]

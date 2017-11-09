@@ -1,4 +1,10 @@
 <!DOCTYPE html>
 <script>
-fetch('https://api.github.com/graphql')
+(async () => {
+  let response = await fetch('https://api.github.com/graphql', {
+    method: 'POST',
+    body: 'EHELLO',
+    headers: new Headers({'Authorization': 'NOTREAL'}),
+  });
+})();
 </script>

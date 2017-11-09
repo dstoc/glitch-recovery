@@ -44,7 +44,7 @@ schema Rock
     Text name
   optional
     Text priority
-    Text githubIssueIds  # comma-separated issues IDs?
+    Text githubIssueIds    # comma-separated issues IDs?
     Text githubMilestoneId
 
 schema Task
@@ -53,7 +53,7 @@ schema Task
     Text rock # id of the parent rock?
   optional
     Text priority
-    Text githubIssueId # the github id of this issue
+    Text githubIssueId     # the github id of this issue
 
 particle GetAllRocks in 'get-all-rocks.js'
   GetAllRocks(in [Issue] issues, inout [Rock] rocks)
