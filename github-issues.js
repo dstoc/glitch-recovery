@@ -19,7 +19,7 @@ defineParticle(({Particle}) => {
     _issuesModel(issues) {
       this._model = issues;
       // TODO: This shouldn't be necessary.
-      setTimeout(() => this._fetch(), 2000);
+      setTimeout(() => this._fetch(1), 2000);
     }
     _issuesChange(e) {
       
@@ -28,21 +28,22 @@ defineParticle(({Particle}) => {
       // TODO: gate fetch on etag and updated.
       let headers = new Headers();
       let etag = null;
-      if (false && etag) {
+      if (false && page == 1 && etag) {
         headers.set('If-None-Match', etag);
       }
-      let params = '';
-      if (page) {
-        params += `&page=${page}`;        
-      }
-      let response = await fetch(`https://api.github.com/repos/polymerlabs/arcs/issues?dummy${params}`, {headers});
+      let params = `?page=${page}`;        
+      let response = await fetch(`https://api.github.com/repos/polymerlabs/arcs/issues${params}`, {headers});
       if (response.status == 304) {
+        // assert(page == 1)
         return;
       }
       if (response.status != 200) {
+        console.warn(console.status);
         return;
       }
-      etag = response.headers.get('etag');
+      if (page == 1) {
+        etag = response.headers.get('etag');
+      }
       let json = await response.json();
       let issues = json.map(item => {
         let result = {
@@ -58,9 +59,6 @@ defineParticle(({Particle}) => {
         }
         return result;
       });
-      if (issues.length) {
-        _fetch
-      }
       for (let newIssue of issues) {
         let issue = this._model.find(issue => issue.url == newIssue.url);
         // TODO: don't be n^2.        
@@ -68,6 +66,9 @@ defineParticle(({Particle}) => {
           issue && this._issues.remove(issue);
           this._issues.store(new this._issues.entityClass(newIssue));          
         }
+      }
+      if (issues.length) {
+        await this._fetch(page + 1)
       }
     }
   }

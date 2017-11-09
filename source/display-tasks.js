@@ -8,9 +8,9 @@ defineParticle(({DomParticle}) => {
 <template>
   <div item>
     <div row>
-      <div name title="{{name}}">{{name}}</div>
-      <div category>{{priority}}</div>
-      <div rockId>{{rockUrl}}</div>
+      name: <div name title="{{name}}">{{name}}</div>
+      priority: <div category>{{priority}}</div>
+      (parent)rockId: <div rockId>{{rockId}}</div>
     </div>
   </div>
 </template>
@@ -32,10 +32,10 @@ defineParticle(({DomParticle}) => {
       return template;
     }
     _willReceiveProps(props) {
-      debugger;
       let selectedRockId = props.selected ? props.selected.githubMilestoneId : null;
       let prioritizedTasks = props.tasks
-        .map(task => { return {name: task.name, priority: task.priority}; })
+        .filter(task => task.githubMilestoneId == selectedRockId)
+        .map(task => { return {name: task.name, priority: task.priority, rockId: task.githubMilestoneId}; })
         .sort((a, b) => a.priority > b.priority);
       this._setState({prioritizedTasks});
     }
