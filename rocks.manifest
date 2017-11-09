@@ -46,7 +46,7 @@ schema Rock
   optional
     Text priority
     Text githubIssueIds    # comma-separated issues IDs?
-    Text githubMilestoneId
+    URL githubMilestoneId
 
 schema Task
   normative
@@ -54,14 +54,16 @@ schema Task
     Text rock # id of the parent rock?
   optional
     Text priority
-    Text githubIssueId     # the github id of this issue
+    URL githubIssueId     # the github id of this issue
 
 particle GetAllRocks in 'get-all-rocks.js'
   GetAllRocks(in [Issue] issues, inout [Rock] rocks, inout [Task] tasks)
   
 
 view TempRocks of [Rock] #rocks in 'temprocks.json'
+view TempTasks of [Task] #tasks in 'temptasks.json'
 
+# 
 particle DisplayRocks in 'display-rocks.js'
   DisplayRocks(in [Rock] rocks)
   consume root
@@ -70,8 +72,10 @@ particle DisplayRocks in 'display-rocks.js'
 recipe
   map as issuesView
   copy #rocks as rocksView
+  ? as tasksView
   GetAllRocks
     issues <- issuesView
     rocks = rocksView
+    tasks = tasksView
   DisplayRocks
     rocks <- rocksView
