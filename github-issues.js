@@ -4,24 +4,56 @@ defineParticle(({Particle}) => {
   return class GitHubIssues extends Particle {
     constructor() {
       super();
-      this._etag = null;
-      this._updated = null;
     }
     async setViews(views) { 
       this._issues = views.get('issues');
-      let issues = await this._issues.toList();
-      this._issuesModel(issues);
-      
+      this._model = null;
+      this._issues.toList().then(issues => this._issuesModel(issues));
+      this._issues.on('change', e => this._issuesChange(e));
       // TODO: Use synchronize
-      this._issues.synchronize('change', e => this._issuesModel(e), e => this._issuesChange(e), this);
+      //this._issues.synchronize('change', e => this._issuesModel(e), e => this._issuesChange(e), this);
       // this._repo = views.get('repo');
       // this._auth = views.get('auth');
     }
     _issuesModel(issues) {
-      
+      this._model = issues;
+      this._fetch();
     }
     _issuesChange(e) {
       
+    }
+    _fetch() {
+      // TODO: gate fetch on etag and updated.
+      let headers = new Headers();
+      let etag = null;
+      if (false && etag) {
+        headers.set('If-None-Match', etag);
+      }
+      let response = await fetch('https://api.github.com/repos/polymerlabs/arcs/issues', {headers});
+      if (response.status == 304) {
+        return;
+      }
+      if (response.status != 200) {
+        return;
+      }
+      etag = response.headers.get('etag');
+      let json = await response.json();
+      let issues = json.map(item => {
+        let result = {
+          title: item.title,
+          updatedAt: item.updated_at,
+          url: item.url,
+          labels: item.labels.map(l => l.name).join(', '),
+          assignees: item.assignees.map(a => a.login).join(', '),
+        };
+        if (item.milestone) {
+          result.milestone = item.milestone.url;
+        }
+        return result;
+      });
+      for (let issue of issues) {
+        if (!model.find)
+      }
     }
   }
 });

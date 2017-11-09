@@ -57,11 +57,12 @@ view TempRocks of [Rock] #rocks in 'temprocks.json'
 view TempTasks of [Task] #tasks in 'temptasks.json'
 view TempIssues of [Issue] #issues in 'tempissues.json'
 
-# 
+# particle 
+
 particle DisplayRocks in 'source/display-rocks.js'
-  DisplayRocks(in [Rock] rocks, inout [])
+  DisplayRocks(in [Rock] rocks, inout Rock selected)
   consume root
-  description `Show all rocks`
+  description `Show all rocks and allow selection`
   
 
 particle DisplayTasks in 'source/display-tasks.js'
@@ -74,12 +75,15 @@ recipe
   map #issues as issuesView
   copy #rocks as rocksView
   copy #tasks as tasksView
+  
   GetAllRocks
     issues <- issuesView
     rocks = rocksView
     tasks = tasksView
+    
   DisplayRocks
     rocks <- rocksView
     selected = selected
+    
   DisplayTasks
     tasks <- tasksView

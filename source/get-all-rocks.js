@@ -14,6 +14,7 @@ defineParticle(({Particle}) => {
   return class GetAllRocks extends Particle {
     setViews(views) {
       this.on(views, 'issues', 'change', async (e) => {
+        debugger;
         var issuesView = views.get("issues");
         let issuesMap = {};
         let issuesList = await issuesView.toList();
@@ -45,6 +46,7 @@ defineParticle(({Particle}) => {
           issuesByRock[task.rockUrl].push(task.githubIssueId);
           tasksView.store(task);
         });
+        tasksList = await tasksView.toList();  // for debugging ONLY.
         
         var rocksView = views.get("rocks");
         let rocksList = await rocksView.toList();
@@ -62,7 +64,9 @@ defineParticle(({Particle}) => {
             githubIssueIds: issuesByRock[rockUrl].join(','),
             githubMilestoneId: rockId
           });
+          rocksView.store(rock);
         });
+        rocksList = await rocksView.toList();  /// for debugging ONLY.
       });
     }
   }
