@@ -15,7 +15,6 @@ defineParticle(({Particle}) => {
   return class GetAllRocks extends Particle {
     setViews(views) {
       this.on(views, 'issues', 'change', async (e) => {
-        //debugger;
         var issuesView = views.get("issues");
         let issuesMap = {};
         let issuesList = await issuesView.toList();
@@ -34,7 +33,7 @@ defineParticle(({Particle}) => {
           // Find the corresponding issue from issues list.
           if (issuesMap[task.githubIssueId]) {
             let issue = issuesMap[task.githubIssueId];
-            let issueMilestoneId = issue.milestone.match(/.*\/([0-9]+)/)[1];   //  rockUrl
+            let issueMilestoneId = issue.milestone.match(/.*\/([0-9]+)/)[1];
             if (issue.title != task.name || issueMilestoneId != task.githubMilestoneId) {
               tasksView.remove(task);
             }
@@ -42,7 +41,6 @@ defineParticle(({Particle}) => {
           taskIds[task.githubIssueId] = true;
 
           // Add the task to issues by rock map
-          //let rockUrl = task.rockUrl || "/0";
           let rockId = task.githubMilestoneId || 0;
           if (!issuesByRock[rockId]) {
             issuesByRock[rockId] = [];
@@ -53,11 +51,10 @@ defineParticle(({Particle}) => {
         let Task = tasksView.entityClass;
         Object.keys(issuesMap).forEach(issueId => {
           // This is a new issue, or an updated issues that was removed from tasks view.
-          if (!taskIds[issueId]) {    // !taskPriorities[issueId]) {
+          if (!taskIds[issueId]) {
             let issue = issuesMap[issueId];
             let task = new Task({
               name: issue.title,
-              //rockUrl: issue.milestone,
               githubMilestoneId: issue.milestone.match(/.*\/([0-9]+)/)[1],
               priority: taskPriorities[issueId] || defaultTaskPriority,
               githubIssueId: issueId
@@ -83,8 +80,7 @@ defineParticle(({Particle}) => {
         });
 
         let Rock = rocksView.entityClass;
-        Object.keys(issuesByRock).forEach(rockId => { ///rockUrl => {
-          //let rockId = rockUrl.match(/.*\/([0-9]+)/)[1];
+        Object.keys(issuesByRock).forEach(rockId => {
           let rock = new Rock({
             name: rockId > 0 ? `This is rock: ${rockId}` : 'other',  // TODO: need to fetch milestone name
             priority: rocksMap[rockId] || defaultRockPriority,

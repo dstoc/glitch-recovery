@@ -24,14 +24,18 @@ defineParticle(({Particle}) => {
     _issuesChange(e) {
       
     }
-    async _fetch() {
+    async _fetch(page) {
       // TODO: gate fetch on etag and updated.
       let headers = new Headers();
       let etag = null;
       if (false && etag) {
         headers.set('If-None-Match', etag);
       }
-      let response = await fetch('https://api.github.com/repos/polymerlabs/arcs/issues', {headers});
+      let params = '';
+      if (page) {
+        params += `&page=${page}`;        
+      }
+      let response = await fetch(`https://api.github.com/repos/polymerlabs/arcs/issues?dummy${params}`, {headers});
       if (response.status == 304) {
         return;
       }
@@ -54,6 +58,9 @@ defineParticle(({Particle}) => {
         }
         return result;
       });
+      if (issues.length) {
+        _fetch
+      }
       for (let newIssue of issues) {
         let issue = this._model.find(issue => issue.url == newIssue.url);
         // TODO: don't be n^2.        

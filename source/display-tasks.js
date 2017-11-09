@@ -32,8 +32,8 @@ defineParticle(({DomParticle}) => {
       return template;
     }
     _willReceiveProps(props) {
-      // debugger;
-      // let selectedRockId = props.selected.githubMilestoneId;
+      debugger;
+      let selectedRockId = props.selected ? props.selected.githubMilestoneId : null;
       let prioritizedTasks = props.tasks
         .map(task => { return {name: task.name, priority: task.priority}; })
         .sort((a, b) => a.priority > b.priority);

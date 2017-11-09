@@ -36,8 +36,7 @@ schema Rock
 schema Task
   normative
     Text name
-    #URL rockUrl  # url of the parent milestone/rock
-    Text githubMilestoneId
+    Text githubMilestoneId  # ID of the milestone, extracted from Issue.milestone URL
   optional
     Text priority
     Text githubIssueId     # the github id of this issue
