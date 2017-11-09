@@ -53,8 +53,15 @@ defineParticle(({Particle}) => {
           rocksMap[rock.githubMilestoneId] = rock.priority;
         });
         rocksView.clear();
+        let Rock = rocksView.entityClass;
         Object.keys(issuesByRock).forEach(rockUrl => {
-          
+          let rockId = rockUrl.match(/.*\/([0-9]+)/)[1];
+          let rock = new Rock({
+            name: rockId,  // TODO: need to fetch milestone name
+            priority: rocksMap[rockUrl],
+            githubIssueIds: issuesByRock[rockUrl].join(','),
+            githubMilestoneId: rockId
+          });
         });
       });
     }

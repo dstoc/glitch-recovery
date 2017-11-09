@@ -30,7 +30,7 @@ defineParticle(({DomParticle}) => {
       return template;
     }
     _willReceiveProps(props) {
-      let prioritized = props.tasks.map(task => { return {name: task.name, priority: task.priority}; });
+      let prioritizedTasks = props.tasks.map(task => { return {name: task.name, priority: task.priority}; });
       this._setState({prioritizedTasks});
     }
     _render(props, state) {

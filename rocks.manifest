@@ -70,7 +70,7 @@ particle DisplayRocks in 'display-rocks.js'
   description `Show all rocks`
   
 
-particle DisplayTasks in 'display-tasks.js'
+particle DisplayTasks in 'source/display-tasks.js'
   DisplayTasks(in [Task] tasks)
   consume root
   description `Show all tasks`
@@ -85,3 +85,5 @@ recipe
     tasks = tasksView
   DisplayRocks
     rocks <- rocksView
+  DisplayTasks
+    tasks <- tasksView
