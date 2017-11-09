@@ -39,4 +39,4 @@ schema Task
     URL rockUrl  # url of the parent milestone/rock
   optional
     Text priority
-    URL githubIssueId     # the github id of this issue
+    Text githubIssueId     # the github id of this issue

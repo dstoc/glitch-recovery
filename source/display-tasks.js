@@ -10,6 +10,7 @@ defineParticle(({DomParticle}) => {
     <div row>
       <div name title="{{name}}">{{name}}</div>
       <div category>{{priority}}</div>
+      <div rockId>{{rockUrl}}</div>
     </div>
   </div>
 </template>
@@ -32,7 +33,7 @@ defineParticle(({DomParticle}) => {
     }
     _willReceiveProps(props) {
       debugger;
-      // let selectedRockId = props.selected;
+      // let selectedRockId = props.selected.githubMilestoneId;
       let prioritizedTasks = props.tasks
         .map(task => { return {name: task.name, priority: task.priority}; })
         .sort((a, b) => a.priority > b.priority);

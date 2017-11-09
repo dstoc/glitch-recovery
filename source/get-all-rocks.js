@@ -41,7 +41,7 @@ defineParticle(({Particle}) => {
           taskIds[task.githubIssueId] = true;
 
           // Add the task to issues by rock map
-          let rockUrl = task.rockUrl || "other";
+          let rockUrl = task.rockUrl || "/0";
           if (!issuesByRock[rockUrl]) {
             issuesByRock[rockUrl] = [];
           }
@@ -62,7 +62,7 @@ defineParticle(({Particle}) => {
             tasksView.store(task);
 
             // Add the task to issues by rock map
-            let rockUrl = task.rockUrl || "other";
+            let rockUrl = task.rockUrl || "/0";
             if (!issuesByRock[rockUrl]) {
               issuesByRock[rockUrl] = [];
             }
@@ -84,7 +84,7 @@ defineParticle(({Particle}) => {
           console.log('>>>> this is rock URL: ', rockUrl);
           let rockId = rockUrl.match(/.*\/([0-9]+)/)[1];
           let rock = new Rock({
-            name: `This is rock: ${rockId}`,  // TODO: need to fetch milestone name
+            name: rockId > 0 ? `This is rock: ${rockId}` : 'other',  // TODO: need to fetch milestone name
             priority: rocksMap[rockUrl] || defaultRockPriority,
             githubIssueIds: issuesByRock[rockUrl].join(','),
             githubMilestoneId: rockId

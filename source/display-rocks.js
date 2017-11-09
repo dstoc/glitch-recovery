@@ -11,6 +11,7 @@ defineParticle(({DomParticle}) => {
       n: <span name title="{{name}}">{{name}}</span>
       p: <span priority>{{priority}}</span>
       i: (<span issues>{{githubIssueIds}}</span>)
+      ms: <span milestoneId>{{githubMilestoneId}}</span>
     </div>
   </div>
 </template>
@@ -32,7 +33,7 @@ defineParticle(({DomParticle}) => {
     }
     _willReceiveProps(props) {
       let prioritized = props.rocks
-        .map( ({rawData}, i) => Object.assign({index: i}, rawData) )
+        .map(({rawData}, i) => Object.assign({index: i}, rawData))
         .sort((a, b) => a.priority > b.priority);
       this._setState({prioritized});
     }
