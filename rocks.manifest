@@ -44,7 +44,17 @@ schema Rock
     Text name
   optional
     Text priority
-    Text issues  # comma-separated issues IDs?
+    Text githubIssueIds  # comma-separated issues IDs?
+    Text githubIssuePriority  # comma-separated issue priorities
+    Text githubMilestoneId
+
+schema Issue
+  normative
+    Text name
+    Text rock # id of the parent rock?
+  optional
+    Text priority
+    Text githubIssueId # the github id of this issue
 
 particle GetAllRocks in 'get-all-rocks.js'
   GetAllRocks(in [Issue] issues, out [Rock] rocks)
@@ -58,7 +68,7 @@ particle DisplayRocks in 'display-rocks.js'
   
 recipe
   map as issuesView
-  create as rocksView
+  use 'TempRocks' as rocksView
   GetAllRocks
     issues <- issuesView
     rocks -> rocksView
