@@ -1,3 +1,4 @@
+import 'github.manifest'
 import 'rocks.schema'
 import 'RocksMasterDetail.manifest'
 
@@ -31,9 +32,13 @@ particle DisplayTasks in 'source/display-tasks.js'
 
 recipe
   create as selectedRock
-  map #issues as issuesView
+  copy #issues as issuesView
   copy #rocks as rocksView
   copy #tasks as tasksView
+
+#  create as issues
+  GitHubIssues
+    issues = issuesView
 
   GetAllRocks
     issues <- issuesView
