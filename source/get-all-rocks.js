@@ -100,6 +100,15 @@ defineParticle(({Particle}) => {
 
         rocksList = await rocksView.toList();  /// for debugging ONLY.
         console.log('>>>> ROCKS LIST HAS ROCKS: ', rocksList.length);
+        //// debug
+        let debugRocksMap = {};
+        rocksList.forEach(rock => {
+          debugRocksMap[rock.githubMilestoneId] = rock.priority;
+        });
+        console.log('>>>> DEBUGGGGGG ROCK MAP HAS THE FOLLOWING IDS: ', Object.keys(debugRocksMap).join(','));
+
+        //// END DEBUG
+
         console.log('==============================================');
       });
     }
