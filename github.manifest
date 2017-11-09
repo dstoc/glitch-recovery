@@ -1,5 +1,7 @@
 schema Issue
-  URL url
-  Text title
-  DateTime?? updatedAt
-  
+  normative
+    URL url
+    Text title
+    Text updatedAt
+  optional
+    Text labels
