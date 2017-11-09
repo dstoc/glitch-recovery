@@ -30,8 +30,12 @@ defineParticle(({DomParticle}) => {
       return template;
     }
     _willReceiveProps(props) {
+      this.setState({prioprops.rocksView});
     }
     _render(props, state) {
+      return {
+        items: state.rocksView
+      }
     }
   };
 
