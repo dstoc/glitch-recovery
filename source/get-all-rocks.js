@@ -35,6 +35,7 @@ defineParticle(({Particle}) => {
             let issue = issuesMap[task.githubIssueId];
             let issueMilestoneId = issue.milestone ? issue.milestone.match(/.*\/([0-9]+)/)[1] : '1234567890';
             if (issue.title != task.name || issueMilestoneId != task.githubMilestoneId) {
+              console.log('--------- REMOVE TASK: ', task.githubIssueId);
               tasksView.remove(task);
               return;
             }
@@ -61,6 +62,7 @@ defineParticle(({Particle}) => {
               priority: taskPriorities[issueId] || defaultTaskPriority,
               githubIssueId: issueId
             });
+            console.log('>>>>>> NEW TASK: ', issueId);
             tasksView.store(task);
 
             // Add the task to issues by rock map
@@ -80,9 +82,9 @@ defineParticle(({Particle}) => {
         rocksList.forEach(rock => {
           rocksMap[rock.githubMilestoneId] = rock.priority;
         });
-        console.log('>>>> ROCKS LIST HAS ROCKS: ', rocksList.length);
-        console.log('>>>> ROCK MAP HAS THE FOLLOWING IDS: ', Object.keys(rocksMap).join(', '));
-        console.log('>>>> ISSUES BY ROCK HAS THE FOLLOWING ROCK IDS: ', Object.keys(issuesByRock).join(', '));
+        // console.log('>>>> ROCKS LIST HAS ROCKS: ', rocksList.length);
+        // console.log('>>>> ROCK MAP HAS THE FOLLOWING IDS: ', Object.keys(rocksMap).join(', '));
+        // console.log('>>>> ISSUES BY ROCK HAS THE FOLLOWING ROCK IDS: ', Object.keys(issuesByRock).join(', '));
 
         let Rock = rocksView.entityClass;
         Object.keys(issuesByRock).forEach(rockId => {
