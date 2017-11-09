@@ -10,7 +10,7 @@ import 'rocks.schema'
 
 particle RocksMasterDetail in 'https://sjmiles.github.io/arc-stories/0.2/Things/source/MasterDetail.js'
   RocksMasterDetail(in [Rock] list, inout Rock selected)
-  consume masterdetail
+  consume root
     provide master
       view list
     provide detail

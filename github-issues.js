@@ -17,7 +17,7 @@ defineParticle(({Particle}) => {
     }
     _issuesModel(issues) {
       this._model = issues;
-      this._fetch();
+      setTimeout(() => this._fetch(), 2000);
     }
     _issuesChange(e) {
       
@@ -54,7 +54,6 @@ defineParticle(({Particle}) => {
       for (let newIssue of issues) {
         // TODO: Also deal with changes by looking at updated.
         // TODO: don't be n^2.        
-        debugger;
         if (!this._model.find(issue => issue.url == newIssue.url)) {
           this._issues.store(new this._issues.entityClass(newIssue));
         }

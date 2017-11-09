@@ -15,6 +15,7 @@ defineParticle(({Particle}) => {
   return class GetAllRocks extends Particle {
     setViews(views) {
       this.on(views, 'issues', 'change', async (e) => {
+        debugger;
         var issuesView = views.get("issues");
         let issuesMap = {};
         let issuesList = await issuesView.toList();
@@ -25,6 +26,7 @@ defineParticle(({Particle}) => {
         var tasksView = views.get("tasks");
         let tasksList = await tasksView.toList();
         let taskPriorities = {};
+        let taskIds = {};
         tasksList.forEach(task => {
           taskPriorities[task.githubIssueId] = task.priority;
           
@@ -34,19 +36,14 @@ defineParticle(({Particle}) => {
             if (issue.title != task.name || issue.milestone != task.rockUrl) {
               tasksView.remove(task);
             }
-  //   Text title
-  //   Text updatedAt
-  // optional
-  //   Text labels # comma separated?
-  //   Text assignees # comma separated?
-  //   URL milestone
-            // TODO: Update the fields of task
           }
+          taskIds[task.githubIssueId] = true;
         });
 
         let Task = tasksView.entityClass;
         Object.keys(issuesMap).forEach(issueId => {
-          if (!taskPriorities[issueId]) {
+          // This is a new issue, or an updated issues that was removed from tasks view.
+          if (!taskIds[issueId]) {    // !taskPriorities[issueId]) {
             let issue = issuesMap[issueId];
             let task = new Task({
               name: issue.title,
@@ -54,8 +51,10 @@ defineParticle(({Particle}) => {
               priority: taskPriorities[issueId] || defaultTaskPriority,
               githubIssueId: issueId
             });
+            tasksView.store(task);
           }
         });
+        tasksList = await tasksView.toList();  // for debugging ONLY.
 
         //tasksView.clear();
         // let Task = tasksView.entityClass;

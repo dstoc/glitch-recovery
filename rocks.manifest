@@ -9,23 +9,30 @@ particle GetAllRocks in 'source/get-all-rocks.js'
   
 particle DisplayRocks in 'source/display-rocks.js'
   DisplayRocks(in [Rock] rocks, inout Rock selected)
-  consume root
+  consume master
   description `Show all rocks and allow selection`
   
 particle DisplayTasks in 'source/display-tasks.js'
   DisplayTasks(in [Task] tasks)
-  consume root
+  consume detail
   description `Show all tasks`
 
+
 recipe
-  create as selected
   map #issues as issuesView
   copy #rocks as rocksView
   copy #tasks as tasksView
-  
-  RocksMasterDetail
-    list <- rocksView
-    selected = selected
+  GetAllRocks
+    issues <- issuesView
+    rocks = rocksView
+    tasks = tasksView
+
+
+recipe
+  create as selectedRock
+  map #issues as issuesView
+  copy #rocks as rocksView
+  copy #tasks as tasksView
 
   GetAllRocks
     issues <- issuesView
@@ -34,7 +41,7 @@ recipe
 
   DisplayRocks
     rocks <- rocksView
-    selected = selected
+    selected = selectedRock
     
   DisplayTasks
     tasks <- tasksView

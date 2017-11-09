@@ -1,16 +1,13 @@
 import 'rocks.schema'
 
 particle GitHubIssues in 'github-issues.js'
-  GitHubIssues(in GitHubAuth auth, in Repository repo, inout [Issue] issues)
+  # GitHubIssues(in GitHubAuth auth, in Repository repo, inout [Issue] issues)
+  GitHubIssues(inout [Issue] issues)
 
 recipe Test
   create as issues
-  create as repo
-  create as auth
   GitHubIssues
     issues = issues
-    repo = repo
-    auth = auth
   NumberOfIssues
     input = issues
 
