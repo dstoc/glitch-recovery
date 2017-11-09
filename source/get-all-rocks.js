@@ -8,7 +8,8 @@
 
 "use strict";
 
-var defaultPriotity = "2";
+var defaultRockPriotity = "1";
+var defaultTaskPriotity = "2";
 
 defineParticle(({Particle}) => {
   return class GetAllRocks extends Particle {
@@ -37,7 +38,7 @@ defineParticle(({Particle}) => {
           let task = new Task({
             name: issue.title,
             rockUrl: issue.milestone,
-            priority: taskPriorities[issueId] || defaultPriotity,
+            priority: taskPriorities[issueId] || defaultTaskPriotity,
             githubIssueId: issueId
           });
           if (!issuesByRock[task.rockUrl]) {
@@ -59,8 +60,8 @@ defineParticle(({Particle}) => {
         Object.keys(issuesByRock).forEach(rockUrl => {
           let rockId = rockUrl.match(/.*\/([0-9]+)/)[1];
           let rock = new Rock({
-            name: rockId,  // TODO: need to fetch milestone name
-            priority: rocksMap[rockUrl],
+            name: `This is rock: ${rockId}`,  // TODO: need to fetch milestone name
+            priority: rocksMap[rockUrl] || defaultRockPriority,
             githubIssueIds: issuesByRock[rockUrl].join(','),
             githubMilestoneId: rockId
           });

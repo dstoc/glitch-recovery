@@ -8,8 +8,8 @@ defineParticle(({DomParticle}) => {
 <template>
   <div item>
     <div row>
-      <div name title="{{name}}">{{name}}</div>
-      <div category>{{priority}}</div>
+      <span name title="{{name}}">{{name}}</span>
+      <span category>{{priority}}</span>
     </div>
   </div>
 </template>

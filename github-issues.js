@@ -9,7 +9,7 @@ defineParticle(({Particle}) => {
       this._issues = views.get('issues');
       this._model = null;
       this._issues.toList().then(issues => this._issuesModel(issues));
-      this._issues.on('change', e => this._issuesChange(e));
+      this._issues.on('change', e => this._issuesChange(e), target);
       // TODO: Use synchronize
       //this._issues.synchronize('change', e => this._issuesModel(e), e => this._issuesChange(e), this);
       // this._repo = views.get('repo');
@@ -22,7 +22,7 @@ defineParticle(({Particle}) => {
     _issuesChange(e) {
       
     }
-    _fetch() {
+    async _fetch() {
       // TODO: gate fetch on etag and updated.
       let headers = new Headers();
       let etag = null;
@@ -51,8 +51,12 @@ defineParticle(({Particle}) => {
         }
         return result;
       });
-      for (let issue of issues) {
-        if (!model.find)
+      for (let newIssue of issues) {
+        // TODO: Also deal with changes by looking at updated.
+        // TODO: don't be n^2.        
+        if (!model.find(issue => issue.url == newIssue.url)) {
+          this._issues.store(new (this._issues.entityClass())(newIssue));
+        }
       }
     }
   }

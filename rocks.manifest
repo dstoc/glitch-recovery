@@ -57,8 +57,6 @@ view TempRocks of [Rock] #rocks in 'temprocks.json'
 view TempTasks of [Task] #tasks in 'temptasks.json'
 view TempIssues of [Issue] #issues in 'tempissues.json'
 
-# particle 
-
 particle DisplayRocks in 'source/display-rocks.js'
   DisplayRocks(in [Rock] rocks, inout Rock selected)
   consume root
