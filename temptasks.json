@@ -1,4 +1,4 @@
 [
-  {"name":"task1", "rockURL": "http://github.com/milestone/1", githubIssueId: "111"},
-  {"name":"task2", "rockURL": "http://github.com/milestone/2", githubIssueId: "222"}
+  {"name":"task1", "rockURL": "http://github.com/milestone/1", "githubIssueId": "111"},
+  {"name":"task2", "rockURL": "http://github.com/milestone/2", "githubIssueId": "222"}
 ]
