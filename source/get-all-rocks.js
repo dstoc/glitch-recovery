@@ -33,7 +33,7 @@ defineParticle(({Particle}) => {
           // Find the corresponding issue from issues list.
           if (issuesMap[task.githubIssueId]) {
             let issue = issuesMap[task.githubIssueId];
-            let issueMilestoneId = issue.milestone ? issue.milestone.match(/.*\/([0-9]+)/)[1] : '0';
+            let issueMilestoneId = issue.milestone ? issue.milestone.match(/.*\/([0-9]+)/)[1] : '1234567890';
             if (issue.title != task.name || issueMilestoneId != task.githubMilestoneId) {
               tasksView.remove(task);
               return;
@@ -42,7 +42,7 @@ defineParticle(({Particle}) => {
           taskIds[task.githubIssueId] = true;
 
           // Add the task to issues by rock map
-          let rockId = task.githubMilestoneId || '0';
+          let rockId = task.githubMilestoneId || '1234567890';
           if (!issuesByRock[rockId]) {
             issuesByRock[rockId] = [];
           }
@@ -57,14 +57,14 @@ defineParticle(({Particle}) => {
 
             let task = new Task({
               name: issue.title,
-              githubMilestoneId: issue.milestone ? issue.milestone.match(/.*\/([0-9]+)/)[1] : '0',
+              githubMilestoneId: issue.milestone ? issue.milestone.match(/.*\/([0-9]+)/)[1] : '1234567890',
               priority: taskPriorities[issueId] || defaultTaskPriority,
               githubIssueId: issueId
             });
             tasksView.store(task);
 
             // Add the task to issues by rock map
-            let rockId = task.githubMilestoneId || '0';
+            let rockId = task.githubMilestoneId || '1234567890';
             if (!issuesByRock[rockId]) {
               issuesByRock[rockId] = [];
             }
@@ -81,16 +81,16 @@ defineParticle(({Particle}) => {
           rocksMap[rock.githubMilestoneId] = rock.priority;
         });
         console.log('>>>> ROCKS LIST HAS ROCKS: ', rocksList.length);
-        console.log('>>>> ROCK MAP HAS THE FOLLOWING IDS: ', Object.keys(rocksMap).join(','));
-        console.log('>>>> ISSUES BY ROCK HAS THE FOLLOWING ROCK IDS: ', Object.keys(issuesByRock).join(','));
+        console.log('>>>> ROCK MAP HAS THE FOLLOWING IDS: ', Object.keys(rocksMap).join(', '));
+        console.log('>>>> ISSUES BY ROCK HAS THE FOLLOWING ROCK IDS: ', Object.keys(issuesByRock).join(', '));
 
         let Rock = rocksView.entityClass;
         Object.keys(issuesByRock).forEach(rockId => {
           if (!rocksMap[rockId]) {
             let rock = new Rock({
-              name: rockId != '0' ? `This is rock: ${rockId}` : 'other',  // TODO: need to fetch milestone name
+              name: rockId != '1234567890' ? `This is rock: ${rockId}` : 'other',  // TODO: need to fetch milestone name
               priority: rocksMap[rockId] || defaultRockPriority,
-              githubIssueIds: issuesByRock[rockId].join(','),
+              githubIssueIds: issuesByRock[rockId].join(', '),
               githubMilestoneId: rockId
             });
             console.log('++++++++++++++++ ADDING ROCK: ', rockId, '(', rock.githubMilestoneId, ')');

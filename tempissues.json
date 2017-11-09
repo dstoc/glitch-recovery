@@ -5,7 +5,7 @@
     "updatedAt": "yesterday",
     "labels": "something",
     "assignees": "mmandlis",
-    "milestone": "https://github.com/PolymerLabs/arcs/milestone/3"
+    "milestone": "https://github.com/PolymerLabs/arcs/milestone/44"
   },
   {
     "url": "https://github.com/PolymerLabs/arcs/issues/488",
@@ -13,6 +13,6 @@
     "updatedAt": "today",
     "labels": "something else",
     "assignees": "mbsmall",
-    "milestone": "https://github.com/PolymerLabs/arcs/milestone/3"
+    "milestone": "https://github.com/PolymerLabs/arcs/milestone/44"
   }
 ]
