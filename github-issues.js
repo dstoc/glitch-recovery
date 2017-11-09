@@ -58,9 +58,6 @@ defineParticle(({Particle}) => {
         let issue = this._model.find(issue => issue.url == newIssue.url);
         // TODO: don't be n^2.        
         if (!issue || issue.updatedAt != newIssue.updatedAt) {
-          if (issue) {
-            debugger;
-          }
           issue && this._issues.remove(issue);
           this._issues.store(new this._issues.entityClass(newIssue));          
         }

@@ -41,12 +41,11 @@ defineParticle(({Particle}) => {
           taskIds[task.githubIssueId] = true;
 
           // Add the task to issues by rock map
-          if (task.rockUrl) {
-            if (!issuesByRock[task.rockUrl]) {
-              issuesByRock[task.rockUrl] = [];
-            }
-            issuesByRock[task.rockUrl].push(task.githubIssueId);
+          let rockUrl = task.rockUrl || "other";
+          if (!issuesByRock[rockUrl]) {
+            issuesByRock[rockUrl] = [];
           }
+          issuesByRock[rockUrl].push(task.githubIssueId);
         });
 
         let Task = tasksView.entityClass;
@@ -63,12 +62,11 @@ defineParticle(({Particle}) => {
             tasksView.store(task);
 
             // Add the task to issues by rock map
-            if (task.rockUrl) {
-              if (!issuesByRock[task.rockUrl]) {
-                issuesByRock[task.rockUrl] = [];
-              }
-              issuesByRock[task.rockUrl].push(task.githubIssueId);
+            let rockUrl = task.rockUrl || "other";
+            if (!issuesByRock[rockUrl]) {
+              issuesByRock[rockUrl] = [];
             }
+            issuesByRock[rockUrl].push(task.githubIssueId);
           }
         });
         tasksList = await tasksView.toList();  // for debugging ONLY.
