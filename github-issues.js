@@ -9,7 +9,7 @@ defineParticle(({Particle}) => {
       this._issues = views.get('issues');
       this._model = null;
       this._issues.toList().then(issues => this._issuesModel(issues));
-      this._issues.on('change', e => this._issuesChange(e), target);
+      this._issues.on('change', e => this._issuesChange(e), this);
       // TODO: Use synchronize
       //this._issues.synchronize('change', e => this._issuesModel(e), e => this._issuesChange(e), this);
       // this._repo = views.get('repo');

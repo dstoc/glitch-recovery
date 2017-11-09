@@ -6,16 +6,12 @@
 # subject to an additional IP rights grant found at
 # http://polymer.github.io/PATENTS.txt
 
-import 'Restaurant.schema'
+import 'rocks.schema'
 
-particle RestaurantMasterDetail in '../Things/source/MasterDetail.js'
-  RestaurantMasterDetail(in [Restaurant] list, inout Restaurant selected)
+particle RocksMasterDetail in 'https://sjmiles.github.io/arc-stories/0.2/Things/source/MasterDetail.js'
+  RocksMasterDetail(in [Rock] list, inout Rock selected)
   consume masterdetail
     provide master
       view list
     provide detail
       view selected
-
-
-
-particle RockMasterDetail in 

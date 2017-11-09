@@ -6,3 +6,36 @@
 # subject to an additional IP rights grant found at
 # http://polymer.github.io/PATENTS.txt
 
+schema Issue
+  normative
+    URL url
+    Text title
+    Text updatedAt
+  optional
+    Text labels # comma separated?
+    Text assignees # comma separated?
+    URL milestone
+    
+schema Repository
+  normative
+    Text owner
+    Text repo
+    
+schema GitHubAuth
+
+
+schema Rock
+  normative
+    Text name
+  optional
+    Text priority
+    Text githubIssueIds    # comma-separated issues IDs?
+    URL githubMilestoneId
+
+schema Task
+  normative
+    Text name
+    URL rockUrl  # url of the parent milestone/rock
+  optional
+    Text priority
+    URL githubIssueId     # the github id of this issue

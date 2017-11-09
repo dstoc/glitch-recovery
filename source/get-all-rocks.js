@@ -8,8 +8,8 @@
 
 "use strict";
 
-var defaultRockPriotity = "1";
-var defaultTaskPriotity = "2";
+var defaultRockPriority = "1";
+var defaultTaskPriority = "2";
 
 defineParticle(({Particle}) => {
   return class GetAllRocks extends Particle {
@@ -38,7 +38,7 @@ defineParticle(({Particle}) => {
           let task = new Task({
             name: issue.title,
             rockUrl: issue.milestone,
-            priority: taskPriorities[issueId] || defaultTaskPriotity,
+            priority: taskPriorities[issueId] || defaultTaskPriority,
             githubIssueId: issueId
           });
           if (!issuesByRock[task.rockUrl]) {

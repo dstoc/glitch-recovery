@@ -1,84 +1,33 @@
-schema Issue
-  normative
-    URL url
-    Text title
-    Text updatedAt
-  optional
-    Text labels # comma separated?
-    Text assignees # comma separated?
-    URL milestone
-    
-schema Repository
-  normative
-    Text owner
-    Text repo
-    
-schema GitHubAuth
-
-    
-particle GitHubIssues in 'github-issues.js'
-  GitHubIssues(in GitHubAuth auth, in Repository repo, inout [Issue] issues)
-  
-view IssuesView of [Issue] in 'empty.json' 
-view GitHubAuthView of GitHubAuth in 'empty.json'
-view RepositoryView of Repository in 'empty.json'
-
-recipe Test
-  create as issues
-  create as repo
-  create as auth
-  GitHubIssues
-    issues = issues
-    repo = repo
-    auth = auth
-
-
-schema Rock
-  normative
-    Text name
-  optional
-    Text priority
-    Text githubIssueIds    # comma-separated issues IDs?
-    URL githubMilestoneId
-
-schema Task
-  normative
-    Text name
-    URL rockUrl  # url of the parent milestone/rock
-  optional
-    Text priority
-    URL githubIssueId     # the github id of this issue
-
-particle GetAllRocks in 'source/get-all-rocks.js'
-  GetAllRocks(in [Issue] issues, inout [Rock] rocks, inout [Task] tasks)
-  
+import 'rocks.schema'
 
 view TempRocks of [Rock] #rocks in 'temprocks.json'
 view TempTasks of [Task] #tasks in 'temptasks.json'
 view TempIssues of [Issue] #issues in 'tempissues.json'
 
+particle GetAllRocks in 'source/get-all-rocks.js'
+  GetAllRocks(in [Issue] issues, inout [Rock] rocks, inout [Task] tasks)
+  
 particle DisplayRocks in 'source/display-rocks.js'
   DisplayRocks(in [Rock] rocks, inout Rock selected)
   consume root
   description `Show all rocks and allow selection`
   
-
 particle DisplayTasks in 'source/display-tasks.js'
   DisplayTasks(in [Task] tasks)
   consume root
   description `Show all tasks`
-  
+
 recipe
   create as selected
   map #issues as issuesView
   copy #rocks as rocksView
   copy #tasks as tasksView
-  
+
   GetAllRocks
     issues <- issuesView
     rocks = rocksView
     tasks = tasksView
-    
+
   DisplayRocks
     rocks <- rocksView
     selected = selected

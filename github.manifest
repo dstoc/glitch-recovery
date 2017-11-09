@@ -1,0 +1,17 @@
+import 'rocks.schema'
+
+particle GitHubIssues in 'github-issues.js'
+  GitHubIssues(in GitHubAuth auth, in Repository repo, inout [Issue] issues)
+
+recipe Test
+  create as issues
+  create as repo
+  create as auth
+  GitHubIssues
+    issues = issues
+    repo = repo
+    auth = auth
+
+particle NumberOfIssues in 'set-length.js'
+  NumberOfIssues(in [Issue] issues)
+  consume root
