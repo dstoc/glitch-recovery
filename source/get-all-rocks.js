@@ -18,6 +18,7 @@ defineParticle(({Particle}) => {
         var issuesView = views.get("issues");
         let issuesMap = {};
         let issuesList = await issuesView.toList();
+        console.log('>>>> ISSUES: ', issuesList.length);
         issuesList.forEach(issue => {
           issuesMap[issue.url.match(/.*\/([0-9]+)/)[1]] = issue;
         });
@@ -51,6 +52,7 @@ defineParticle(({Particle}) => {
         });
 
         let Task = tasksView.entityClass;
+        console.log('>>>>> ISSUES-MAP KEYS: ', Object.keys(issuesMap).length, '(', Object.keys(issuesMap).join(':'), ')');
         Object.keys(issuesMap).forEach(issueId => {
           // This is a new issue, or an updated issues that was removed from tasks view.
           if (!taskIds[issueId]) {
@@ -84,8 +86,9 @@ defineParticle(({Particle}) => {
         });
         console.log('>>>> ROCKS LIST HAS ROCKS: ', rocksList.length);
         // console.log('>>>> ROCK MAP HAS THE FOLLOWING IDS: ', Object.keys(rocksMap).join(', '));
-        // console.log('>>>> ISSUES BY ROCK HAS THE FOLLOWING ROCK IDS: ', Object.keys(issuesByRock).join(', '));
+        console.log('>>>> ISSUES BY ROCK HAS THE FOLLOWING ROCK IDS: ', Object.keys(issuesByRock).join(', '));
 
+        
         let Rock = rocksView.entityClass;
         Object.keys(issuesByRock).forEach(rockId => {
           if (!rocksMap[rockId]) {
