@@ -54,8 +54,9 @@ defineParticle(({Particle}) => {
       for (let newIssue of issues) {
         // TODO: Also deal with changes by looking at updated.
         // TODO: don't be n^2.        
-        if (!model.find(issue => issue.url == newIssue.url)) {
-          this._issues.store(new (this._issues.entityClass())(newIssue));
+        debugger;
+        if (!this._model.find(issue => issue.url == newIssue.url)) {
+          this._issues.store(new this._issues.entityClass(newIssue));
         }
       }
     }

@@ -22,6 +22,10 @@ recipe
   map #issues as issuesView
   copy #rocks as rocksView
   copy #tasks as tasksView
+  
+  RocksMasterDetail
+    list <- rocksView
+    selected = selected
 
   GetAllRocks
     issues <- issuesView

@@ -11,7 +11,9 @@ recipe Test
     issues = issues
     repo = repo
     auth = auth
+  NumberOfIssues
+    input = issues
 
-particle NumberOfIssues in 'set-length.js'
-  NumberOfIssues(in [Issue] issues)
+particle NumberOfIssues in 'number-of-entities.js'
+  NumberOfIssues(in [Issue] input)
   consume root

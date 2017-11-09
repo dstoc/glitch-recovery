@@ -2,17 +2,14 @@
 
 defineParticle(({DomParticle}) => {
 
-  let template = `
-      <template>
-        <div>{{n}}</div>
-      </template>`;
+  let template = `<div>{{n}}</div>`;
   
   return class extends DomParticle {
     get template() {
       return template;
     }
     _willReceiveProps(props) {
-      props.issues
+      this._setState({n: props.input.length});
     }
     _render(props, state) {
       return {
@@ -20,5 +17,4 @@ defineParticle(({DomParticle}) => {
       }
     }
   };
-
 });

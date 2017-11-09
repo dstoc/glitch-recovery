@@ -15,7 +15,6 @@ defineParticle(({Particle}) => {
   return class GetAllRocks extends Particle {
     setViews(views) {
       this.on(views, 'issues', 'change', async (e) => {
-        debugger;
         var issuesView = views.get("issues");
         let issuesMap = {};
         let issuesList = await issuesView.toList();
@@ -28,26 +27,54 @@ defineParticle(({Particle}) => {
         let taskPriorities = {};
         tasksList.forEach(task => {
           taskPriorities[task.githubIssueId] = task.priority;
+          
+          // Find the corresponding issue from issues list.
+          if (issuesMap[task.githubIssueId]) {
+            let issue = issuesMap[task.githubIssueId];
+            if (issue.title != task.name || issue.milestone != task.rockUrl) {
+              tasksView.remove(task);
+            }
+  //   Text title
+  //   Text updatedAt
+  // optional
+  //   Text labels # comma separated?
+  //   Text assignees # comma separated?
+  //   URL milestone
+            // TODO: Update the fields of task
+          }
+        });
+
+        let Task = tasksView.entityClass;
+        Object.keys(issuesMap).forEach(issueId => {
+          if (!taskPriorities[issueId]) {
+            let issue = issuesMap[issueId];
+            let task = new Task({
+              name: issue.title,
+              rockUrl: issue.milestone,
+              priority: taskPriorities[issueId] || defaultTaskPriority,
+              githubIssueId: issueId
+            });
+          }
         });
 
         //tasksView.clear();
-        let Task = tasksView.entityClass;
-        let issuesByRock = {};
-        issuesList.forEach(issue => {
-          let issueId = issue.url.match(/.*\/([0-9]+)/)[1];
-          let task = new Task({
-            name: issue.title,
-            rockUrl: issue.milestone,
-            priority: taskPriorities[issueId] || defaultTaskPriority,
-            githubIssueId: issueId
-          });
-          if (!issuesByRock[task.rockUrl]) {
-            issuesByRock[task.rockUrl] = [];
-          }
-          issuesByRock[task.rockUrl].push(task.githubIssueId);
-          tasksView.store(task);
-        });
-        tasksList = await tasksView.toList();  // for debugging ONLY.
+        // let Task = tasksView.entityClass;
+        // let issuesByRock = {};
+        // issuesList.forEach(issue => {
+        //   let issueId = issue.url.match(/.*\/([0-9]+)/)[1];
+        //   let task = new Task({
+        //     name: issue.title,
+        //     rockUrl: issue.milestone,
+        //     priority: taskPriorities[issueId] || defaultTaskPriority,
+        //     githubIssueId: issueId
+        //   });
+        //   if (!issuesByRock[task.rockUrl]) {
+        //     issuesByRock[task.rockUrl] = [];
+        //   }
+        //   issuesByRock[task.rockUrl].push(task.githubIssueId);
+        //   tasksView.store(task);
+        // });
+        // tasksList = await tasksView.toList();  // for debugging ONLY.
         
         var rocksView = views.get("rocks");
         let rocksList = await rocksView.toList();
