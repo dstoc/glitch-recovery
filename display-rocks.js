@@ -31,12 +31,12 @@ defineParticle(({DomParticle}) => {
     }
     _willReceiveProps(props) {
       // console.log(props.rocksView);
-      // this._setState({prioritized: props.rocksView});
+      let prioritized = props.rocks.map(rock => { return {name: rock.name, priority: rock.priority}; });
+      this._setState({prioritized});
     }
     _render(props, state) {
-      debugger;
       return {
-        items: props.rocks
+        items: state.prioritized
       }
     }
   };

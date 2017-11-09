@@ -13,6 +13,7 @@ defineParticle(({Particle}) => {
     setViews(views) {
       this.on(views, 'issues', 'change', e => {
         var issuesView = views.get("issues");
+        var rocksView = views.get("rocks");
         
       });
     }
