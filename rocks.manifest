@@ -13,15 +13,16 @@ schema Repository
     Text owner
     Text repo
     
-schema ETag
-  normative
+schema GitHubSync
+  optional
     Text etag
+    Text date
     
 schema GitHubAuth
 
     
 particle GitHubIssues in 'github-issues.js'
-  GitHubIssues(in GitHubAuth auth, in Repository repo, inout ETag etag, inout [Issue] issues)
+  GitHubIssues(in GitHubAuth auth, in Repository repo, inout GitHubSync sync, inout [Issue] issues)
   
 view IssuesView of [Issue] in 'empty.json' 
 view ETagView of ETag in 'empty.json'
@@ -29,13 +30,13 @@ view GitHubAuthView of GitHubAuth in 'empty.json'
 view RepositoryView of Repository in 'empty.json'
 
 recipe Test
-  create as etag
+  create as sync
   create as issues
   create as repo
   create as auth
   GitHubIssues
     issues = issues
-    etag = etag
+    sync = sync
     repo = repo
     auth = auth
 
@@ -51,7 +52,7 @@ schema Rock
 schema Task
   normative
     Text name
-    Text rock # id of the parent rock?
+    URL rockUrl  # url of the parent milestone/rock
   optional
     Text priority
     URL githubIssueId     # the github id of this issue
