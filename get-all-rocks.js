@@ -8,6 +8,8 @@
 
 "use strict";
 
+var defaultPriotity = "2";
+
 defineParticle(({Particle}) => {
   return class GetAllRocks extends Particle {
     setViews(views) {
@@ -21,28 +23,39 @@ defineParticle(({Particle}) => {
         
         var tasksView = views.get("tasks");
         let tasksList = await tasksView.toList();
-        let tasksPriorities = {};
+        let taskPriorities = {};
         tasksList.forEach(task => {
-          tasksPriorities[task.githubIssueId] = task.priority;
+          taskPriorities[task.githubIssueId] = task.priority;
         });
 
         tasksView.clear();
+        let Task = tasksView.entityClass;
+        let issuesByRock = {};
         issuesList.forEach(issue => {
-          let task = 
-        }
-//         Object.keys(issuesMap).forEach(issueId => {
-//           if (tasksMap[issueId]) {
-//             // This is an already known task
-            
-//           } else {
-//             // This is a new task.
-            
-            
-//           }
-//         });
+          let issueId = issue.url.match(/.*\/([0-9]+)/)[1];
+          let task = new Task({
+            name: issue.title,
+            rockUrl: issue.milestone,
+            priority: taskPriorities[issueId] || defaultPriotity,
+            githubIssueId: issueId
+          });
+          if (!issuesByRock[task.rockUrl]) {
+            issuesByRock[task.rockUrl] = [];
+          }
+          issuesByRock[task.rockUrl].push(task.githubIssueId);
+          tasksView.store(task);
+        });
         
         var rocksView = views.get("rocks");
-        
+        let rocksList = await rocksView.toList();
+        let rocksMap = {};
+        rocksList.forEach(rock => {
+          rocksMap[rock.githubMilestoneId] = rock.priority;
+        });
+        rocksView.clear();
+        Object.keys(issuesByRock).forEach(rockUrl => {
+          
+        });
       });
     }
   }

@@ -6,7 +6,7 @@ schema Issue
   optional
     Text labels # comma separated?
     Text assignees # comma separated?
-    Text milestone
+    URL milestone
     
 schema Repository
   normative
@@ -25,7 +25,6 @@ particle GitHubIssues in 'github-issues.js'
   GitHubIssues(in GitHubAuth auth, in Repository repo, inout GitHubSync sync, inout [Issue] issues)
   
 view IssuesView of [Issue] in 'empty.json' 
-view ETagView of ETag in 'empty.json'
 view GitHubAuthView of GitHubAuth in 'empty.json'
 view RepositoryView of Repository in 'empty.json'
 
@@ -69,6 +68,12 @@ particle DisplayRocks in 'display-rocks.js'
   DisplayRocks(in [Rock] rocks)
   consume root
   description `Show all rocks`
+  
+
+particle DisplayTasks in 'display-tasks.js'
+  DisplayTasks(in [Task] tasks)
+  consume root
+  description `Show all tasks`
   
 recipe
   map as issuesView

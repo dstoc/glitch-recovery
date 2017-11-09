@@ -2,8 +2,7 @@
 
 defineParticle(({Particle}) => {
   return class GitHubIssues extends Particle {
-    setViews() {
-      
+    setViews(views) { 
     }
   }
 });

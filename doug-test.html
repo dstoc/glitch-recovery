@@ -1,17 +1,21 @@
 <!DOCTYPE html>
 <script>
 (async () => {
-  let response = await fetch('https://api.github.com/repos/polymerlabs/arcs/issues');
+  let headers = new Headers({'etag': 'W/"f9d65bad368520484947a6b22cccf991"'});
+  let response = await fetch('https://api.github.com/repos/polymerlabs/arcs/issues', {headers});
+  console.log(response);
+  let etag = response.headers.get('etag');
   let json = await response.json();
   let issues = json.map(item => {
     let result = {
       title: item.title,
       updatedAt: item.updated_at,
       url: item.url,
-      labels: item.labels.join(', '),
+      labels: item.labels.map(l => l.name).join(', '),
+      assignees: item.assignees.map(a => a.login).join(', '),
     };
     if (item.milestone) {
-      result.milestone = item.milestone;
+      result.milestone = item.milestone.url;
     }
     return result;
   });
