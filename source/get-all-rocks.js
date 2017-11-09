@@ -20,7 +20,8 @@ defineParticle(({Particle}) => {
         // console.log('hello world!!!!!!!!!!!');
         var tasksView = views.get("tasks");
         tasksView.toList().then(tasks => tasks.forEach(task => {
-          this._taskIds[task.githubIssueId] = task.priority;
+          console.log('######## ', task.githubIssueId, '->', task.priority);
+          this._taskIds[task.githubIssueId] = task.priority || defaultTaskPriority;
         }));
       });
       this.on(views, 'issues', 'change', async (e) => {
@@ -38,7 +39,7 @@ defineParticle(({Particle}) => {
         let taskPriorities = {};
         let taskIds = {};
         tasksList.forEach(task => {
-          taskPriorities[task.githubIssueId] = task.priority;
+          taskPriorities[task.githubIssueId] = task.priority || defaultTaskPriority;
           
           // Find the corresponding issue from issues list.
           if (issuesMap[task.githubIssueId]) {
@@ -64,8 +65,8 @@ defineParticle(({Particle}) => {
         console.log('>>>>> ISSUES-MAP KEYS: ', Object.keys(issuesMap).length, '(', Object.keys(issuesMap).join(':'), ')');
         Object.keys(issuesMap).forEach(issueId => {
           // This is a new issue, or an updated issues that was removed from tasks view.
-          if (!taskIds[issueId]) {
-            console.log('?????????', this._taskIds[issueId]);
+          if (!taskIds[issueId]) { // && !this._taskIds[issueId]) {
+            console.log('?????????', issueId, '->', this._taskIds[issueId]);
             let issue = issuesMap[issueId];
 
             let task = new Task({
@@ -114,6 +115,7 @@ defineParticle(({Particle}) => {
             }
             rocksView.store(rock);
           }
+          // TODO: Update rocks, if changed
         });
 
 //         rocksList = await rocksView.toList();  /// for debugging ONLY.
