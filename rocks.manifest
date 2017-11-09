@@ -19,14 +19,14 @@ particle DisplayTasks in 'source/display-tasks.js'
   description `Show all tasks`
 
 
-recipe
-  map #issues as issuesView
-  copy #rocks as rocksView
-  copy #tasks as tasksView
-  GetAllRocks
-    issues <- issuesView
-    rocks = rocksView
-    tasks = tasksView
+#recipe
+#  map #issues as issuesView
+#  copy #rocks as rocksView
+#  copy #tasks as tasksView
+#  GetAllRocks
+#    issues <- issuesView
+#    rocks = rocksView
+#    tasks = tasksView
 
 
 recipe

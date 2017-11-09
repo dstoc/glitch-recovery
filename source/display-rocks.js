@@ -74,8 +74,10 @@ ${rockStyles}
       this._views.get('selected').set(this._props.rocks[e.data.key]);
     }
     _doNothing(e, state) {}
-    _changePriority(e, state) {
-      // this._views.get('rocks')
+    async _changePriority(e, state) {
+      // debugger;
+      let rocks = await this._views.get('rocks');
+      let rockToUpdate = rocks.toList()[e.data.key];
       debugger;
     }
   };

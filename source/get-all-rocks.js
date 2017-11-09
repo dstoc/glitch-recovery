@@ -34,8 +34,11 @@ defineParticle(({Particle}) => {
           if (issuesMap[task.githubIssueId]) {
             let issue = issuesMap[task.githubIssueId];
             let issueMilestoneId = issue.milestone.match(/.*\/([0-9]+)/)[1];
+            console.log(`>>>>>>> ${issue.title} :: ${task.name}:::: ${issueMilestoneId}:: ${task.githubMilestoneId}`)
             if (issue.title != task.name || issueMilestoneId != task.githubMilestoneId) {
+              console.log('>>>>> REMOVING TASK ', task.name);
               tasksView.remove(task);
+              return;
             }
           }
           taskIds[task.githubIssueId] = true;
@@ -53,12 +56,14 @@ defineParticle(({Particle}) => {
           // This is a new issue, or an updated issues that was removed from tasks view.
           if (!taskIds[issueId]) {
             let issue = issuesMap[issueId];
+
             let task = new Task({
               name: issue.title,
               githubMilestoneId: issue.milestone.match(/.*\/([0-9]+)/)[1],
               priority: taskPriorities[issueId] || defaultTaskPriority,
               githubIssueId: issueId
             });
+            console.log('>>>>> ADDING TASK ', task.name);
             tasksView.store(task);
 
             // Add the task to issues by rock map
