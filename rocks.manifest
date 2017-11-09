@@ -49,7 +49,7 @@ schema Task
     Text priority
     URL githubIssueId     # the github id of this issue
 
-particle GetAllRocks in 'get-all-rocks.js'
+particle GetAllRocks in 'source/get-all-rocks.js'
   GetAllRocks(in [Issue] issues, inout [Rock] rocks, inout [Task] tasks)
   
 
@@ -58,8 +58,8 @@ view TempTasks of [Task] #tasks in 'temptasks.json'
 view TempIssues of [Issue] #issues in 'tempissues.json'
 
 # 
-particle DisplayRocks in 'display-rocks.js'
-  DisplayRocks(in [Rock] rocks)
+particle DisplayRocks in 'source/display-rocks.js'
+  DisplayRocks(in [Rock] rocks, inout [])
   consume root
   description `Show all rocks`
   
@@ -70,6 +70,7 @@ particle DisplayTasks in 'source/display-tasks.js'
   description `Show all tasks`
   
 recipe
+  create as selected
   map #issues as issuesView
   copy #rocks as rocksView
   copy #tasks as tasksView
@@ -79,5 +80,6 @@ recipe
     tasks = tasksView
   DisplayRocks
     rocks <- rocksView
+    selected = selected
   DisplayTasks
     tasks <- tasksView

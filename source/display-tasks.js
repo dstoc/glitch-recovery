@@ -17,6 +17,7 @@ defineParticle(({DomParticle}) => {
 
   let template = `
 <div display-tasks>
+  <hr/>
   <div head>
     <span>Arc Tasks</span>
   </div>

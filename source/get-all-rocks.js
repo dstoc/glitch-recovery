@@ -28,7 +28,7 @@ defineParticle(({Particle}) => {
           taskPriorities[task.githubIssueId] = task.priority;
         });
 
-        tasksView.clear();
+        //tasksView.clear();
         let Task = tasksView.entityClass;
         let issuesByRock = {};
         issuesList.forEach(issue => {
@@ -52,7 +52,7 @@ defineParticle(({Particle}) => {
         rocksList.forEach(rock => {
           rocksMap[rock.githubMilestoneId] = rock.priority;
         });
-        rocksView.clear();
+        //rocksView.clear();
         let Rock = rocksView.entityClass;
         Object.keys(issuesByRock).forEach(rockUrl => {
           let rockId = rockUrl.match(/.*\/([0-9]+)/)[1];
