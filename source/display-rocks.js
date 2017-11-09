@@ -7,7 +7,7 @@ defineParticle(({DomParticle}) => {
   var rockStyles = `
 <style>
   ${host} > x-list [row] {
-    display: flex;
+    #display: flex;
     align-items: center;
     padding: 30px;
     border: 1px solid grey;
@@ -77,7 +77,12 @@ ${rockStyles}
     async _changePriority(e, state) {
       // debugger;
       let rocks = await this._views.get('rocks');
-      let rockToUpdate = rocks.toList()[e.data.key];
+      let rocksList = await rocks.toList();
+      let rockToUpdate = rocksList[e.data.key];
+      let newRock = new rocks.entityClass({priority: e.data.value}, Object.assign(rockToUpdate));
+      rocks.remove(rockToUpdate);
+        rocks.store(newRock);
+      // new rocks.entityClass() {}
       debugger;
     }
   };

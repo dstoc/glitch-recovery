@@ -6,11 +6,21 @@ defineParticle(({DomParticle}) => {
   
   let taskTemplate = `
 <template>
+  <hr>
   <div item>
     <div row>
-      name: <div name title="{{name}}">{{name}}</div>
-      priority: <div category>{{priority}}</div>
-      (parent)rockId: <div rockId>{{rockId}}</div>
+      <div>
+        name: 
+        <span name title="{{name}}">{{name}}</span>
+      </div>
+      <div>
+        priority:
+        <span priority>{{priority}}</span>
+      </div>
+      <div>
+        (parent)rockId:
+        <span rockId>{{rockId}}</span>
+      </div>
     </div>
   </div>
 </template>

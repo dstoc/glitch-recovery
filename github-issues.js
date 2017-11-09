@@ -6,6 +6,7 @@ defineParticle(({Particle}) => {
       super();
     }
     async setViews(views) { 
+      this._version = 0;
       this._issues = views.get('issues');
       this._model = null;
       this._issues.toList().then(issues => this._issuesModel(issues));
@@ -19,10 +20,25 @@ defineParticle(({Particle}) => {
     _issuesModel(issues) {
       this._model = issues;
       // TODO: This shouldn't be necessary.
-      setTimeout(() => this._fetch(1), 2000);
+      this._fetch(1);
     }
-    _issuesChange(e) {
-      
+    async _issuesChange(e) {
+      // TODO: none of this should be necessary :(
+      this._version++;
+      let version = this._version;
+      let model = await this._issues.toList();
+      if (version == this._version) {
+        model.sort((a, b) => a.url.localeCompare(b.url));
+        let last = null;
+        for (let item of model) {
+          if (last) {
+            if (item.url == last.url) {
+              this._issues.remove(item);
+            }
+            last = item;
+          }
+        }
+      }
     }
     async _fetch(page) {
       // TODO: gate fetch on etag and updated.
