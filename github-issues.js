@@ -82,7 +82,11 @@ defineParticle(({Particle}) => {
         if (!issue || issue.updatedAt != newIssue.updatedAt) {
           console.log(this._model.length, issue && ([issue.updatedAt, newIssue.updatedAt]));
           issue && this._issues.remove(issue);
-          this._issues.store(new this._issues.entityClass(newIssue));          
+
+          if (newIssue.url.endsWith('499') || newIssue.url.endsWith('455') || newIssue.url.endsWith('487')) {
+            console.log('>>>>>', newIssue.url);
+            this._issues.store(new this._issues.entityClass(newIssue));
+          }
         }
       }
       if (issues.length) {
