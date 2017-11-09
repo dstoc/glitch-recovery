@@ -7,7 +7,7 @@ defineParticle(({DomParticle}) => {
   let rockTemplate = `
 <template>
   <div item>
-    <div row>
+    <div row on-click="_onSelect" key="{{index}}">
       <span name title="{{name}}">{{name}}</span>
       <span category>{{priority}}</span>
     </div>
@@ -30,14 +30,17 @@ defineParticle(({DomParticle}) => {
       return template;
     }
     _willReceiveProps(props) {
-      // console.log(props.rocksView);
-      let prioritized = props.rocks.map(rock => { return {name: rock.name, priority: rock.priority}; });
+      let prioritized = props.rocks.map( ({rawData}, i) => Object.assign({index: i}, rawData) );
       this._setState({prioritized});
     }
     _render(props, state) {
       return {
         items: state.prioritized
       }
+    }
+    _onSelect(e, state) {
+      debugger;
+      
     }
   };
 

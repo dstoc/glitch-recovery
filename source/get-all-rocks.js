@@ -40,10 +40,13 @@ defineParticle(({Particle}) => {
           }
           taskIds[task.githubIssueId] = true;
 
-          if (!issuesByRock[task.rockUrl]) {
-            issuesByRock[task.rockUrl] = [];
+          // Add the task to issues by rock map
+          if (task.rockUrl) {
+            if (!issuesByRock[task.rockUrl]) {
+              issuesByRock[task.rockUrl] = [];
+            }
+            issuesByRock[task.rockUrl].push(task.githubIssueId);
           }
-          issuesByRock[task.rockUrl].push(task.githubIssueId);
         });
 
         let Task = tasksView.entityClass;
@@ -58,34 +61,19 @@ defineParticle(({Particle}) => {
               githubIssueId: issueId
             });
             tasksView.store(task);
-            if (!issuesByRock[task.rockUrl]) {
-            issuesByRock[task.rockUrl] = [];
-          }
-          issuesByRock[task.rockUrl].push(task.githubIssueId);
 
+            // Add the task to issues by rock map
+            if (task.rockUrl) {
+              if (!issuesByRock[task.rockUrl]) {
+                issuesByRock[task.rockUrl] = [];
+              }
+              issuesByRock[task.rockUrl].push(task.githubIssueId);
+            }
           }
         });
         tasksList = await tasksView.toList();  // for debugging ONLY.
 
-        //tasksView.clear();
-        // let Task = tasksView.entityClass;
-//        let issuesByRock = {};
-        // issuesList.forEach(issue => {
-        //   let issueId = issue.url.match(/.*\/([0-9]+)/)[1];
-        //   let task = new Task({
-        //     name: issue.title,
-        //     rockUrl: issue.milestone,
-        //     priority: taskPriorities[issueId] || defaultTaskPriority,
-        //     githubIssueId: issueId
-        //   });
-        //   if (!issuesByRock[task.rockUrl]) {
-        //     issuesByRock[task.rockUrl] = [];
-        //   }
-        //   issuesByRock[task.rockUrl].push(task.githubIssueId);
-        //   tasksView.store(task);
-        // });
-        // tasksList = await tasksView.toList();  // for debugging ONLY.
-        
+
         var rocksView = views.get("rocks");
         let rocksList = await rocksView.toList();
         let rocksMap = {};
@@ -95,6 +83,7 @@ defineParticle(({Particle}) => {
         //rocksView.clear();
         let Rock = rocksView.entityClass;
         Object.keys(issuesByRock).forEach(rockUrl => {
+          console.log('>>>> this is rock URL: ', rockUrl);
           let rockId = rockUrl.match(/.*\/([0-9]+)/)[1];
           let rock = new Rock({
             name: `This is rock: ${rockId}`,  // TODO: need to fetch milestone name
