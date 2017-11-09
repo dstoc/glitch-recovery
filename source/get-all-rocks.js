@@ -80,6 +80,9 @@ defineParticle(({Particle}) => {
         rocksList.forEach(rock => {
           rocksMap[rock.githubMilestoneId] = rock.priority;
         });
+        console.log('>>>> ROCKS LIST HAS ROCKS: ', rocksList.length);
+        console.log('>>>> ROCK MAP HAS THE FOLLOWING IDS: ', Object.keys(rocksMap).join(','));
+        console.log('>>>> ISSUES BY ROCK HAS THE FOLLOWING ROCK IDS: ', Object.keys(issuesByRock).join(','));
 
         let Rock = rocksView.entityClass;
         Object.keys(issuesByRock).forEach(rockId => {
@@ -90,11 +93,14 @@ defineParticle(({Particle}) => {
               githubIssueIds: issuesByRock[rockId].join(','),
               githubMilestoneId: rockId
             });
+            console.log('++++++++++++++++ ADDING ROCK: ', rockId);
             rocksView.store(rock);
           }
         });
 
         rocksList = await rocksView.toList();  /// for debugging ONLY.
+        console.log('>>>> ROCKS LIST HAS ROCKS: ', rocksList.length);
+        console.log('==============================================');
       });
     }
   }
