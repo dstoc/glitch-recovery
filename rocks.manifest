@@ -13,29 +13,22 @@ schema Repository
     Text owner
     Text repo
     
-schema GitHubSync
-  optional
-    Text etag
-    Text date
-    
 schema GitHubAuth
 
     
 particle GitHubIssues in 'github-issues.js'
-  GitHubIssues(in GitHubAuth auth, in Repository repo, inout GitHubSync sync, inout [Issue] issues)
+  GitHubIssues(in GitHubAuth auth, in Repository repo, inout [Issue] issues)
   
 view IssuesView of [Issue] in 'empty.json' 
 view GitHubAuthView of GitHubAuth in 'empty.json'
 view RepositoryView of Repository in 'empty.json'
 
 recipe Test
-  create as sync
   create as issues
   create as repo
   create as auth
   GitHubIssues
     issues = issues
-    sync = sync
     repo = repo
     auth = auth
 
@@ -62,6 +55,7 @@ particle GetAllRocks in 'get-all-rocks.js'
 
 view TempRocks of [Rock] #rocks in 'temprocks.json'
 view TempTasks of [Task] #tasks in 'temptasks.json'
+view TempIssues of [Issue] #issues in 'tempissues.json'
 
 # 
 particle DisplayRocks in 'display-rocks.js'
@@ -76,9 +70,9 @@ particle DisplayTasks in 'source/display-tasks.js'
   description `Show all tasks`
   
 recipe
-  map as issuesView
+  map #issues as issuesView
   copy #rocks as rocksView
-  ? as tasksView
+  copy #tasks as tasksView
   GetAllRocks
     issues <- issuesView
     rocks = rocksView

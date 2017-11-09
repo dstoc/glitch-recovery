@@ -11,7 +11,10 @@
     console.log('not modified');
     return;
   }
-  console.log(response);
+  if (response.status != 200) {
+    console.log('bad');
+    return;
+  }
   etag = response.headers.get('etag');
   let json = await response.json();
   let issues = json.map(item => {

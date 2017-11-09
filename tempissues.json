@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://github.com/PolymerLabs/arcs/issues/487",
+    "title": "Worst bug ever!",
+    "updatedAt": "yesterday",
+    "labels": "something",
+    "assignees": "mmandlis",
+    "milestone": "https://github.com/PolymerLabs/arcs/milestone/3"
+  },
+  {
+    "url": "https://github.com/PolymerLabs/arcs/issues/488",
+    "title": "Not-too-bad-bug",
+    "updatedAt": "today",
+    "labels": "something else",
+    "assignees": "mbsmall",
+    "milestone": "https://github.com/PolymerLabs/arcs/milestone/3"
+  }
+]
