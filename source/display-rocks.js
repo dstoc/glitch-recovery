@@ -4,20 +4,48 @@ defineParticle(({DomParticle}) => {
 
   let host = `[display-rocks]`;
 
+  var rockStyles = `
+<style>
+  ${host} > x-list [row] {
+    display: flex;
+    align-items: center;
+    padding: 30px;
+    border: 1px solid grey;
+  }
+  ${host} > x-list [col0] {
+    flex: 1;
+    overflow: hidden;
+    line-height: 115%;
+  }
+  ${host} > x-list [name] {
+    font-size: 0.95em;
+    font-weight: bold;
+  }
+  ${host} > x-list [priority] {
+    font-size: 0.7em;
+    color: #cccccc;
+  }
+</style>
+  `;
+
+  
   let rockTemplate = `
 <template>
   <div item>
     <div row on-click="_onSelect" key="{{index}}">
       n: <span name title="{{name}}">{{name}}</span>
-      p: <span priority><input type="text" value="{{priority}}"></span>
-      i: (<span issues>{{githubIssueIds}}</span>)
-      ms: <span milestoneId>{{githubMilestoneId}}</span>
+      (ms: <span milestoneId>{{githubMilestoneId}}</span>)
+      p: <span priority>
+        <input type="text" value="{{priority}}" on-click="_doNothing" on-change="_changePriority" key="{{index}}">
+      </span>
+      <div>i: (<span issues>{{githubIssueIds}}</span>)</div>
     </div>
   </div>
 </template>
   `;
 
   let template = `
+${rockStyles}
 <div display-rocks>
   <div head>
     <span>Arc Rocks</span>
@@ -44,6 +72,11 @@ defineParticle(({DomParticle}) => {
     }
     _onSelect(e, state) {
       this._views.get('selected').set(this._props.rocks[e.data.key]);
+    }
+    _doNothing(e, state) {}
+    _changePriority(e, state) {
+      // this._views.get('rocks')
+      debugger;
     }
   };
 

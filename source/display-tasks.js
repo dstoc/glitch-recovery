@@ -3,7 +3,7 @@
 defineParticle(({DomParticle}) => {
 
   let host = `[display-tasks]`;
-
+  
   let taskTemplate = `
 <template>
   <div item>

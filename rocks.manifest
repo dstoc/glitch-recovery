@@ -9,12 +9,12 @@ particle GetAllRocks in 'source/get-all-rocks.js'
   GetAllRocks(in [Issue] issues, inout [Rock] rocks, inout [Task] tasks)
   
 particle DisplayRocks in 'source/display-rocks.js'
-  DisplayRocks(in [Rock] rocks, inout Rock selected)
+  DisplayRocks(inout [Rock] rocks, inout Rock selected)
   consume master
   description `Show all rocks and allow selection`
   
 particle DisplayTasks in 'source/display-tasks.js'
-  DisplayTasks(in [Task] tasks, in Rock selected)
+  DisplayTasks(inout [Task] tasks, in Rock selected)
   consume detail
   description `Show all tasks`
 
@@ -45,9 +45,9 @@ recipe
     selected = selectedRock
 
   DisplayRocks
-    rocks <- rocksView
+    rocks = rocksView
     selected = selectedRock
     
   DisplayTasks
-    tasks <- tasksView
+    tasks = tasksView
     selected <- selectedRock

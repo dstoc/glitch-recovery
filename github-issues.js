@@ -59,10 +59,12 @@ defineParticle(({Particle}) => {
         }
         return result;
       });
+      console.log(page);
       for (let newIssue of issues) {
         let issue = this._model.find(issue => issue.url == newIssue.url);
         // TODO: don't be n^2.        
         if (!issue || issue.updatedAt != newIssue.updatedAt) {
+          console.log(this._model.length, issue && ([issue.updatedAt, newIssue.updatedAt]));
           issue && this._issues.remove(issue);
           this._issues.store(new this._issues.entityClass(newIssue));          
         }
