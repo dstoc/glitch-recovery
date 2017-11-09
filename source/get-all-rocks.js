@@ -14,16 +14,16 @@ var defaultTaskPriority = "2";
 defineParticle(({Particle}) => {
   return class GetAllRocks extends Particle {
     setViews(views) {
-      this._taskIds = {};
-      this.on(views, 'tasks', 'change', e => {
-        // debugger;
-        // console.log('hello world!!!!!!!!!!!');
-        var tasksView = views.get("tasks");
-        tasksView.toList().then(tasks => tasks.forEach(task => {
-          console.log('######## ', task.githubIssueId, '->', task.priority);
-          this._taskIds[task.githubIssueId] = task.priority || defaultTaskPriority;
-        }));
-      });
+      //this._taskIds = {};
+      // this.on(views, 'tasks', 'change', e => {
+      //   // debugger;
+      //   // console.log('hello world!!!!!!!!!!!');
+      //   var tasksView = views.get("tasks");
+      //   tasksView.toList().then(tasks => tasks.forEach(task => {
+      //     console.log('######## ', task.githubIssueId, '->', task.priority);
+      //     this._taskIds[task.githubIssueId] = task.priority || defaultTaskPriority;
+      //   }));
+      // });
       this.on(views, 'issues', 'change', async (e) => {
 //        debugger;
         var issuesView = views.get("issues");
@@ -74,7 +74,7 @@ defineParticle(({Particle}) => {
         Object.keys(issuesMap).forEach(issueId => {
           // This is a new issue, or an updated issues that was removed from tasks view.
           if (!taskIds[issueId]) { // && !this._taskIds[issueId]) {
-            console.log('?????????', issueId, '->', this._taskIds[issueId]);
+            //console.log('?????????', issueId, '->', this._taskIds[issueId]);
             let issue = issuesMap[issueId];
 
             let task = new Task({
