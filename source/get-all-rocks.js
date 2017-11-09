@@ -33,7 +33,7 @@ defineParticle(({Particle}) => {
           // Find the corresponding issue from issues list.
           if (issuesMap[task.githubIssueId]) {
             let issue = issuesMap[task.githubIssueId];
-            let issueMilestoneId = issue.milestone ? issue.milestone.match(/.*\/([0-9]+)/)[1] : 0;
+            let issueMilestoneId = issue.milestone ? issue.milestone.match(/.*\/([0-9]+)/)[1] : '0';
             if (issue.title != task.name || issueMilestoneId != task.githubMilestoneId) {
               tasksView.remove(task);
               return;
@@ -42,7 +42,7 @@ defineParticle(({Particle}) => {
           taskIds[task.githubIssueId] = true;
 
           // Add the task to issues by rock map
-          let rockId = task.githubMilestoneId || 0;
+          let rockId = task.githubMilestoneId || '0';
           if (!issuesByRock[rockId]) {
             issuesByRock[rockId] = [];
           }
@@ -57,14 +57,14 @@ defineParticle(({Particle}) => {
 
             let task = new Task({
               name: issue.title,
-              githubMilestoneId: issue.milestone ? issue.milestone.match(/.*\/([0-9]+)/)[1] : 0,
+              githubMilestoneId: issue.milestone ? issue.milestone.match(/.*\/([0-9]+)/)[1] : '0',
               priority: taskPriorities[issueId] || defaultTaskPriority,
               githubIssueId: issueId
             });
             tasksView.store(task);
 
             // Add the task to issues by rock map
-            let rockId = task.githubMilestoneId || 0;
+            let rockId = task.githubMilestoneId || '0';
             if (!issuesByRock[rockId]) {
               issuesByRock[rockId] = [];
             }
@@ -88,28 +88,31 @@ defineParticle(({Particle}) => {
         Object.keys(issuesByRock).forEach(rockId => {
           if (!rocksMap[rockId]) {
             let rock = new Rock({
-              name: rockId > 0 ? `This is rock: ${rockId}` : 'other',  // TODO: need to fetch milestone name
+              name: rockId != '0' ? `This is rock: ${rockId}` : 'other',  // TODO: need to fetch milestone name
               priority: rocksMap[rockId] || defaultRockPriority,
               githubIssueIds: issuesByRock[rockId].join(','),
               githubMilestoneId: rockId
             });
-            console.log('++++++++++++++++ ADDING ROCK: ', rockId);
+            console.log('++++++++++++++++ ADDING ROCK: ', rockId, '(', rock.githubMilestoneId, ')');
+            if (rockId == 0 || rockId == '0') {
+              console.log('test');
+            }
             rocksView.store(rock);
           }
         });
 
-        rocksList = await rocksView.toList();  /// for debugging ONLY.
-        console.log('>>>> ROCKS LIST HAS ROCKS: ', rocksList.length);
-        //// debug
-        let debugRocksMap = {};
-        rocksList.forEach(rock => {
-          debugRocksMap[rock.githubMilestoneId] = rock.priority;
-        });
-        console.log('>>>> DEBUGGGGGG ROCK MAP HAS THE FOLLOWING IDS: ', Object.keys(debugRocksMap).join(','));
+//         rocksList = await rocksView.toList();  /// for debugging ONLY.
+//         console.log('>>>> ROCKS LIST HAS ROCKS: ', rocksList.length);
+//         //// debug
+//         let debugRocksMap = {};
+//         rocksList.forEach(rock => {
+//           debugRocksMap[rock.githubMilestoneId] = rock.priority;
+//         });
+//         console.log('>>>> DEBUGGGGGG ROCK MAP HAS THE FOLLOWING IDS: ', Object.keys(debugRocksMap).join(','));
 
-        //// END DEBUG
+//         //// END DEBUG
 
-        console.log('==============================================');
+//         console.log('==============================================');
       });
     }
   }
