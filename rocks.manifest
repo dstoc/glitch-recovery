@@ -1,4 +1,5 @@
 import 'rocks.schema'
+import 'RocksMasterDetail.manifest'
 
 view TempRocks of [Rock] #rocks in 'temprocks.json'
 view TempTasks of [Task] #tasks in 'temptasks.json'
@@ -13,7 +14,7 @@ particle DisplayRocks in 'source/display-rocks.js'
   description `Show all rocks and allow selection`
   
 particle DisplayTasks in 'source/display-tasks.js'
-  DisplayTasks(in [Task] tasks)
+  DisplayTasks(in [Task] tasks, in Rock selected)
   consume detail
   description `Show all tasks`
 
@@ -39,9 +40,14 @@ recipe
     rocks = rocksView
     tasks = tasksView
 
+  RocksMasterDetail
+    list <- rocksView
+    selected = selectedRock
+
   DisplayRocks
     rocks <- rocksView
     selected = selectedRock
     
   DisplayTasks
     tasks <- tasksView
+    selected <- selectedRock

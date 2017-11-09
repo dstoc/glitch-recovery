@@ -22,7 +22,8 @@ defineParticle(({Particle}) => {
         issuesList.forEach(issue => {
           issuesMap[issue.url.match(/.*\/([0-9]+)/)[1]] = issue;
         });
-        
+
+        let issuesByRock = {};
         var tasksView = views.get("tasks");
         let tasksList = await tasksView.toList();
         let taskPriorities = {};
@@ -38,6 +39,11 @@ defineParticle(({Particle}) => {
             }
           }
           taskIds[task.githubIssueId] = true;
+
+          if (!issuesByRock[task.rockUrl]) {
+            issuesByRock[task.rockUrl] = [];
+          }
+          issuesByRock[task.rockUrl].push(task.githubIssueId);
         });
 
         let Task = tasksView.entityClass;
@@ -52,13 +58,18 @@ defineParticle(({Particle}) => {
               githubIssueId: issueId
             });
             tasksView.store(task);
+            if (!issuesByRock[task.rockUrl]) {
+            issuesByRock[task.rockUrl] = [];
+          }
+          issuesByRock[task.rockUrl].push(task.githubIssueId);
+
           }
         });
         tasksList = await tasksView.toList();  // for debugging ONLY.
 
         //tasksView.clear();
         // let Task = tasksView.entityClass;
-        // let issuesByRock = {};
+//        let issuesByRock = {};
         // issuesList.forEach(issue => {
         //   let issueId = issue.url.match(/.*\/([0-9]+)/)[1];
         //   let task = new Task({

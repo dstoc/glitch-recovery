@@ -15,6 +15,7 @@ schema Issue
     Text labels # comma separated?
     Text assignees # comma separated?
     URL milestone
+    Text state
     
 schema Repository
   normative

@@ -12,11 +12,13 @@ defineParticle(({Particle}) => {
       this._issues.on('change', e => this._issuesChange(e), this);
       // TODO: Use synchronize
       //this._issues.synchronize('change', e => this._issuesModel(e), e => this._issuesChange(e), this);
+      // TODO: fetch the corresponding repo.
       // this._repo = views.get('repo');
       // this._auth = views.get('auth');
     }
     _issuesModel(issues) {
       this._model = issues;
+      // TODO: This shouldn't be necessary.
       setTimeout(() => this._fetch(), 2000);
     }
     _issuesChange(e) {
@@ -45,6 +47,7 @@ defineParticle(({Particle}) => {
           url: item.url,
           labels: item.labels.map(l => l.name).join(', '),
           assignees: item.assignees.map(a => a.login).join(', '),
+          state: item.state,
         };
         if (item.milestone) {
           result.milestone = item.milestone.url;
@@ -52,10 +55,11 @@ defineParticle(({Particle}) => {
         return result;
       });
       for (let newIssue of issues) {
-        // TODO: Also deal with changes by looking at updated.
+        let issue = this._model.find(issue => issue.url == newIssue.url);
         // TODO: don't be n^2.        
-        if (!this._model.find(issue => issue.url == newIssue.url)) {
-          this._issues.store(new this._issues.entityClass(newIssue));
+        if (!issue || issue.updatedAt != newIssue.updatedAt) {
+          issue && this._issues.remove(issue);
+          this._issues.store(new this._issues.entityClass(newIssue));          
         }
       }
     }
