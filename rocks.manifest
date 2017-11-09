@@ -44,6 +44,7 @@ schema Rock
     Text name
   optional
     Text priority
+    Text issues  # comma-separated issues IDs?
 
 particle GetAllRocks in 'get-all-rocks.js'
   GetAllRocks(in [Issue] issues, out [Rock] rocks)
@@ -54,3 +55,12 @@ view TempRocks of Rock in 'temprocks.json'
 particle DisplayRocks in 'display-rocks.js'
   DisplayRocks(in [Rock] rocks)
   consume root
+  
+recipe
+  map as issuesView
+  create as rocksView
+  GetAllRocks
+    issues <- issuesView
+    rocks -> rocksView
+  DisplayRocks
+    rocks <- rocksView
