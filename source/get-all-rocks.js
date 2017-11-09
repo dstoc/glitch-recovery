@@ -24,6 +24,11 @@ defineParticle(({Particle}) => {
       //     this._taskIds[task.githubIssueId] = task.priority || defaultTaskPriority;
       //   }));
       // });
+      
+      // TODO(mmandlis): 
+      // Use "synchronize" instead of "on":
+      // views.get("issues").synchronize(...)
+      
       this.on(views, 'issues', 'change', async (e) => {
 //        debugger;
         var issuesView = views.get("issues");
