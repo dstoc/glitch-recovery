@@ -25,17 +25,25 @@ defineParticle(({Particle}) => {
         }));
       });
       this.on(views, 'issues', 'change', async (e) => {
+//        debugger;
         var issuesView = views.get("issues");
         let issuesMap = {};
         let issuesList = await issuesView.toList();
+
+        var tasksView = views.get("tasks");
+        let tasksList = await tasksView.toList();
+
+        var rocksView = views.get("rocks");
+        let rocksList = await rocksView.toList();
+
         console.log('>>>> ISSUES: ', issuesList.length);
         issuesList.forEach(issue => {
           issuesMap[issue.url.match(/.*\/([0-9]+)/)[1]] = issue;
         });
 
         let issuesByRock = {};
-        var tasksView = views.get("tasks");
-        let tasksList = await tasksView.toList();
+        // var tasksView = views.get("tasks");
+        // let tasksList = await tasksView.toList();
         let taskPriorities = {};
         let taskIds = {};
         tasksList.forEach(task => {
@@ -89,8 +97,8 @@ defineParticle(({Particle}) => {
         //tasksList = await tasksView.toList();  // for debugging ONLY.
 
 
-        var rocksView = views.get("rocks");
-        let rocksList = await rocksView.toList();
+        // var rocksView = views.get("rocks");
+        // let rocksList = await rocksView.toList();
         let rocksMap = {};
         rocksList.forEach(rock => {
           rocksMap[rock.githubMilestoneId] = rock.priority;
