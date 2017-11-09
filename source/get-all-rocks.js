@@ -33,7 +33,7 @@ defineParticle(({Particle}) => {
           // Find the corresponding issue from issues list.
           if (issuesMap[task.githubIssueId]) {
             let issue = issuesMap[task.githubIssueId];
-            let issueMilestoneId = issue.milestone.match(/.*\/([0-9]+)/)[1];
+            let issueMilestoneId = issue.milestone ? issue.milestone.match(/.*\/([0-9]+)/)[1] : 0;
             if (issue.title != task.name || issueMilestoneId != task.githubMilestoneId) {
               tasksView.remove(task);
               return;
@@ -57,7 +57,7 @@ defineParticle(({Particle}) => {
 
             let task = new Task({
               name: issue.title,
-              githubMilestoneId: issue.milestone.match(/.*\/([0-9]+)/)[1],
+              githubMilestoneId: issue.milestone ? issue.milestone.match(/.*\/([0-9]+)/)[1] : 0,
               priority: taskPriorities[issueId] || defaultTaskPriority,
               githubIssueId: issueId
             });
@@ -83,16 +83,18 @@ defineParticle(({Particle}) => {
 
         let Rock = rocksView.entityClass;
         Object.keys(issuesByRock).forEach(rockId => {
-          let rock = new Rock({
-            name: rockId > 0 ? `This is rock: ${rockId}` : 'other',  // TODO: need to fetch milestone name
-            priority: rocksMap[rockId] || defaultRockPriority,
-            githubIssueIds: issuesByRock[rockId].join(','),
-            githubMilestoneId: rockId
-          });
-          rocksView.store(rock);
+          if (!rocksMap[rockId]) {
+            let rock = new Rock({
+              name: rockId > 0 ? `This is rock: ${rockId}` : 'other',  // TODO: need to fetch milestone name
+              priority: rocksMap[rockId] || defaultRockPriority,
+              githubIssueIds: issuesByRock[rockId].join(','),
+              githubMilestoneId: rockId
+            });
+            rocksView.store(rock);
+          }
         });
 
-        //rocksList = await rocksView.toList();  /// for debugging ONLY.
+        rocksList = await rocksView.toList();  /// for debugging ONLY.
       });
     }
   }
