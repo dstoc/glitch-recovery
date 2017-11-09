@@ -4,4 +4,33 @@ schema Issue
     Text title
     Text updatedAt
   optional
-    Text labels
+    Text labels # comma separated?
+    Text assignees # comma separated?
+    
+schema Repository
+  normative
+    Text owner
+    Text repo
+    
+schema ETag
+  normative
+    Text etag
+    
+schema GitHubAuth
+    
+particle GitHubIssues in 'github-issues.js'
+  GitHubIssues(in GitHubAuth auth, inout ETag etag, inout [Issue] issues)
+  
+
+schema Rock
+  normative
+    Text name
+  optional
+    Text priority
+
+particle GetAllRocks in 'get-all-rocks.js'
+  GetAllRocks(in [Issue] issues, out [Rock] rocks)
+
+particle DisplayRocks in 'display-rocks.js'
+  DisplayRocks(in [Rock] rocks)
+    consume root
