@@ -81,9 +81,7 @@ ${rockStyles}
       let rockToUpdate = rocksList[e.data.key];
       let newRock = new rocks.entityClass({priority: e.data.value}, Object.assign(rockToUpdate));
       rocks.remove(rockToUpdate);
-        rocks.store(newRock);
-      // new rocks.entityClass() {}
-      debugger;
+      rocks.store(newRock);
     }
   };
 

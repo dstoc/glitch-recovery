@@ -35,8 +35,8 @@ defineParticle(({Particle}) => {
             if (item.url == last.url) {
               this._issues.remove(item);
             }
-            last = item;
           }
+          last = item;
         }
       }
     }
