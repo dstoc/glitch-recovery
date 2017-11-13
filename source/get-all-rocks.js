@@ -83,7 +83,15 @@ defineParticle(({Particle}) => {
           if (!tasksByRock[rock.githubMilestoneId]) {
             tasksByRock[rock.githubMilestoneId] = {};
           }
-          rock.githubIssueIds.split(',').forEach(task => tasksByRock[rock.githubMilestoneId][task.githubIssueId] = true);
+          if (rock.githubIssueIds) {
+            rock.githubIssueIds.split(',').forEach(taskId => {
+              if (!!taskId) {
+                tasksByRock[rock.githubMilestoneId][taskId] = true;
+              } else {
+                console.log('?????? bad task ID ??????');
+              }
+            });
+          }
         });
         // Delete removed tasks from the map.
         removedTasks.forEach(removedTask => {
