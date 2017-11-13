@@ -14,13 +14,13 @@ let defaultMilestoneId = "1234567890";
 
 defineParticle(({Particle}) => {
   return class GetAllRocks extends Particle {
-    setViews1(views) {
+    setViews(views) {
       let Task = views.get("tasks").entityClass;
-      let getIssueId = (issue) => issue.url.match(/.*\/([0-9]+)/)[1];
-      let getIssueMilestoneId = (issue) => issue.milestone ? issue.milestone.match(/.*\/([0-9]+)/)[1] : defaultMilestoneId;
+      let getIssueId = (issue) => issue.rawData.url.match(/.*\/([0-9]+)/)[1];
+      let getIssueMilestoneId = (issue) => issue.rawData.milestone ? issue.rawData.milestone.match(/.*\/([0-9]+)/)[1] : defaultMilestoneId;
       let issueToTask = (issue, priority) => {
         return new Task({
-              name: issue.title,
+              name: issue.rawData.title,
               githubMilestoneId: getIssueMilestoneId(issue),
               priority: priority || defaultTaskPriority,
               githubIssueId: getIssueId(issue)
@@ -40,6 +40,7 @@ defineParticle(({Particle}) => {
           let task = tasksList.find(task => task.githubIssueId == getIssueId(issue));
           if (task) {
             tasksView.remove(task);
+            console.log('----------------- Remove: ', issue.rawData.url, ' (deleted)');
           }
         });
 
@@ -47,29 +48,34 @@ defineParticle(({Particle}) => {
         let newTasks = [];
         addedIssues.forEach(issue => {
           let task = tasksList.find(task => task.githubIssueId == getIssueId(issue));
-          // If task doesn't exist, add it.
-          if (!task) {
+          if (task) {
+            // If task changed, remove and re-add it.
+            if (issue.rawData.title != task.name || getIssueMilestoneId(issue) != task.githubMilestoneId) {
+              newTasks.push(issueToTask(issue, task.priority));
+              console.log('----- Remove: ', issue.rawData.url, ' (changed)');
+              tasksView.remove(task);
+            }
+          } else {
+            // If task doesn't exist, add it.
             newTasks.push(issueToTask(issue));
-          }
-          // If task changed, remove and re-add it.
-          if (issue.title != task.name || getIssueMilestoneId(issue) != task.githubMilestoneId) {
-            newTasks.push(issueToTask(issue, task.priority));
-            tasksView.remove(task);
           }
         });
 
         // Add new tasks, and re-append changed (and previously removed) tasks.
         newTasks.forEach(task => {
+          console.log('++++++ Add: ', task.githubIssueId);
           tasksView.store(task);
         });
-      }
+      };
       views.get("issues").synchronize('change', callback, callback, this);
       
-      let tasksCallback = asyc
-      views.get("tasks").synchronize('change', tasksCallback, tasksCallback, this);
+      // let tasksCallback = async (e) => {
+      //   console.log('TASKS ADDED: ', e.add, '; REMOVED: ', e.remove);
+      // };
+      // views.get("tasks").synchronize('change', tasksCallback, tasksCallback, this);
     }
 
-    setViews(views) {
+    setViews1(views) {
       //this._taskIds = {};
       // this.on(views, 'tasks', 'change', e => {
       //   // debugger;
