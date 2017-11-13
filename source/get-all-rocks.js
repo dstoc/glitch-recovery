@@ -28,6 +28,11 @@ defineParticle(({Particle}) => {
       };
 
       let issuesCallback = async (e) => {
+        if (!e.add && !e.remove.length == 0) {
+          // TODO: what is the event if an entity has changed???
+          return;
+        }
+
         let addedIssues = e.add || [];
         let removedIssues = e.remove || [];
         // TODO: what is the event if an entity has changed???
@@ -71,10 +76,13 @@ defineParticle(({Particle}) => {
       
       let tasksCallback = async (e) => {
         console.log('TASKS ADDED: ', e.add, '; REMOVED: ', e.remove);
+        if (e.add.length == 0 && e.remove.length == 0) {
+          // TODO: what is the event if an entity has changed???
+          return;
+        }
         let addedTasks = e.add || [];
         let removedTasks = e.remove || [];
-        // TODO: what is the event if an entity has changed???
-
+        
         var rocksView = views.get("rocks");
         let rocksList = await rocksView.toList();
         let tasksByRock = {};
@@ -112,7 +120,7 @@ defineParticle(({Particle}) => {
         rocksList.forEach(rock => {
           // If the updated tasks list for the rock is empty, remove the rock.
           // TODO: or do we want to keep it anyway? mark as resolved?.
-          if (tasksByRock[rock.githubMilestoneId].size == 0) {
+          if (Object.keys(tasksByRock[rock.githubMilestoneId]).length == 0) {
             rocksView.remove(rock);
             console.log('-------- REMOVE ROCK: ', rock.githubMilestoneId, ' (resolved).');
           } else {
