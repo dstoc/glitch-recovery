@@ -78,8 +78,25 @@ defineParticle(({Particle}) => {
         var rocksView = views.get("rocks");
         let rocksList = await rocksView.toList();
         let tasksByRock = {};
+        // Initialize map of { rockId => list of task IDs}
         rocksList.forEach(rock => {
-          
+          if (!tasksByRock[rock.githubMilestoneId]) {
+            tasksByRock[rock.githubMilestoneId] = {}
+          }
+          rock.githubIssueIds.split(',').forEach(task => tasksByRock[rock.githubMilestoneId][task.githubIssueId] = true);
+        });
+        // Delete removed tasks from the map.
+        removedTasks.forEach(removedTask => {
+          if (tasksByRock[removedTask.githubMilestoneId]) {
+            delete tasksByRock[removedTask.githubMilestoneId][removedTask.githubIssueId];
+          }
+        });
+        // Add new tasks (and rocks, if applicable) to the map.
+        addedTasks.forEach(addedTask => {
+          if (!tasksByRock[addedTask.githubMilestoneId]) {
+            tasksByRock[addedTask.githubMilestoneId] = {};
+          }
+          tasksByRock[addedTask.githubMilestoneId][addedTask.githubIssueId] = true;
         });
       };
       
