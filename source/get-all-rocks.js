@@ -28,9 +28,22 @@ defineParticle(({Particle}) => {
       // TODO(mmandlis): 
       // Use "synchronize" instead of "on":
       // views.get("issues").synchronize(...)
+
+//   on(type, callback, target) {
+//     var dataFreeCallback = (d) => callback();
+//     this.synchronize(type, dataFreeCallback, dataFreeCallback, target);
+//   }
+
+//   synchronize(type, modelCallback, callback, target) {
+
       
-      this.on(views, 'issues', 'change', async (e) => {
+      //views.get("issues").synchronize('change', callback, callback, this);
+
+      
+      //this.on(views, 'issues', 'change', 
+      let callback = async (e) => {
 //        debugger;
+        console.log('>>>>>> CALLBACK!!!!!!!!!!');
         var issuesView = views.get("issues");
         let issuesMap = {};
         let issuesList = await issuesView.toList();
@@ -41,7 +54,7 @@ defineParticle(({Particle}) => {
         var rocksView = views.get("rocks");
         let rocksList = await rocksView.toList();
 
-        console.log('>>>> ISSUES: ', issuesList.length);
+        console.log('>>>> ISSUES: ', issuesList.length, '; tasks = ', tasksList.length, '; rocks = ', rocksList.length);
         issuesList.forEach(issue => {
           issuesMap[issue.url.match(/.*\/([0-9]+)/)[1]] = issue;
         });
@@ -143,7 +156,10 @@ defineParticle(({Particle}) => {
 //         //// END DEBUG
 
 //         console.log('==============================================');
-      });
+      }; //);
+      
+      //this.on(views, 'issues', 'change', callback);
+      views.get("issues").synchronize('change', callback, callback, this);
     }
   }
 });
