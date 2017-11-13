@@ -56,16 +56,17 @@ defineParticle(({Particle}) => {
             newTasks.push(issueToTask(issue, task.priority));
             tasksView.remove(task);
           }
-
         });
 
         // Add new tasks, and re-append changed (and previously removed) tasks.
         newTasks.forEach(task => {
           tasksView.store(task);
         });
-        
       }
       views.get("issues").synchronize('change', callback, callback, this);
+      
+      let tasksCallback = asyc
+      views.get("tasks").synchronize('change', tasksCallback, tasksCallback, this);
     }
 
     setViews(views) {
