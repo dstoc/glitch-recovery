@@ -13,14 +13,14 @@ var defaultTaskPriority = "2";
 
 defineParticle(({Particle}) => {
   return class GetAllRocks extends Particle {
-    setViews(views) {
+    setViews1(views) {
       let callback = async (e) => {
         
       }
       views.get("issues").synchronize('change', callback, callback, this);
     }
 
-    setViews1(views) {
+    setViews(views) {
       //this._taskIds = {};
       // this.on(views, 'tasks', 'change', e => {
       //   // debugger;
