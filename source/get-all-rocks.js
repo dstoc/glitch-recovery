@@ -15,7 +15,11 @@ defineParticle(({Particle}) => {
   return class GetAllRocks extends Particle {
     setViews1(views) {
       let callback = async (e) => {
-        le.add
+        let addedIssues = e.add;
+        let removedIssues = e.remove;
+        // TODO: what is the event if an entity has changed???
+        
+        addedIssues.concat(removedIssues).forEach()
       }
       views.get("issues").synchronize('change', callback, callback, this);
     }
