@@ -41,6 +41,9 @@ defineParticle(({Particle}) => {
 
       
       //this.on(views, 'issues', 'change', 
+      let modelCallback = async (e) => {
+        
+      };
       let callback = async (e) => {
 //        debugger;
         console.log('>>>>>> CALLBACK!!!!!!!!!!');
