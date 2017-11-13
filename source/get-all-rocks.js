@@ -81,7 +81,7 @@ defineParticle(({Particle}) => {
         // Initialize map of { rockId => list of task IDs}
         rocksList.forEach(rock => {
           if (!tasksByRock[rock.githubMilestoneId]) {
-            tasksByRock[rock.githubMilestoneId] = {}
+            tasksByRock[rock.githubMilestoneId] = {};
           }
           rock.githubIssueIds.split(',').forEach(task => tasksByRock[rock.githubMilestoneId][task.githubIssueId] = true);
         });
@@ -91,12 +91,42 @@ defineParticle(({Particle}) => {
             delete tasksByRock[removedTask.githubMilestoneId][removedTask.githubIssueId];
           }
         });
+        let newRockIds = [];
         // Add new tasks (and rocks, if applicable) to the map.
         addedTasks.forEach(addedTask => {
           if (!tasksByRock[addedTask.githubMilestoneId]) {
             tasksByRock[addedTask.githubMilestoneId] = {};
+            newRockIds.push(addedTask.githubMilestoneId);
           }
           tasksByRock[addedTask.githubMilestoneId][addedTask.githubIssueId] = true;
+        });
+
+        rocksList.forEach(rock => {
+          // If the updated tasks list for the rock is empty, remove the rock.
+          // TODO: or do we want to keep it anyway? mark as resolved?.
+          if (tasksByRock[rock.githubMilestoneId].size == 0) {
+            rocksView.remove(rock);
+            console.log('-------- REMOVE ROCK: ', rock.githubMilestoneId, ' (resolved).');
+          } else {
+            // The list of tasks for this rock changed. Remove it now, and re-add later.
+            if (Object.keys(tasksByRock[rock.githubMilestoneId]).join(',') != rock.githubIssueIds) {
+              newRockIds.push(rock.githubMilestoneId);
+              rocksView.remove(rock);
+              console.log('-------- REMOVE ROCK: ', rock.githubMilestoneId, ' (updated).');
+            }
+          }
+        });
+        // Add new rocks (or re-add updated ones that were just removed)
+        let Rock = rocksView.entityClass;
+        newRockIds.forEach(newRockId => {
+          let rock =  new Rock({
+            name: `This is "${newRockId}" rock`,
+            priority: /*rocksMap[rockId] ||*/ defaultRockPriority,
+            githubIssueIds: Object.keys(tasksByRock[newRockId]).join(','),
+            githubMilestoneId: newRockId
+          });
+          console.log('+++++++ ADDED ROCK: ', newRockId);
+          rocksView.store(rock);
         });
       };
       
