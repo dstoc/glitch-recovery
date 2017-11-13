@@ -14,6 +14,9 @@ var defaultTaskPriority = "2";
 defineParticle(({Particle}) => {
   return class GetAllRocks extends Particle {
     setViews1(views) {
+      let getIssueId = (issue) => issue.url.match(/.*\/([0-9]+)/)[1];
+      let getIssueMilestoneId = (issue) => issue.milestone ? issue.milestone.match(/.*\/([0-9]+)/)[1] : '1234567890';
+
       let callback = async (e) => {
         let addedIssues = e.add;
         let removedIssues = e.remove;
@@ -22,11 +25,31 @@ defineParticle(({Particle}) => {
         var tasksView = views.get("tasks");
         let tasksList = await tasksView.toList();
 
-        addedIssues.concat(removedIssues).forEach(issue => {
-          removeIssueFromTasks(tasksView, issue);          
+        // Remove removed issues from tasks.
+        removedIssues.forEach(issue => {
+          let task = tasksList.find(task => task.githubIssueId == getIssueId(issue));
+          if (task) {
+            tasksView.remove(task);
+          }
         });
+
+        // 
+        let newTasks = [];
         addedIssues.forEach(issue => {
-          addIssueToTasks(tasksList, issue);
+          let task = tasksList.find(task => task.githubIssueId == getIssueId(issue));
+          // If task doesn't exist, add it.
+          if (!task) {
+            newTasks.push(issueToTask(issue));
+          }
+          // If task changed, remove and re-add it.
+          if (issue.title != task.name || issueMilestoneId != task.githubMilestoneId) {
+            
+          }
+
+        });
+        // Add new tasks, and re-append changed (and previously removed) tasks.
+        newTasks.forEach(task => {
+          tasksView.store(task);
         });
         
       }
