@@ -53,10 +53,12 @@ defineParticle(({Particle}) => {
           }
           // If task changed, remove and re-add it.
           if (issue.title != task.name || getIssueMilestoneId(issue) != task.githubMilestoneId) {
+            newTasks.push(issueToTask(issue, task.priority));
             tasksView.remove(task);
           }
 
         });
+
         // Add new tasks, and re-append changed (and previously removed) tasks.
         newTasks.forEach(task => {
           tasksView.store(task);
