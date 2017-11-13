@@ -31,7 +31,8 @@ schema Rock
   optional
     Text priority
     Text githubIssueIds    # comma-separated issues IDs?
-    URL githubMilestoneId
+    # URL githubMilestoneId
+    Text githubMilestoneId
 
 schema Task
   normative

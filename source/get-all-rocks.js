@@ -27,7 +27,7 @@ defineParticle(({Particle}) => {
         });
       };
 
-      let callback = async (e) => {
+      let issuesCallback = async (e) => {
         let addedIssues = e.add || [];
         let removedIssues = e.remove || [];
         // TODO: what is the event if an entity has changed???
@@ -67,12 +67,23 @@ defineParticle(({Particle}) => {
           tasksView.store(task);
         });
       };
-      views.get("issues").synchronize('change', callback, callback, this);
+      views.get("issues").synchronize('change', issuesCallback, issuesCallback, this);
       
-      // let tasksCallback = async (e) => {
-      //   console.log('TASKS ADDED: ', e.add, '; REMOVED: ', e.remove);
-      // };
-      // views.get("tasks").synchronize('change', tasksCallback, tasksCallback, this);
+      let tasksCallback = async (e) => {
+        console.log('TASKS ADDED: ', e.add, '; REMOVED: ', e.remove);
+        let addedTasks = e.add || [];
+        let removedTasks = e.remove || [];
+        // TODO: what is the event if an entity has changed???
+
+        var rocksView = views.get("rocks");
+        let rocksList = await rocksView.toList();
+        let tasksByRock = {};
+        rocksList.forEach(rock => {
+          
+        });
+      };
+      
+      views.get("tasks").synchronize('change', tasksCallback, tasksCallback, this);
     }
 
     setViews1(views) {
