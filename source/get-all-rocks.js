@@ -28,7 +28,7 @@ defineParticle(({Particle}) => {
       };
 
       let issuesCallback = async (e) => {
-        if (!e.add && !e.remove.length == 0) {
+        if (!e.add && !e.remove) {
           // TODO: what is the event if an entity has changed???
           return;
         }
@@ -76,12 +76,12 @@ defineParticle(({Particle}) => {
       
       let tasksCallback = async (e) => {
         console.log('TASKS ADDED: ', e.add, '; REMOVED: ', e.remove);
-        if (e.add.length == 0 && e.remove.length == 0) {
+        if (!e.add && !e.remove) {
           // TODO: what is the event if an entity has changed???
           return;
         }
-        let addedTasks = e.add || [];
-        let removedTasks = e.remove || [];
+        let addedTasks = (e.add || []).map(t => t.rawData);
+        let removedTasks = (e.remove || []).map(t => t.rawData);
         
         var rocksView = views.get("rocks");
         let rocksList = await rocksView.toList();
