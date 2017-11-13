@@ -15,7 +15,7 @@ defineParticle(({Particle}) => {
   return class GetAllRocks extends Particle {
     setViews1(views) {
       let callback = async (e) => {
-        
+        le.add
       }
       views.get("issues").synchronize('change', callback, callback, this);
     }
