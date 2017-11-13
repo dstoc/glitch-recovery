@@ -10,16 +10,26 @@
 
 var defaultRockPriority = "1";
 var defaultTaskPriority = "2";
+let defaultMilestoneId = "1234567890";
 
 defineParticle(({Particle}) => {
   return class GetAllRocks extends Particle {
     setViews1(views) {
+      let Task = views.get("tasks").entityClass;
       let getIssueId = (issue) => issue.url.match(/.*\/([0-9]+)/)[1];
-      let getIssueMilestoneId = (issue) => issue.milestone ? issue.milestone.match(/.*\/([0-9]+)/)[1] : '1234567890';
+      let getIssueMilestoneId = (issue) => issue.milestone ? issue.milestone.match(/.*\/([0-9]+)/)[1] : defaultMilestoneId;
+      let issueToTask = (issue, priority) => {
+        return new Task({
+              name: issue.title,
+              githubMilestoneId: getIssueMilestoneId(issue),
+              priority: priority || defaultTaskPriority,
+              githubIssueId: getIssueId(issue)
+        });
+      };
 
       let callback = async (e) => {
-        let addedIssues = e.add;
-        let removedIssues = e.remove;
+        let addedIssues = e.add || [];
+        let removedIssues = e.remove || [];
         // TODO: what is the event if an entity has changed???
 
         var tasksView = views.get("tasks");
@@ -42,8 +52,8 @@ defineParticle(({Particle}) => {
             newTasks.push(issueToTask(issue));
           }
           // If task changed, remove and re-add it.
-          if (issue.title != task.name || issueMilestoneId != task.githubMilestoneId) {
-            
+          if (issue.title != task.name || getIssueMilestoneId(issue) != task.githubMilestoneId) {
+            tasksView.remove(task);
           }
 
         });
