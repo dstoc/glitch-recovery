@@ -18,8 +18,17 @@ defineParticle(({Particle}) => {
         let addedIssues = e.add;
         let removedIssues = e.remove;
         // TODO: what is the event if an entity has changed???
+
+        var tasksView = views.get("tasks");
+        let tasksList = await tasksView.toList();
+
+        addedIssues.concat(removedIssues).forEach(issue => {
+          removeIssueFromTasks(tasksView, issue);          
+        });
+        addedIssues.forEach(issue => {
+          addIssueToTasks(tasksList, issue);
+        });
         
-        addedIssues.concat(removedIssues).forEach()
       }
       views.get("issues").synchronize('change', callback, callback, this);
     }
