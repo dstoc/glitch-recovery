@@ -20,11 +20,11 @@ defineParticle(({Particle}) => {
     }
     setViews(views) {
       let Task = views.get("tasks").entityClass;
-      let getIssueId = (issue) => issue.rawData.url.match(/.*\/([0-9]+)/)[1];
-      let getIssueMilestoneId = (issue) => issue.rawData.milestone ? issue.rawData.milestone.match(/.*\/([0-9]+)/)[1] : defaultMilestoneId;
+      let getIssueId = (issue) => issue.url.match(/.*\/([0-9]+)/)[1];
+      let getIssueMilestoneId = (issue) => issue.milestone ? issue.milestone.match(/.*\/([0-9]+)/)[1] : defaultMilestoneId;
       let issueToTask = (issue, priority) => {
         return new Task({
-          name: issue.rawData.title,
+          name: issue.title,
           githubMilestoneId: getIssueMilestoneId(issue),
           priority: priority || defaultTaskPriority,
           githubIssueId: getIssueId(issue)
@@ -37,8 +37,8 @@ defineParticle(({Particle}) => {
           return;
         }
 
-        let addedIssues = e.add || [];
-        let removedIssues = e.remove || [];
+        let addedIssues = (e.add || []).map(t => t.rawData);;
+        let removedIssues = (e.remove || []).map(t => t.rawData);;
         // TODO: what is the event if an entity has changed???
 
         var tasksView = views.get("tasks");
