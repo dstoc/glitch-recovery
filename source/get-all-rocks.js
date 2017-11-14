@@ -10,7 +10,7 @@
 
 var defaultRockPriority = "1";
 var defaultTaskPriority = "2";
-let defaultMilestoneId = "1234567890";
+let defaultMilestoneId = "0";
 
 defineParticle(({Particle}) => {
   return class GetAllRocks extends Particle {
@@ -88,10 +88,8 @@ defineParticle(({Particle}) => {
         let removedTasks = (e.remove || []).map(t => t.rawData);
         
         var rocksView = views.get("rocks");
-        //let rocksList = await rocksView.toList();
         let tasksByRock = {};
         // Initialize map of { rockId => list of task IDs}
-        //rocksList.forEach(rock => {
         Object.values(this._rockById).forEach(rock => {
           if (!tasksByRock[rock.githubMilestoneId]) {
             tasksByRock[rock.githubMilestoneId] = {};
@@ -122,7 +120,6 @@ defineParticle(({Particle}) => {
           tasksByRock[addedTask.githubMilestoneId][addedTask.githubIssueId] = true;
         });
 
-        //rocksList.forEach(rock => {
         Object.values(this._rockById).forEach(rock => {
           // If the updated tasks list for the rock is empty, remove the rock.
           // TODO: or do we want to keep it anyway? mark as resolved?.
@@ -153,8 +150,9 @@ defineParticle(({Particle}) => {
         });
       };
       
-      views.get("tasks").synchronize('change', tasksCallback, tasksCallback, this);
+      views.get("tasks").synchronize('change', tasksCallback /*() => {}*/, tasksCallback, this);
 
+      // Rocks handle change-event handler.
       this.on(views, 'rocks', 'change', async (e) => {
         var rocksView = views.get("rocks");
         let rocksList = await rocksView.toList();
@@ -165,157 +163,5 @@ defineParticle(({Particle}) => {
         });
       });
     }
-/*
-    setViews1(views) {
-      //this._taskIds = {};
-      // this.on(views, 'tasks', 'change', e => {
-      //   // debugger;
-      //   // console.log('hello world!!!!!!!!!!!');
-      //   var tasksView = views.get("tasks");
-      //   tasksView.toList().then(tasks => tasks.forEach(task => {
-      //     console.log('######## ', task.githubIssueId, '->', task.priority);
-      //     this._taskIds[task.githubIssueId] = task.priority || defaultTaskPriority;
-      //   }));
-      // });
-      
-      // TODO(mmandlis): 
-      // Use "synchronize" instead of "on":
-      // views.get("issues").synchronize(...)
-
-//   on(type, callback, target) {
-//     var dataFreeCallback = (d) => callback();
-//     this.synchronize(type, dataFreeCallback, dataFreeCallback, target);
-//   }
-
-//   synchronize(type, modelCallback, callback, target) {
-
-      
-      //views.get("issues").synchronize('change', callback, callback, this);
-
-      
-      //this.on(views, 'issues', 'change', 
-      let modelCallback = async (e) => {
-        console.log('HELLO WORLD!!!!');
-      };
-      let callback = async (e) => {
-//        debugger;
-        console.log('>>>>>> CALLBACK!!!!!!!!!!');
-        var issuesView = views.get("issues");
-        let issuesMap = {};
-        let issuesList = await issuesView.toList();
-
-        var tasksView = views.get("tasks");
-        let tasksList = await tasksView.toList();
-
-        var rocksView = views.get("rocks");
-        let rocksList = await rocksView.toList();
-
-        console.log('>>>> ISSUES: ', issuesList.length, '; tasks = ', tasksList.length, '; rocks = ', rocksList.length);
-        issuesList.forEach(issue => {
-          issuesMap[issue.url.match(/.*\/([0-9]+)/)[1]] = issue;
-        });
-
-        let issuesByRock = {};
-        // var tasksView = views.get("tasks");
-        // let tasksList = await tasksView.toList();
-        let taskPriorities = {};
-        let taskIds = {};
-        tasksList.forEach(task => {
-          taskPriorities[task.githubIssueId] = task.priority || defaultTaskPriority;
-          
-          // Find the corresponding issue from issues list.
-          if (issuesMap[task.githubIssueId]) {
-            let issue = issuesMap[task.githubIssueId];
-            let issueMilestoneId = issue.milestone ? issue.milestone.match(/.*\/([0-9]+)/)[1] : '1234567890';
-            if (issue.title != task.name || issueMilestoneId != task.githubMilestoneId) {
-              //console.log('--------- REMOVE TASK: ', task.githubIssueId);
-              tasksView.remove(task);
-              return;
-            }
-          }
-          taskIds[task.githubIssueId] = true;
-
-          // Add the task to issues by rock map
-          let rockId = task.githubMilestoneId || '1234567890';
-          if (!issuesByRock[rockId]) {
-            issuesByRock[rockId] = [];
-          }
-          issuesByRock[rockId].push(task.githubIssueId);
-        });
-
-        let Task = tasksView.entityClass;
-        console.log('>>>>> ISSUES-MAP KEYS: ', Object.keys(issuesMap).length, '(', Object.keys(issuesMap).join(':'), ')');
-        Object.keys(issuesMap).forEach(issueId => {
-          // This is a new issue, or an updated issues that was removed from tasks view.
-          if (!taskIds[issueId]) { // && !this._taskIds[issueId]) {
-            //console.log('?????????', issueId, '->', this._taskIds[issueId]);
-            let issue = issuesMap[issueId];
-
-            let task = new Task({
-              name: issue.title,
-              githubMilestoneId: issue.milestone ? issue.milestone.match(/.*\/([0-9]+)/)[1] : '1234567890',
-              priority: taskPriorities[issueId] || defaultTaskPriority,
-              githubIssueId: issueId
-            });
-            //console.log('>>>>>> NEW TASK: ', issueId);
-            tasksView.store(task);
-
-            // Add the task to issues by rock map
-            let rockId = task.githubMilestoneId || '1234567890';
-            if (!issuesByRock[rockId]) {
-              issuesByRock[rockId] = [];
-            }
-            issuesByRock[rockId].push(task.githubIssueId);
-          }
-        });
-        //tasksList = await tasksView.toList();  // for debugging ONLY.
-
-
-        // var rocksView = views.get("rocks");
-        // let rocksList = await rocksView.toList();
-        let rocksMap = {};
-        rocksList.forEach(rock => {
-          rocksMap[rock.githubMilestoneId] = rock.priority;
-        });
-        console.log('>>>> ROCKS LIST HAS ROCKS: ', rocksList.length);
-        // console.log('>>>> ROCK MAP HAS THE FOLLOWING IDS: ', Object.keys(rocksMap).join(', '));
-        console.log('>>>> ISSUES BY ROCK HAS THE FOLLOWING ROCK IDS: ', Object.keys(issuesByRock).join(', '));
-
-        
-        let Rock = rocksView.entityClass;
-        Object.keys(issuesByRock).forEach(rockId => {
-          if (!rocksMap[rockId]) {
-            let rock = new Rock({
-              name: rockId != '1234567890' ? `This is rock: ${rockId}` : 'other',  // TODO: need to fetch milestone name
-              priority: rocksMap[rockId] || defaultRockPriority,
-              githubIssueIds: issuesByRock[rockId].join(', '),
-              githubMilestoneId: rockId
-            });
-            console.log('++++++++++++++++ ADDING ROCK: ', rockId, '(', rock.githubMilestoneId, ')');
-            if (rockId == 0 || rockId == '0') {
-              console.log('test');
-            }
-            rocksView.store(rock);
-          }
-          // TODO: Update rocks, if changed
-        });
-
-//         rocksList = await rocksView.toList();  /// for debugging ONLY.
-//         console.log('>>>> ROCKS LIST HAS ROCKS: ', rocksList.length);
-//         //// debug
-//         let debugRocksMap = {};
-//         rocksList.forEach(rock => {
-//           debugRocksMap[rock.githubMilestoneId] = rock.priority;
-//         });
-//         console.log('>>>> DEBUGGGGGG ROCK MAP HAS THE FOLLOWING IDS: ', Object.keys(debugRocksMap).join(','));
-
-//         //// END DEBUG
-
-//         console.log('==============================================');
-      }; //);
-      
-      //this.on(views, 'issues', 'change', callback);
-      views.get("issues").synchronize('change', modelCallback, callback, this);
-    } */
   }
 });
