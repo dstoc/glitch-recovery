@@ -124,7 +124,7 @@ defineParticle(({Particle}) => {
           // If the updated tasks list for the rock is empty, remove the rock.
           // TODO: or do we want to keep it anyway? mark as resolved?.
           if (Object.keys(tasksByRock[rock.githubMilestoneId]).length == 0) {
-            delete this._rockById;
+            delete this._rockById[rock.githubMilestoneId];
             rocksView.remove(rock);
             console.log('Removing rock: ', rock.githubMilestoneId, ' (resolved).');
           } else {
