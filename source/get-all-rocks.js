@@ -49,19 +49,19 @@ defineParticle(({Particle}) => {
           let task = tasksList.find(task => task.githubIssueId == getIssueId(issue));
           if (task) {
             tasksView.remove(task);
-            //console.log('----------------- Remove: ', issue.rawData.url, ' (deleted)');
+            console.log('Removing task: ', getIssueId(issue));
           }
         });
 
-        // 
         let newTasks = [];
+        let updatedTasks = {};
         addedIssues.forEach(issue => {
           let task = tasksList.find(task => task.githubIssueId == getIssueId(issue));
           if (task) {
             // If task changed, remove and re-add it.
-            if (issue.rawData.title != task.name || getIssueMilestoneId(issue) != task.githubMilestoneId) {
+            if (issue.title != task.name || getIssueMilestoneId(issue) != task.githubMilestoneId) {
               newTasks.push(issueToTask(issue, task.priority));
-              //console.log('----- Remove: ', issue.rawData.url, ' (changed)');
+              updatedTasks[task.githubIssueId] = true;
               tasksView.remove(task);
             }
           } else {
@@ -72,7 +72,7 @@ defineParticle(({Particle}) => {
 
         // Add new tasks, and re-append changed (and previously removed) tasks.
         newTasks.forEach(task => {
-          //console.log('++++++ Add: ', task.githubIssueId);
+          console.log(`${updatedTasks[task.githubIssueId] ? 'Updating' : 'Adding'} task: ${task.githubIssueId}`);
           tasksView.store(task);
         });
       };
