@@ -14,16 +14,20 @@ let defaultMilestoneId = "1234567890";
 
 defineParticle(({Particle}) => {
   return class GetAllRocks extends Particle {
+    constructor() {
+      super();
+      this.rocksById = {};
+    }
     setViews(views) {
       let Task = views.get("tasks").entityClass;
       let getIssueId = (issue) => issue.rawData.url.match(/.*\/([0-9]+)/)[1];
       let getIssueMilestoneId = (issue) => issue.rawData.milestone ? issue.rawData.milestone.match(/.*\/([0-9]+)/)[1] : defaultMilestoneId;
       let issueToTask = (issue, priority) => {
         return new Task({
-              name: issue.rawData.title,
-              githubMilestoneId: getIssueMilestoneId(issue),
-              priority: priority || defaultTaskPriority,
-              githubIssueId: getIssueId(issue)
+          name: issue.rawData.title,
+          githubMilestoneId: getIssueMilestoneId(issue),
+          priority: priority || defaultTaskPriority,
+          githubIssueId: getIssueId(issue)
         });
       };
 
