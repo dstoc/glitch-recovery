@@ -49,7 +49,7 @@ defineParticle(({Particle}) => {
           let task = tasksList.find(task => task.githubIssueId == getIssueId(issue));
           if (task) {
             tasksView.remove(task);
-            console.log('----------------- Remove: ', issue.rawData.url, ' (deleted)');
+            //console.log('----------------- Remove: ', issue.rawData.url, ' (deleted)');
           }
         });
 
@@ -61,7 +61,7 @@ defineParticle(({Particle}) => {
             // If task changed, remove and re-add it.
             if (issue.rawData.title != task.name || getIssueMilestoneId(issue) != task.githubMilestoneId) {
               newTasks.push(issueToTask(issue, task.priority));
-              console.log('----- Remove: ', issue.rawData.url, ' (changed)');
+              //console.log('----- Remove: ', issue.rawData.url, ' (changed)');
               tasksView.remove(task);
             }
           } else {
@@ -72,14 +72,14 @@ defineParticle(({Particle}) => {
 
         // Add new tasks, and re-append changed (and previously removed) tasks.
         newTasks.forEach(task => {
-          console.log('++++++ Add: ', task.githubIssueId);
+          //console.log('++++++ Add: ', task.githubIssueId);
           tasksView.store(task);
         });
       };
       views.get("issues").synchronize('change', issuesCallback, issuesCallback, this);
       
       let tasksCallback = async (e) => {
-        console.log('TASKS ADDED: ', e.add, '; REMOVED: ', e.remove);
+        //console.log('TASKS ADDED: ', e.add, '; REMOVED: ', e.remove);
         if (!e.add && !e.remove) {
           // TODO: what is the event if an entity has changed???
           return;
@@ -128,13 +128,13 @@ defineParticle(({Particle}) => {
           // TODO: or do we want to keep it anyway? mark as resolved?.
           if (Object.keys(tasksByRock[rock.githubMilestoneId]).length == 0) {
             rocksView.remove(rock);
-            console.log('-------- REMOVE ROCK: ', rock.githubMilestoneId, ' (resolved).');
+            //console.log('-------- REMOVE ROCK: ', rock.githubMilestoneId, ' (resolved).');
           } else {
             // The list of tasks for this rock changed. Remove it now, and re-add later.
             if (Object.keys(tasksByRock[rock.githubMilestoneId]).join(',') != rock.githubIssueIds) {
               newRockIds.push(rock.githubMilestoneId);
               rocksView.remove(rock);
-              console.log('-------- REMOVE ROCK: ', rock.githubMilestoneId, ' (updated).');
+              //console.log('-------- REMOVE ROCK: ', rock.githubMilestoneId, ' (updated).');
             }
           }
         });
@@ -147,7 +147,7 @@ defineParticle(({Particle}) => {
             githubIssueIds: Object.keys(tasksByRock[newRockId]).join(','),
             githubMilestoneId: newRockId
           });
-          console.log('+++++++ ADDED ROCK: ', newRockId);
+          //console.log('+++++++ ADDED ROCK: ', newRockId);
           this._rockById[rock.githubMilestoneId] = rock;
           rocksView.store(rock);
         });
@@ -155,15 +155,17 @@ defineParticle(({Particle}) => {
       
       views.get("tasks").synchronize('change', tasksCallback, tasksCallback, this);
 
-      this.on(views, 'rock', 'change', e => {
+      this.on(views, 'rocks', 'change', async (e) => {
         var rocksView = views.get("rocks");
         let rocksList = await rocksView.toList();
         rocksList.forEach(rock => {
-          if (this._rockById[])
+          // NOTE: if this._rockById was updated from within this particle, 
+          // it will already updated when called here (but no harm in setting it again).
+          this._rockById[rock.githubMilestoneId] = rock;
         });
       });
     }
-
+/*
     setViews1(views) {
       //this._taskIds = {};
       // this.on(views, 'tasks', 'change', e => {
@@ -314,6 +316,6 @@ defineParticle(({Particle}) => {
       
       //this.on(views, 'issues', 'change', callback);
       views.get("issues").synchronize('change', modelCallback, callback, this);
-    }
+    } */
   }
 });

@@ -80,11 +80,11 @@ defineParticle(({Particle}) => {
         let issue = this._model.find(issue => issue.url == newIssue.url);
         // TODO: don't be n^2.        
         if (!issue || issue.updatedAt != newIssue.updatedAt) {
-          console.log(this._model.length, issue && ([issue.updatedAt, newIssue.updatedAt]));
+          //console.log(this._model.length, issue && ([issue.updatedAt, newIssue.updatedAt]));
           issue && this._issues.remove(issue);
 
           //if (newIssue.url.endsWith('499') || newIssue.url.endsWith('455') || newIssue.url.endsWith('487')) {
-            console.log('>>>>>', newIssue.url);
+            //console.log('>>>>>', newIssue.url);
             this._issues.store(new this._issues.entityClass(newIssue));
           //}
         }
