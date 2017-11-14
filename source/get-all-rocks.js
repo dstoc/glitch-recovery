@@ -79,7 +79,6 @@ defineParticle(({Particle}) => {
       views.get("issues").synchronize('change', issuesCallback, issuesCallback, this);
       
       let tasksCallback = async (e) => {
-        //console.log('TASKS ADDED: ', e.add, '; REMOVED: ', e.remove);
         if (!e.add && !e.remove) {
           // TODO: what is the event if an entity has changed???
           return;
@@ -120,18 +119,20 @@ defineParticle(({Particle}) => {
           tasksByRock[addedTask.githubMilestoneId][addedTask.githubIssueId] = true;
         });
 
+        let updatedRocks = {};
         Object.values(this._rockById).forEach(rock => {
           // If the updated tasks list for the rock is empty, remove the rock.
           // TODO: or do we want to keep it anyway? mark as resolved?.
           if (Object.keys(tasksByRock[rock.githubMilestoneId]).length == 0) {
+            delete this._rockById;
             rocksView.remove(rock);
-            //console.log('-------- REMOVE ROCK: ', rock.githubMilestoneId, ' (resolved).');
+            console.log('Removing rock: ', rock.githubMilestoneId, ' (resolved).');
           } else {
             // The list of tasks for this rock changed. Remove it now, and re-add later.
             if (Object.keys(tasksByRock[rock.githubMilestoneId]).join(',') != rock.githubIssueIds) {
               newRockIds.push(rock.githubMilestoneId);
               rocksView.remove(rock);
-              //console.log('-------- REMOVE ROCK: ', rock.githubMilestoneId, ' (updated).');
+              updatedRocks[rock.githubMilestoneId] = true;
             }
           }
         });
@@ -144,7 +145,7 @@ defineParticle(({Particle}) => {
             githubIssueIds: Object.keys(tasksByRock[newRockId]).join(','),
             githubMilestoneId: newRockId
           });
-          //console.log('+++++++ ADDED ROCK: ', newRockId);
+          console.log(`${updatedRocks[rock.githubMilestoneId] ? 'Updating' : 'Adding'} rock: ${newRockId}`);
           this._rockById[rock.githubMilestoneId] = rock;
           rocksView.store(rock);
         });
