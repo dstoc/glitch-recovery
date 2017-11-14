@@ -16,7 +16,7 @@ defineParticle(({Particle}) => {
   return class GetAllRocks extends Particle {
     constructor() {
       super();
-      this.rocksById = {};
+      this._rockById = {};
     }
     setViews(views) {
       let Task = views.get("tasks").entityClass;
@@ -88,10 +88,11 @@ defineParticle(({Particle}) => {
         let removedTasks = (e.remove || []).map(t => t.rawData);
         
         var rocksView = views.get("rocks");
-        let rocksList = await rocksView.toList();
+        //let rocksList = await rocksView.toList();
         let tasksByRock = {};
         // Initialize map of { rockId => list of task IDs}
-        rocksList.forEach(rock => {
+        //rocksList.forEach(rock => {
+        Object.values(this._rockById).forEach(rock => {
           if (!tasksByRock[rock.githubMilestoneId]) {
             tasksByRock[rock.githubMilestoneId] = {};
           }
@@ -121,7 +122,8 @@ defineParticle(({Particle}) => {
           tasksByRock[addedTask.githubMilestoneId][addedTask.githubIssueId] = true;
         });
 
-        rocksList.forEach(rock => {
+        //rocksList.forEach(rock => {
+        Object.values(this._rockById).forEach(rock => {
           // If the updated tasks list for the rock is empty, remove the rock.
           // TODO: or do we want to keep it anyway? mark as resolved?.
           if (Object.keys(tasksByRock[rock.githubMilestoneId]).length == 0) {
@@ -146,11 +148,20 @@ defineParticle(({Particle}) => {
             githubMilestoneId: newRockId
           });
           console.log('+++++++ ADDED ROCK: ', newRockId);
+          this._rockById[rock.githubMilestoneId] = rock;
           rocksView.store(rock);
         });
       };
       
       views.get("tasks").synchronize('change', tasksCallback, tasksCallback, this);
+
+      this.on(views, 'rock', 'change', e => {
+        var rocksView = views.get("rocks");
+        let rocksList = await rocksView.toList();
+        rocksList.forEach(rock => {
+          if (this._rockById[])
+        });
+      });
     }
 
     setViews1(views) {
