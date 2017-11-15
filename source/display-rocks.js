@@ -35,9 +35,11 @@ defineParticle(({DomParticle}) => {
     <div row on-click="_onSelect" key="{{index}}">
       n: <span name title="{{name}}">{{name}}</span>
       (ms: <span milestoneId>{{githubMilestoneId}}</span>)
-      p: <span priority>
-        <input type="text" value="{{priority}}" on-click="_doNothing" on-change="_changePriority" key="{{index}}">
-      </span>
+      <div>
+        priority: <span priority>
+          <input type="text" value="{{priority}}" on-click="_doNothing" on-change="_changePriority" key="{{index}}">
+        </span>
+      </div>
       <div>i: (<span issues>{{githubIssueIds}}</span>)</div>
     </div>
   </div>

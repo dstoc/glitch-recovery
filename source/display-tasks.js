@@ -15,7 +15,9 @@ defineParticle(({DomParticle}) => {
       </div>
       <div>
         priority:
-        <span priority>{{priority}}</span>
+        <span priority>
+          <input type="text" value="{{priority}}" on-click="_doNothing" on-change="_changePriority" key="{{index}}">
+        </span>
       </div>
       <div>
         (parent)rockId:
@@ -53,6 +55,9 @@ defineParticle(({DomParticle}) => {
       return {
         items: state.prioritizedTasks
       }
+    }
+    _doNothing(e, state) {}
+    async _changePriority(e, state) {
     }
   };
 
