@@ -79,7 +79,9 @@ ${rockStyles}
       let rocks = await this._views.get('rocks');
       let rocksList = await rocks.toList();
       let rockToUpdate = rocksList[e.data.key];
-      let newRock = new rocks.entityClass({priority: e.data.value}, Object.assign(rockToUpdate));
+      let Rock = rocks.entityClass;
+//      debugger;
+      let newRock = new Rock(Object.assign({}, rockToUpdate.rawData, {priority: e.data.value}));
       rocks.remove(rockToUpdate);
       rocks.store(newRock);
     }
