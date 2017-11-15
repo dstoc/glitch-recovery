@@ -6,6 +6,15 @@ defineParticle(({DomParticle}) => {
 
     var taskStyles = `
 <style>
+  ${host} {
+    padding: 16px;
+    background-color: white;
+  }
+  ${host} > [head] {
+    font-size: 24px;
+    padding: 10px;
+    line-height: 50px;
+  }
   ${host} > x-list [row] {
     #display: flex;
     align-items: center;
