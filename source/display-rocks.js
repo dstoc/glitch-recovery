@@ -79,12 +79,13 @@ defineParticle(({DomParticle}) => {
           <input type="text" value="{{priority}}" on-click="_doNothing" on-change="_changePriority" key="{{index}}">
         </span>
       </div>
-      <div>issues: <span issues>{{issueIdsString}}</span></div>
-      <x-list items="{{issues}}">
-        <template>
-          <span>{{id}}</span>
-        </template>
-      </x-list>
+      <div>issues: <!--span issues>{{issueIdsString}}</span></div -->
+        <x-list items="{{issues}}" issues>
+          <template>
+            <span><a issues href="{{url}}" on-click="_doNothing" target="_blank">{{id}}</a></span>
+          </template>
+        </x-list>
+      </div>
     </div>
   </div>
 </template>

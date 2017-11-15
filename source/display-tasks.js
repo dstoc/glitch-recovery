@@ -83,7 +83,7 @@ defineParticle(({DomParticle}) => {
         </span>
       </div>
       <div>
-        rockId:
+        rock ID:
         <span rockId>{{rockId}}</span>
       </div>
     </div>
