@@ -35,11 +35,9 @@ defineParticle(({DomParticle}) => {
     <div row on-click="_onSelect" key="{{index}}">
       n: <span name title="{{name}}">{{name}}</span>
       (ms: <span milestoneId>{{githubMilestoneId}}</span>)
-      <div>
-        priority: <span priority>
-          <input type="text" value="{{priority}}" on-click="_doNothing" on-change="_changePriority" key="{{index}}">
-        </span>
-      </div>
+      p: <span priority>
+        <input type="text" value="{{priority}}" on-click="_doNothing" on-change="_changePriority" key="{{index}}">
+      </span>
       <div>i: (<span issues>{{githubIssueIds}}</span>)</div>
     </div>
   </div>
@@ -77,10 +75,12 @@ ${rockStyles}
     }
     _doNothing(e, state) {}
     async _changePriority(e, state) {
-      let rocks = this._views.get('rocks');
+      // debugger;
+      let rocks = await this._views.get('rocks');
       let rocksList = await rocks.toList();
       let rockToUpdate = rocksList[e.data.key];
       let Rock = rocks.entityClass;
+//      debugger;
       let newRock = new Rock(Object.assign({}, rockToUpdate.rawData, {priority: e.data.value}));
       rocks.remove(rockToUpdate);
       rocks.store(newRock);
