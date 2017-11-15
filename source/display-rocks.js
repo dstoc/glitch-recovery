@@ -72,7 +72,7 @@ ${rockStyles}
         .map(({rawData}, i) => Object.assign({index: i}, rawData))
         // Note: priority is a string value.
         .sort((a, b) => a.priority > b.priority);
-      prioritized.forEach(p => p.rawData.githubIssueIds = p.rawData.githubIssueIds.split(','));
+      prioritized.forEach(p => p.githubIssueIds = p.githubIssueIds.split(',').join(' '));
       this._setState({prioritized});
     }
     _render(props, state) {
