@@ -72,8 +72,7 @@ defineParticle(({DomParticle}) => {
       <span name title="{{name}}">{{name}}</span>
       <span milestone>
           (milestone: 
-          <span>{{githubMilestoneId}}</span>
-          )
+          <span>{{githubMilestoneId}}</span>)
       </span>
       <div>priority:
         <span priority>

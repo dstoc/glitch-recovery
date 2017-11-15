@@ -73,8 +73,7 @@ defineParticle(({DomParticle}) => {
         <span name title="{{name}}">{{name}}</span>
         <span issueid>
             (issue: 
-            <span>{{githubIssueId}}</span>
-            )
+            <span>{{issueId}}</span>)
         </span>
       </div>
       <div>
@@ -112,7 +111,7 @@ ${taskStyles}
       let prioritizedTasks = props.tasks
         .map(({rawData}, i) => Object.assign({index: i}, rawData))
         .filter(task => task.githubMilestoneId == selectedRockId)
-        .map(task => { return {index: task.index, name: task.name, priority: task.priority, rockId: task.githubMilestoneId}; })
+        .map(task => { return {index: task.index, name: task.name, priority: task.priority, rockId: task.githubMilestoneId, issueId: task.githubIssueId }; })
         // Note: priority is a string value.
         .sort((a, b) => a.priority > b.priority);
       this._setState({prioritizedTasks});
