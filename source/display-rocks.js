@@ -24,7 +24,7 @@ defineParticle(({DomParticle}) => {
   ${host} > x-list [row] {
     #display: flex;
     #align-items: center;
-    #padding: 30px;
+    padding: 30px;
     #border: 1px solid grey;
     border-top: 1px solid #aaaaaa;
   }
@@ -34,13 +34,32 @@ defineParticle(({DomParticle}) => {
     line-height: 115%;
   }
   ${host} > x-list [name] {
-    font-size: 0.95em;
+    #font-size: 0.95em;
+    #font-weight: bold;
+    color: #444444;
+    font-size: 22px;
     font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  ${host} > x-list [milestone] {
+    color: #aaaaaa;
+    padding: 5px;
   }
   ${host} > x-list [priority] {
     font-size: 0.7em;
     color: #cccccc;
+    padding-top: 10px;
   }
+  ${host} > x-list [priority] > input {
+    height: 20px;
+    width: 30px; 
+  }  
+  ${host} > x-list [issues] {
+    color: #4DBAFA;
+    font-family: helvetica;
+    font-size: 14px;
+    padding-left: 5px;
 </style>
   `;
   
@@ -48,11 +67,12 @@ defineParticle(({DomParticle}) => {
 <template>
   <div item>
     <div row on-click="_onSelect" key="{{index}}">
-      n: <span name title="{{name}}">{{name}}</span>
-      (ms: <span milestoneId>{{githubMilestoneId}}</span>)
-      p: <span priority>
-        <input type="text" value="{{priority}}" on-click="_doNothing" on-change="_changePriority" key="{{index}}">
-      </span>
+      <span name title="{{name}}">{{name}}</span>
+      <span milestone title="{{githubMilestoneId}}>(milestone: <span>{{githubMilestoneId}}</span>)</span>
+      <div>priority:
+        <span priority>
+          <input type="text" value="{{priority}}" on-click="_doNothing" on-change="_changePriority" key="{{index}}">
+        </span>
       <div>issues: <span issues>{{githubIssueIds}}</span></div>
     </div>
   </div>
