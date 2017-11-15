@@ -47,7 +47,8 @@ defineParticle(({DomParticle}) => {
       let selectedRockId = props.selected ? props.selected.githubMilestoneId : null;
       let prioritizedTasks = props.tasks
         .filter(task => task.githubMilestoneId == selectedRockId)
-        .map(task => { return {name: task.name, priority: task.priority, rockId: task.githubMilestoneId}; })
+        .map({task, i} => { return {index: i, name: task.name, priority: task.priority, rockId: task.githubMilestoneId}; })
+      //.map(({rawData}, i) => Object.assign({index: i}, rawData))
         .sort((a, b) => a.priority > b.priority);
       this._setState({prioritizedTasks});
     }
@@ -58,6 +59,14 @@ defineParticle(({DomParticle}) => {
     }
     _doNothing(e, state) {}
     async _changePriority(e, state) {
+      let tasks = this._views.get('tasks');
+      let tasksList = await tasks.toList();
+      let taskToUpdate = tasksList[e.data.key];
+      let Task = tasks.entityClass;
+//      debugger;
+      let newTask = new Task(Object.assign({}, taskToUpdate.rawData, {priority: e.data.value}));
+      tasks.remove(taskToUpdate);
+      tasks.store(newTask);
     }
   };
 

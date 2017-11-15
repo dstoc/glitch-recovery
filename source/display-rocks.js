@@ -77,12 +77,10 @@ ${rockStyles}
     }
     _doNothing(e, state) {}
     async _changePriority(e, state) {
-      // debugger;
-      let rocks = await this._views.get('rocks');
+      let rocks = this._views.get('rocks');
       let rocksList = await rocks.toList();
       let rockToUpdate = rocksList[e.data.key];
       let Rock = rocks.entityClass;
-//      debugger;
       let newRock = new Rock(Object.assign({}, rockToUpdate.rawData, {priority: e.data.value}));
       rocks.remove(rockToUpdate);
       rocks.store(newRock);
