@@ -11,16 +11,51 @@ defineParticle(({DomParticle}) => {
     background-color: white;
   }
   ${host} > [head] {
-    font-size: 24px;
-    padding: 10px;
-    line-height: 50px;
+    background-color: #fafafa;
+    font-size: 1.95em;
+    font-weight: bold;
+    letter-spacing: 0.0725em;
+    line-height: 60px;
+    padding: 10px 10px 10px 30px;
+    text-transform: uppercase;
+    vertical-align: middle;
+    word-spacing: 0.4em;
   }
   ${host} > x-list [row] {
     #display: flex;
-    align-items: center;
+    #align-items: center;
+    #border: 1px solid grey;
     padding: 30px;
-    border: 1px solid grey;
+    border-top: 1px solid #aaaaaa;
   }
+  ${host} > x-list [row] > div {
+    padding-top: 10px;
+  }
+  ${host} > x-list [name] {
+    #font-size: 0.95em;
+    #font-weight: bold;
+    color: #444444;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+  ${host} > x-list [issueid] {
+    color: #aaaaaa;
+    padding: 5px;
+  }
+  ${host} > x-list [priority] {
+    font-size: 0.7em;
+    color: #cccccc;
+    padding-top: 10px;
+    padding-left: 5px;
+  }
+  ${host} > x-list [priority] > input {
+    height: 20px;
+    width: 30px; 
+  }  
+
 </style>`;
 
   let taskTemplate = `
@@ -51,7 +86,7 @@ ${taskStyles}
 <div display-tasks>
   <hr/>
   <div head>
-    <span>Arc Tasks</span>
+    <span>Arcs Tasks</span>
   </div>
 
   <x-list items="{{items}}">${taskTemplate}</x-list>
