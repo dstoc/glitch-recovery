@@ -46,6 +46,7 @@ defineParticle(({Particle}) => {
       let etag = null;
       if (false && page == 1 && etag) {
         headers.set('If-None-Match', etag);
+        headers.set('Authorization', 'token [REDACTED]');
       }
       let params = `?page=${page}`;        
       let response = await fetch(`https://api.github.com/repos/polymerlabs/arcs/issues${params}`, {headers});
