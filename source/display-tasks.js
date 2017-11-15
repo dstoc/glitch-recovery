@@ -38,7 +38,7 @@ defineParticle(({DomParticle}) => {
   `;
 
   let template = `
-${rockStyles}
+${taskStyles}
 <div display-tasks>
   <hr/>
   <div head>
@@ -59,8 +59,7 @@ ${rockStyles}
         .map(({rawData}, i) => Object.assign({index: i}, rawData))
         .filter(task => task.githubMilestoneId == selectedRockId)
         .map(task => { return {index: task.index, name: task.name, priority: task.priority, rockId: task.githubMilestoneId}; })
-        //.map((task, i) => { return {index: i, name: task.name, priority: task.priority, rockId: task.githubMilestoneId}; })
-      //.map(({rawData}, i) => Object.assign({index: i}, rawData))
+        // Note: priority is a string value.
         .sort((a, b) => a.priority > b.priority);
       this._setState({prioritizedTasks});
     }
@@ -75,7 +74,6 @@ ${rockStyles}
       let tasksList = await tasks.toList();
       let taskToUpdate = tasksList[e.data.key];
       let Task = tasks.entityClass;
-//      debugger;
       let newTask = new Task(Object.assign({}, taskToUpdate.rawData, {priority: e.data.value}));
       tasks.remove(taskToUpdate);
       tasks.store(newTask);
