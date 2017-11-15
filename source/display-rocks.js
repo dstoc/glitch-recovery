@@ -61,6 +61,7 @@ defineParticle(({DomParticle}) => {
     font-size: 14px;
     padding-left: 5px;
     word-spacing: 5px;
+  }
 </style>
   `;
   

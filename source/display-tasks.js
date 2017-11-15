@@ -7,7 +7,7 @@ defineParticle(({DomParticle}) => {
     var taskStyles = `
 <style>
   ${host} {
-    padding: 16px;
+    #padding: 16px;
     background-color: white;
   }
   ${host} > [head] {
@@ -25,20 +25,20 @@ defineParticle(({DomParticle}) => {
     #display: flex;
     #align-items: center;
     #border: 1px solid grey;
-    padding: 30px;
+    padding: 15px;
     border-top: 1px solid #aaaaaa;
   }
   ${host} > x-list [row] > div {
-    padding-top: 10px;
+    padding-top: 5px;
   }
   ${host} > x-list [name] {
     #font-size: 0.95em;
     #font-weight: bold;
     color: #444444;
-    font-size: 22px;
+    font-size: 16px;
     font-weight: bold;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    #letter-spacing: 1px;
+    #text-transform: uppercase;
     vertical-align: middle;
   }
   ${host} > x-list [issueid] {
@@ -55,6 +55,13 @@ defineParticle(({DomParticle}) => {
     height: 20px;
     width: 30px; 
   }  
+  ${host} > x-list [rockId] {
+    color: #4DBAFA;
+    font-family: helvetica;
+    font-size: 14px;
+    padding-left: 5px;
+    word-spacing: 5px;
+  }
 
 </style>`;
 
@@ -63,8 +70,12 @@ defineParticle(({DomParticle}) => {
   <div item>
     <div row>
       <div>
-        name: 
         <span name title="{{name}}">{{name}}</span>
+        <span issueid>
+            (issue: 
+            <span>{{githubIssueId}}</span>
+            )
+        </span>
       </div>
       <div>
         priority:
@@ -73,7 +84,7 @@ defineParticle(({DomParticle}) => {
         </span>
       </div>
       <div>
-        (parent)rockId:
+        rockId:
         <span rockId>{{rockId}}</span>
       </div>
     </div>
@@ -84,7 +95,6 @@ defineParticle(({DomParticle}) => {
   let template = `
 ${taskStyles}
 <div display-tasks>
-  <hr/>
   <div head>
     <span>Arcs Tasks</span>
   </div>
