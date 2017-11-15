@@ -79,7 +79,12 @@ defineParticle(({DomParticle}) => {
           <input type="text" value="{{priority}}" on-click="_doNothing" on-change="_changePriority" key="{{index}}">
         </span>
       </div>
-      <div>issues: <span issues>{{githubIssueIds}}</span></div>
+      <div>issues: <span issues>{{issueIdsString}}</span></div>
+      <x-list items="{{issues}}">
+        <template>
+          <span>{{id}}</span>
+        </template>
+      </x-list>
     </div>
   </div>
 </template>
@@ -105,7 +110,13 @@ ${rockStyles}
         .map(({rawData}, i) => Object.assign({index: i}, rawData))
         // Note: priority is a string value.
         .sort((a, b) => a.priority > b.priority);
-      prioritized.forEach(p => p.githubIssueIds = p.githubIssueIds.split(',').join(' '));
+      prioritized.forEach(p => {
+        if (p.githubIssueIds) {
+          let ids = p.githubIssueIds.split(',');
+          p.issueIdsString = ids.join(' ');
+          p.issues = ids.map(id => {return {id: id, url:`https://github.com/PolymerLabs/arcs/issues/${id}`};});
+        }
+      });
       this._setState({prioritized});
     }
     _render(props, state) {
