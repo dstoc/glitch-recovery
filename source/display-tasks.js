@@ -46,9 +46,10 @@ defineParticle(({DomParticle}) => {
     _willReceiveProps(props) {
       let selectedRockId = props.selected ? props.selected.githubMilestoneId : null;
       let prioritizedTasks = props.tasks
+        .map(({rawData}, i) => Object.assign({index: i}, rawData))
         .filter(task => task.githubMilestoneId == selectedRockId)
-        .map(task => { return {name: task.name, priority: task.priority, rockId: task.githubMilestoneId}; })
-        .map((task, i) => { return {index: i, name: task.name, priority: task.priority, rockId: task.githubMilestoneId}; })
+        .map(task => { return {index: task.index, name: task.name, priority: task.priority, rockId: task.githubMilestoneId}; })
+        //.map((task, i) => { return {index: i, name: task.name, priority: task.priority, rockId: task.githubMilestoneId}; })
       //.map(({rawData}, i) => Object.assign({index: i}, rawData))
         .sort((a, b) => a.priority > b.priority);
       this._setState({prioritizedTasks});
