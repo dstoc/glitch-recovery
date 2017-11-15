@@ -7,19 +7,26 @@ defineParticle(({DomParticle}) => {
   var rockStyles = `
 <style>
   ${host} {
-    padding: 16px;
+    #padding: 16px;
     background-color: white;
   }
   ${host} > [head] {
-    font-size: 24px;
-    padding: 10px;
-    line-height: 50px;
+    background-color: #fafafa;
+    font-size: 1.95em;
+    font-weight: bold;
+    letter-spacing: 0.0725em;
+    line-height: 60px;
+    padding: 10px 10px 10px 30px;
+    text-transform: uppercase;
+    vertical-align: middle;
+    word-spacing: 0.4em;
   }
   ${host} > x-list [row] {
     #display: flex;
-    align-items: center;
-    padding: 30px;
-    border: 1px solid grey;
+    #align-items: center;
+    #padding: 30px;
+    #border: 1px solid grey;
+    border-top: 1px solid #aaaaaa;
   }
   ${host} > x-list [col0] {
     flex: 1;
