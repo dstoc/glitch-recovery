@@ -3,10 +3,19 @@
 defineParticle(({DomParticle}) => {
 
   let host = `[display-tasks]`;
-  
+
+    var taskStyles = `
+<style>
+  ${host} > x-list [row] {
+    #display: flex;
+    align-items: center;
+    padding: 30px;
+    border: 1px solid grey;
+  }
+</style>`;
+
   let taskTemplate = `
 <template>
-  <hr>
   <div item>
     <div row>
       <div>
@@ -29,6 +38,7 @@ defineParticle(({DomParticle}) => {
   `;
 
   let template = `
+${rockStyles}
 <div display-tasks>
   <hr/>
   <div head>
