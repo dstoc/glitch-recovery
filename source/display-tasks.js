@@ -90,8 +90,8 @@ defineParticle(({DomParticle}) => {
         </span>
       </div>
       <div hidden="{{singleRock}}">
-        rock ID:
-        <span rockId>{{rockId}}</span>
+        rock:
+        <span rockId><a issueid href="{{rockUrl}}" target="_blank">{{rockUrl}}</a></span>
       </div>
     </div>
   </div>
@@ -123,7 +123,7 @@ ${taskStyles}
           name: task.name,
           priority: task.priority,
           rockId: task.githubMilestoneId,
-          rockUrl: task.githubMilestoneId,
+          rockUrl: `https://github.com/PolymerLabs/arcs/milestone/${task.githubMilestoneId}`,
           issueId: task.githubIssueId, 
           ssueUrl: `https://github.com/PolymerLabs/arcs/issues/${task.githubIssueId}` }; })
         // Note: priority is a string value.
