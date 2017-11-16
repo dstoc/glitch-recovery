@@ -44,6 +44,7 @@ defineParticle(({DomParticle}) => {
   ${host} > x-list [issue] {
     color: #aaaaaa;
     padding: 5px;
+    white-space: nowrap;
   }
   ${host} > x-list [issueid] {
     color: #4DBAFA;
@@ -79,7 +80,7 @@ defineParticle(({DomParticle}) => {
         <span name title="{{name}}">{{name}}</span>
         <span issue>
             (issue: 
-            <span issueid>{{issueId}}</span>)
+            <span><a issueid href="{{issueUrl}}" target="_blank">{{issueId}}</a></span>)
         </span>
       </div>
       <div>
@@ -88,10 +89,10 @@ defineParticle(({DomParticle}) => {
           <input type="text" value="{{priority}}" on-click="_doNothing" on-change="_changePriority" key="{{index}}">
         </span>
       </div>
-      <!-- div>
+      <div hidden="{{singleRock}}">
         rock ID:
         <span rockId>{{rockId}}</span>
-      </div -->
+      </div>
     </div>
   </div>
 </template>
@@ -118,21 +119,19 @@ ${taskStyles}
       let prioritizedTasks = props.tasks
         .map(({rawData}, i) => Object.assign({index: i}, rawData))
         .filter(task => task.githubMilestoneId == selectedRockId)
-        .map(task => { return {index: task.index, name: task.name, priority: task.priority, rockId: task.githubMilestoneId, issueId: task.githubIssueId }; })
+        .map(task => { return {index: task.index, name: task.name, priority: task.priority, rockId: task.githubMilestoneId, issueId: task.githubIssueId, issueUrl: `https://github.com/PolymerLabs/arcs/issues/${task.githubIssueId}` }; })
         // Note: priority is a string value.
         .sort((a, b) => a.priority > b.priority);
       this._setState({prioritizedTasks});
     }
     _render(props, state) {
       let rocks = {};
-      if (state.prioritizedTasks.length > 0) {
-        state.prioritizedTasks.forEach(task => rocks[task.rockId] = true);
-      }
+      (state.prioritizedTasks || []).forEach(task => rocks[task.rockId] = true);
       let singleRock = Object.keys(rocks).length == 1;
-      let title = `${singleRock ? Object.keys(rocks)[0] : 'Arcs'} Tasks`;
+      let title = `${singleRock ? `Rock ${Object.keys(rocks)[0]}` : 'Arcs'} Tasks`;
       return {
         title,
-        singleRock,
+        singleRock: false,
         items: state.prioritizedTasks
       }
     }
