@@ -101,7 +101,8 @@ defineParticle(({DomParticle}) => {
 ${taskStyles}
 <div display-tasks>
   <div head>
-    <span><span>{{rockId}}</span> Tasks</span>
+    <!--span>(<span>{{rockId}}</span>) Tasks</span -->
+    <span>{{title}}</span>
   </div>
 
   <x-list items="{{items}}">${taskTemplate}</x-list>
@@ -123,7 +124,15 @@ ${taskStyles}
       this._setState({prioritizedTasks});
     }
     _render(props, state) {
+      let rocks = {};
+      if (state.prioritizedTasks.length > 0) {
+        state.prioritizedTasks.forEach(task => rocks[task.rockId] = true);
+      }
+      let singleRock = Object.keys(rocks).length == 1;
+      let title = `${singleRock ? Object.keys(rocks)[0] : 'Arcs'} Tasks`;
       return {
+        title,
+        singleRock,
         items: state.prioritizedTasks
       }
     }
