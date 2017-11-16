@@ -79,7 +79,7 @@ defineParticle(({DomParticle}) => {
       <div>
         <span name title="{{name}}">{{name}}</span>
         <span issue>
-            (issue: 
+            (issue:
             <span><a issueid href="{{issueUrl}}" target="_blank">{{issueId}}</a></span>)
         </span>
       </div>
@@ -102,7 +102,6 @@ defineParticle(({DomParticle}) => {
 ${taskStyles}
 <div display-tasks>
   <div head>
-    <!--span>(<span>{{rockId}}</span>) Tasks</span -->
     <span>{{title}}</span>
   </div>
 
@@ -119,7 +118,14 @@ ${taskStyles}
       let prioritizedTasks = props.tasks
         .map(({rawData}, i) => Object.assign({index: i}, rawData))
         .filter(task => task.githubMilestoneId == selectedRockId)
-        .map(task => { return {index: task.index, name: task.name, priority: task.priority, rockId: task.githubMilestoneId, issueId: task.githubIssueId, issueUrl: `https://github.com/PolymerLabs/arcs/issues/${task.githubIssueId}` }; })
+        .map(task => { return {
+          index: task.index,
+          name: task.name,
+          priority: task.priority,
+          rockId: task.githubMilestoneId,
+          rockUrl: task.githubMilestoneId,
+          issueId: task.githubIssueId, 
+          ssueUrl: `https://github.com/PolymerLabs/arcs/issues/${task.githubIssueId}` }; })
         // Note: priority is a string value.
         .sort((a, b) => a.priority > b.priority);
       this._setState({prioritizedTasks});
@@ -128,6 +134,7 @@ ${taskStyles}
       let rocks = {};
       (state.prioritizedTasks || []).forEach(task => rocks[task.rockId] = true);
       let singleRock = Object.keys(rocks).length == 1;
+      // TODO: use rock's name instead.
       let title = `${singleRock ? `Rock ${Object.keys(rocks)[0]}` : 'Arcs'} Tasks`;
       return {
         title,
