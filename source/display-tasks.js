@@ -19,7 +19,7 @@ defineParticle(({DomParticle}) => {
     padding: 10px 10px 10px 30px;
     text-transform: uppercase;
     vertical-align: middle;
-    word-spacing: 0.4em;
+    word-spacing: 0.1em;
   }
   ${host} > x-list [row] {
     #display: flex;
@@ -91,7 +91,7 @@ defineParticle(({DomParticle}) => {
       </div>
       <div hidden="{{singleRock}}">
         rock:
-        <span rockId><a issueid href="{{rockUrl}}" target="_blank">{{rockUrl}}</a></span>
+        <span rockId><a issueid href="{{rockUrl}}" target="_blank">{{rockId}}</a></span>
       </div>
     </div>
   </div>
@@ -125,7 +125,8 @@ ${taskStyles}
           rockId: task.githubMilestoneId,
           rockUrl: `https://github.com/PolymerLabs/arcs/milestone/${task.githubMilestoneId}`,
           issueId: task.githubIssueId, 
-          ssueUrl: `https://github.com/PolymerLabs/arcs/issues/${task.githubIssueId}` }; })
+          issueUrl: `https://github.com/PolymerLabs/arcs/issues/${task.githubIssueId}`
+        }; })
         // Note: priority is a string value.
         .sort((a, b) => a.priority > b.priority);
       this._setState({prioritizedTasks});

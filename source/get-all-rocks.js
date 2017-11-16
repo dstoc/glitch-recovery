@@ -37,8 +37,8 @@ defineParticle(({Particle}) => {
           return;
         }
 
-        let addedIssues = (e.add || []).map(t => t.rawData);;
-        let removedIssues = (e.remove || []).map(t => t.rawData);;
+        let addedIssues = (e.add || []).map(t => t.rawData);
+        let removedIssues = (e.remove || []).map(t => t.rawData);
         // TODO: what is the event if an entity has changed???
 
         var tasksView = views.get("tasks");
@@ -98,7 +98,7 @@ defineParticle(({Particle}) => {
               if (!!taskId) {
                 tasksByRock[rock.githubMilestoneId][taskId] = true;
               } else {
-                console.log('?????? bad task ID ??????');
+                console.log('bad task ID?');
               }
             });
           }
@@ -132,7 +132,7 @@ defineParticle(({Particle}) => {
             if (Object.keys(tasksByRock[rock.githubMilestoneId]).join(',') != rock.githubIssueIds) {
               newRockIds.push(rock.githubMilestoneId);
               rocksView.remove(rock);
-              updatedRocks[rock.githubMilestoneId] = true;
+              updatedRocks[rock.githubMilestoneId] = {'priority' : rock.priority};
             }
           }
         });
@@ -141,7 +141,7 @@ defineParticle(({Particle}) => {
         newRockIds.forEach(newRockId => {
           let rock =  new Rock({
             name: `This is "${newRockId}" rock`,
-            priority: /*rocksMap[rockId] ||*/ defaultRockPriority,
+            priority: updatedRocks[newRockId] ? updatedRocks[newRockId].priority : defaultRockPriority,
             githubIssueIds: Object.keys(tasksByRock[newRockId]).join(','),
             githubMilestoneId: newRockId
           });
@@ -151,7 +151,7 @@ defineParticle(({Particle}) => {
         });
       };
       
-      views.get("tasks").synchronize('change', tasksCallback /*() => {}*/, tasksCallback, this);
+      views.get("tasks").synchronize('change', tasksCallback, tasksCallback, this);
 
       // Rocks handle change-event handler.
       this.on(views, 'rocks', 'change', async (e) => {
