@@ -128,7 +128,7 @@ ${taskStyles}
           issueUrl: `https://github.com/PolymerLabs/arcs/issues/${task.githubIssueId}`
         }; })
         // Note: priority is a string value.
-        .sort((a, b) => a.priority > b.priority);
+        .sort((a, b) => a.priority - b.priority);
       this._setState({prioritizedTasks});
     }
     _render(props, state) {

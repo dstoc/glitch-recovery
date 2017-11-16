@@ -110,7 +110,7 @@ ${rockStyles}
       let prioritized = props.rocks
         .map(({rawData}, i) => Object.assign({index: i}, rawData))
         // Note: priority is a string value.
-        .sort((a, b) => a.priority > b.priority);
+        .sort((a, b) => a.priority - b.priority);
       prioritized.forEach(p => {
         if (p.githubIssueIds) {
           let ids = p.githubIssueIds.split(',');
