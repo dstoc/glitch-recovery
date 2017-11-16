@@ -41,9 +41,15 @@ defineParticle(({DomParticle}) => {
     #text-transform: uppercase;
     vertical-align: middle;
   }
-  ${host} > x-list [issueid] {
+  ${host} > x-list [issue] {
     color: #aaaaaa;
     padding: 5px;
+  }
+  ${host} > x-list [issueid] {
+    color: #4DBAFA;
+    font-family: helvetica;
+    font-size: 14px;
+    word-spacing: 5px;
   }
   ${host} > x-list [priority] {
     font-size: 0.7em;
@@ -71,9 +77,9 @@ defineParticle(({DomParticle}) => {
     <div row>
       <div>
         <span name title="{{name}}">{{name}}</span>
-        <span issueid>
+        <span issue>
             (issue: 
-            <span>{{issueId}}</span>)
+            <span issueid>{{issueId}}</span>)
         </span>
       </div>
       <div>
@@ -82,10 +88,10 @@ defineParticle(({DomParticle}) => {
           <input type="text" value="{{priority}}" on-click="_doNothing" on-change="_changePriority" key="{{index}}">
         </span>
       </div>
-      <div>
+      <!-- div>
         rock ID:
         <span rockId>{{rockId}}</span>
-      </div>
+      </div -->
     </div>
   </div>
 </template>
@@ -95,7 +101,7 @@ defineParticle(({DomParticle}) => {
 ${taskStyles}
 <div display-tasks>
   <div head>
-    <span>Arcs Tasks</span>
+    <span><span>{{rockId}}</span> Tasks</span>
   </div>
 
   <x-list items="{{items}}">${taskTemplate}</x-list>
