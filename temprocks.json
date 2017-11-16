@@ -1,4 +1,4 @@
 [
-  {"name":"add a Number type", "priority":"0", "githubMilestoneId": "1"},
-  {"name":"add query view", "priority": "1", "githubMilestoneId": "2"}
+  {"name":"add a Number type", "priority":"2", "githubMilestoneId": "1"},
+  {"name":"add query view", "priority": "3", "githubMilestoneId": "2"}
 ]
