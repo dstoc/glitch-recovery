@@ -43,8 +43,11 @@ onload = () => {
     parent.appendChild(templates.content.children[Math.random() * templates.content.children.length|0].cloneNode(true));
     elements.push(parent.lastElementChild);
   }
+  // This invalidates all style.
   document.documentElement.lang += 'z';
   let start = performance.now();
+  // This causes style to be updated, but not layout.
+  // In a better system this would *only* update body, but today it does everything.
   getComputedStyle(document.body).color;
   let end = performance.now();
   result.textContent = `${(end - start)}ms`;
