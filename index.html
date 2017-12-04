@@ -1,15 +1,33 @@
 <!DOCTYPE html>
-<template id="template">
-  <my-element class="simple">my-element</my-element>
+<template id="templates">
+  <my-element-1>1</my-element>
+  <my-element-2>2</my-element>
+  <my-element-3>3</my-element>
 </template>
 <style>
-  .simple {
+  my-element {
     color: red;
     background: blue;
     width: 100px;
     height: 100px;
     display: inline-block;
-    border: solid pink 1px;
+    border: solid red 1px;
+  }
+  my-element-1 {
+    color: green;
+    background: blue;
+    width: 100px;
+    height: 100px;
+    display: inline-block;
+    border: solid green 1px;
+  }
+  my-element-2 {
+    color: orange;
+    background: blue;
+    width: 100px;
+    height: 100px;
+    display: inline-block;
+    border: solid orange 1px;
   }
 </style>
 <body>
@@ -28,7 +46,5 @@ onload = () => {
   getComputedStyle(document.body).color;
   let end = performance.now();
   result.textContent = `${(end - start)}ms`;
-};
-</script>- start)}ms`;
 };
 </script>
