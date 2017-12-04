@@ -58,13 +58,13 @@ onload = () => {
   document.body.style.setProperty('font', 'serif');
   getComputedStyle(document.body).color;
   end = performance.now();
-  fontResult.textContent = `Update (with sharing): ${(end - start)}ms`;
+  fontResult.textContent = `Update (with font inheritance): ${(end - start)}ms`;
   
   start = performance.now();
   document.body.style.setProperty('--a', '1');
   getComputedStyle(document.body).color;
   end = performance.now();
-  cpResult.textContent = `Update (without sharing): ${(end - start)}ms`;
+  cpResult.textContent = `Update (with custom property inheritance): ${(end - start)}ms`;
 };
 </script>
   
