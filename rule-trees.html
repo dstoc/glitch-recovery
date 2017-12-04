@@ -15,8 +15,8 @@ onload = () => {
   }
   style.textContent = styles.join('\n');
   
+  let element;
   for (let i = 0; i < 100; i++) {
-    let element;
     root.appendChild(element = document.createElement('div'));
     element.setAttribute('counter', `${'a'.repeat(1000)}${i}`);
   }
@@ -31,24 +31,23 @@ onload = () => {
     let end = performance.now();
     console.timeEnd(name);
     results.push(`${name}: ${(end - start)}ms`);
-  }
+  };
   
   run('Update & rebuild layout tree', () => {
     // This invalidates all style.
     document.documentElement.lang += 'z';
     // This causes style to be updated, but not layout.
-    // In a better system this would *only* update body, but today it does everything.
-    getComputedStyle(document.body).color;
+    getComputedStyle(element).color;
   });
   
   run('Invalidate (off)', () => {
     root.classList.toggle('active');
-    getComputedStyle(document.body).color;
+    getComputedStyle(element).color;
   });
   
   run('Invalidate (on)', () => {
     root.classList.toggle('active');
-    getComputedStyle(document.body).color;
+    getComputedStyle(element).color;
   });
   
   result.textContent = results.join('\n');
