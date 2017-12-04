@@ -34,6 +34,8 @@
 
 <body>
 <div id=result></div>
+<div id=cpResult></div>
+<div id=fontResult></div>
 
 <script>
 onload = () => {
@@ -50,7 +52,19 @@ onload = () => {
   // In a better system this would *only* update body, but today it does everything.
   getComputedStyle(document.body).color;
   let end = performance.now();
-  result.textContent = `${(end - start)}ms`;
+  result.textContent = `Update & rebuild with sharing: ${(end - start)}ms`;
+  
+  start = performance.now();
+  document.body.style.setProperty('font', 'serif');
+  getComputedStyle(document.body).color;
+  end = performance.now();
+  fontResult.textContent = `Update: ${(end - start)}ms`;
+  
+  start = performance.now();
+  document.body.style.setProperty('--a', '1');
+  getComputedStyle(document.body).color;
+  end = performance.now();
+  cpResult.textContent = `Update without sharing: ${(end - start)}ms`;
 };
 </script>
   
