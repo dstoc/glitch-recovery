@@ -1,18 +1,34 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>Hello!</title>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="/styles.css">
-    <script src="/script.js" defer></script>
-  </head>
-  <body>
-    <h1>Hi there!</h1>
-    <p>
-      I'm your cool new webpage. Made with 
-      <a href="https://www.glitch.com">Glitch</a>
-    </p>
-  </body>
-</html>
+<template id="template">
+  <my-element class="simple">my-element</my-element>
+</template>
+<style>
+  .simple {
+    color: red;
+    background: blue;
+    width: 100px;
+    height: 100px;
+    display: inline-block;
+    border: solid pink 1px;
+  }
+</style>
+<body>
+  <div id=result></div>
+
+<script>
+onload = () => {
+  let elements = [document.body];
+  for (let i = 0; i < 1000; i++) {
+    let parent = elements[Math.random() * elements.length|0];
+    parent.appendChild(template.content.cloneNode(true));
+    elements.push(parent.lastElementChild);
+  }
+  document.documentElement.lang += 'z';
+  let start = performance.now();
+  getComputedStyle(document.body).color;
+  let end = performance.now();
+  result.textContent = `${(end - start)}ms`;
+};
+</script>- start)}ms`;
+};
+</script>
