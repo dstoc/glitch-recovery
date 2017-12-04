@@ -33,9 +33,8 @@
 </style>
 
 <body>
-<div id=result></div>
-<div id=fontResult></div>
-<div id=cpResult></div>
+<div id=result style="white-space: pre"></div>
+
   
 <script>
 onload = () => {
@@ -45,26 +44,43 @@ onload = () => {
     parent.appendChild(templates.content.children[Math.random() * templates.content.children.length|0].cloneNode(true));
     elements.push(parent.lastElementChild);
   }
-  // This invalidates all style.
-  document.documentElement.lang += 'z';
-  let start = performance.now();
-  // This causes style to be updated, but not layout.
-  // In a better system this would *only* update body, but today it does everything.
-  getComputedStyle(document.body).color;
-  let end = performance.now();
-  result.textContent = `Update (with sharing) & rebuild layout tree: ${(end - start)}ms`;
   
-  start = performance.now();
-  document.body.style.setProperty('font-family', 'serif');
-  getComputedStyle(document.body).color;
-  end = performance.now();
-  fontResult.textContent = `Update (with font inheritance): ${(end - start)}ms`;
+  let results = [];
   
-  start = performance.now();
-  document.body.style.setProperty('--a', '1');
-  getComputedStyle(document.body).color;
-  end = performance.now();
-  cpResult.textContent = `Update (with custom property inheritance): ${(end - start)}ms`;
+  let run = (name, f) => {
+    console.time(name);
+    let start = performance.now();
+    f();
+    let end = performance.now();
+    console.timeEnd(name);
+    results.push(`${name}: ${(end - start)}ms`);
+  };
+  
+  run('Update (with sharing) & rebuild layout tree', () => {
+    // This invalidates all style.
+    document.documentElement.lang += 'z';
+    // This causes style to be updated, but not layout.
+    // In a better system this would *only* update body, but today it does everything.
+    getComputedStyle(document.body).color;
+  });
+  
+  run('Update (with font inheritance)', () => {
+    document.body.style.setProperty('font-family', 'serif');
+    getComputedStyle(document.body).color;
+  });
+
+  run('Update (with border-collapse inheritance)', () => {
+    document.body.style.setProperty('border-collapse', 'collapse');
+    getComputedStyle(document.body).color;
+  });
+
+  
+  run('Update (with custom property inheritance)', () => {
+    document.body.style.setProperty('--a', '1');
+    getComputedStyle(document.body).color;
+  });
+  
+  result.textContent = results.join('\n');
 };
 </script>
   
