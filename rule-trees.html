@@ -50,8 +50,13 @@ onload = () => {
     getComputedStyle(element).color;
   });
   
-  run('root.style = ...', () => {
+  run('root.style = color', () => {
     root.style = 'color: red';
+    getComputedStyle(element).color;
+  });
+  
+  run('root.style = border', () => {
+    root.style = 'border: red';
     getComputedStyle(element).color;
   });
   
