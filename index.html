@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <template id="templates">
-  <my-element-1>1</my-element>
-  <my-element-2>2</my-element>
-  <my-element-3>3</my-element>
+  <my-element-0>0</my-element-0>
+  <my-element-1>1</my-element-1>
+  <my-element-2>2</my-element-2>
 </template>
+
 <style>
-  my-element {
+  my-element-0 {
     color: red;
-    background: blue;
+    background: silver;
     width: 100px;
     height: 100px;
     display: inline-block;
@@ -15,30 +16,31 @@
   }
   my-element-1 {
     color: green;
-    background: blue;
+    background: silver;
     width: 100px;
     height: 100px;
     display: inline-block;
     border: solid green 1px;
   }
   my-element-2 {
-    color: orange;
-    background: blue;
+    color: blue;
+    background: silver;
     width: 100px;
     height: 100px;
     display: inline-block;
-    border: solid orange 1px;
+    border: solid blue 1px;
   }
 </style>
+
 <body>
-  <div id=result></div>
+<div id=result></div>
 
 <script>
 onload = () => {
   let elements = [document.body];
-  for (let i = 0; i < 1000; i++) {
+  for (let i = 0; i < 10000; i++) {
     let parent = elements[Math.random() * elements.length|0];
-    parent.appendChild(template.content.cloneNode(true));
+    parent.appendChild(templates.content.children[Math.random() * templates.content.children.length|0].cloneNode(true));
     elements.push(parent.lastElementChild);
   }
   document.documentElement.lang += 'z';
