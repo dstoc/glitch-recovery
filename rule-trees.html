@@ -50,6 +50,11 @@ onload = () => {
     getComputedStyle(element).color;
   });
   
+  run('root.style = ...', () => {
+    root.style = 'color: red';
+    getComputedStyle(element).color;
+  });
+  
   result.textContent = results.join('\n');
 
 };
