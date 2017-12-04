@@ -8,50 +8,48 @@
   
 <script>
 onload = () => {
-  let elements = [document.body];
+  
+  let styles = [];
+  for (let i = 0; i < 100; i++) {
+    styles.push('.active div[counter*="${i}"] { border: 1px solid red; }');
+  }
+  style.textContent = styles.join('\n');
+  
   for (let i = 0; i < 100; i++) {
     let element;
     root.appendChild(element = document.createElement('div'));
     element.setAttribute('counter', `${'a'.repeat(1000)}${i}`);
   }
-  let styles = [];
-  for (let i = 0; i < 100; i++) {
-    styles.push('.active div[counter*="${i}"] { border: 1px solid red; }');
-    style.textContent = styles.join('\n');
-  }
+
   
   let results = [];
   
-  {
+  let run = (name, f) => {
+    console.time(name);
+    let start = performance.now();
+    f();
+    let end = performance.now();
+    console.timeEnd(name);
+    results.push(`${name}: ${(end - start)}ms`);
+  }
+  
+  run('Update & rebuild layout tree', () => {
     // This invalidates all style.
     document.documentElement.lang += 'z';
-    let start = performance.now();
     // This causes style to be updated, but not layout.
     // In a better system this would *only* update body, but today it does everything.
     getComputedStyle(document.body).color;
-    let end = performance.now();
-    results.push(`Update & rebuild layout tree: ${(end - start)}ms`);
-  }
+  });
   
-  {
+  run('Invalidate (off)', () => {
     root.classList.toggle('active');
-    let start = performance.now();
-    // This causes style to be updated, but not layout.
-    // In a better system this would *only* update body, but today it does everything.
     getComputedStyle(document.body).color;
-    let end = performance.now();
-    results.push(`Invalidate (off): ${(end - start)}ms`);
-  }
+  });
   
-  {
+  run('Invalidate (on)', () => {
     root.classList.toggle('active');
-    let start = performance.now();
-    // This causes style to be updated, but not layout.
-    // In a better system this would *only* update body, but today it does everything.
     getComputedStyle(document.body).color;
-    let end = performance.now();
-    results.push(`Invalidate (on): ${(end - start)}ms`);
-  }
+  });
   
   result.textContent = results.join('\n');
 
