@@ -55,7 +55,7 @@ onload = () => {
   result.textContent = `Update (with sharing) & rebuild layout tree: ${(end - start)}ms`;
   
   start = performance.now();
-  document.body.style.setProperty('font', 'serif');
+  document.body.style.setProperty('font-family', 'serif');
   getComputedStyle(document.body).color;
   end = performance.now();
   fontResult.textContent = `Update (with font inheritance): ${(end - start)}ms`;
