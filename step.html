@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<meta id="theme" name="theme-color"></meta>
+<style>
+#target {
+  visibility: hidden;
+}
+</style>
+<script>
+const frames = [
+  'black',
+  'magenta',
+  'white',
+  ];
+let i = 0;
+
+function loop() {
+  theme.content = frames[i++ % (frames.length + 1)];
+  setTimeout(loop, 200);
+}
+    
+loop();
+</script>
+
