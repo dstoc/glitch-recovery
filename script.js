@@ -1,3 +1,5 @@
+import {LitElement, html, css} from 'https://unpkg.com/@polymer/lit-element@latest/lit-element.js?module';
+
 const data = `
  a あ   i い   u う   e え   o お
 ka か  ki き  ku く  ke け  ko こ
@@ -18,4 +20,23 @@ wa わ                       o を
 
 const cards = data.match(/[^\s]+\s+[^\s]+/g).map(res => res.split(/\s+/));
 
-document.body.textContent = JSON.stringify(cards);
+// prompt, test, score
+
+class KanaFast extends LitElement {
+  static get styles() {
+    return [css`
+      :host {
+        display: block;
+        background: red;
+      }
+    `];
+  }
+  next() {
+    
+  }
+  render() {
+    return html`<pre>${data}`;
+  }
+}
+
+customElements.define('kana-fast', KanaFast);
