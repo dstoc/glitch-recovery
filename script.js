@@ -132,7 +132,7 @@ class KanaFast extends LitElement {
       totalScore += Math.min(10, score);
     }
     this.progress = (totalScore / (this.data.items.length * 10)) * 100;
-    this.progress -= this.progress % 0.01;
+    this.progress = this.progress.toFixed(2);
     this.item = enabled[n];
     this.failed = false;
     this.input = '';
