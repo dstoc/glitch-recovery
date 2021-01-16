@@ -22,15 +22,30 @@ pa ぱ  pi ぴ  pu ぷ  pe ぺ  po ぽ
 const cards = hiragana.match(/[^\s]+\s+[^\s]+/g).map(res => res.split(/\s+/));
 
 function initData() {
-  return cards.map(([ro, c]) => ({
-    prompt: c,
-    test: ro,
-    score: 0,
-  }));
+  const stored = JSON.parse(localStorage.getItem('data') || 'null');
+  if (Array.isArray(stored)) return {items: stored};
+  if (stored) return stored;
+  return {
+    items: cards.map(([ro, c]) => ({
+      prompt: c,
+      test: ro,
+      score: 0,
+    })),
+  };
+}
+
+function formatSeconds(durationSeconds) {
+  const seconds = durationSeconds % 60;
+  const totalMinutes = (durationSeconds - seconds) / 60;
+  const minutes = totalMinutes % 60;
+  const hours = minutes / 60 |0;
+  return [
+    
+  ]
 }
 
 class KanaFast extends LitElement {
-  data = JSON.parse(localStorage.getItem('data') || 'null') || initData();
+  data = initData();
   item = {};
   failed = false;
   input = '';
@@ -62,6 +77,11 @@ class KanaFast extends LitElement {
     onkeydown = e => this.keyDown(e);
   }
   keyDown(e) {
+    const duration = (e.timeStamp - (this.lastKeyTime || 0)) / 1000;
+    console.log(duration);
+    this.lastKeyTime = e.timeStamp;
+    this.data.duration = (this.data.duration || 0) + duration;
+    
     if (e.key.length != 1) return;   
     this.input += e.key;
     if (this.input.length && !this.item.test.startsWith(this.input)) {
@@ -83,10 +103,10 @@ class KanaFast extends LitElement {
     localStorage.setItem('data', JSON.stringify(this.data)); 
   }
   next() {
-    let enabled = this.data.filter(item => item.enabled);
+    let enabled = this.data.items.filter(item => item.enabled);
     const bad = enabled.filter(item => item.score < 2).length;
     if (bad <= 0) {
-      for (const item of this.data) {
+      for (const item of this.data.items) {
         if (!item.enabled) {
           item.enabled = true;
           return this.next();
@@ -103,6 +123,7 @@ class KanaFast extends LitElement {
   }
   render() {
     return html`
+      <div id=top>${this.data.duration|0}</div>
       <div id=prompt>${this.item.prompt}</div>
       <div id=test>${this.failed ? '❌ ' + this.item.test : ''}</div>
       <div id=input>${this.input}?</div>
