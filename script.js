@@ -80,7 +80,6 @@ class KanaFast extends LitElement {
   }
   keyDown(e) {
     const duration = (e.timeStamp - (this.lastKeyTime || 0)) / 1000;
-    console.log(duration);
     this.lastKeyTime = e.timeStamp;
     this.data.duration = (this.data.duration || 0) + duration;
     
@@ -90,9 +89,11 @@ class KanaFast extends LitElement {
       this.failed = true;
       this.input = '';
       this.animate({
-        transform: ['rotatez(0)', 'rotatez(720deg)'],
-      }, {duration: 600, easing: 'ease-in-out'});
-
+        transform: [
+          'rotatez(0)', 'rotatez(20deg)', 'rotatez(0)', 'rotatez(-20deg)', 'rotatez(0)',
+          'rotatez(0)', 'rotatez(20deg)', 'rotatez(0)', 'rotatez(-20deg)', 'rotatez(0)',
+        ],
+      }, {duration: 300, easing: 'ease-in-out'});
     }
     if (this.input == this.item.test) {
       if (!this.failed) {
