@@ -123,13 +123,13 @@ class KanaFast extends LitElement {
     enabled = enabled.sort((a, b) => b.score - a.score);
     let range = 0;
     for (const {score} of enabled) {
-      range += 1 / score;
+      range += 1 / Math.max(score, 1);
     }
     const choice = Math.random() * range;
     let target = 0;
     let newItem = null;
     for (const item of enabled) {
-      target += 1 / item.score;
+      target += 1 / Math.max(item.score, 1);
       if (choice <= target) {
         newItem = item;
         break;
