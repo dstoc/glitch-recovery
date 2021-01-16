@@ -34,6 +34,7 @@ class KanaFast extends LitElement {
   item = {};
   failed = false;
   input = '';
+  lastKeyTime = null;
   
   static get styles() {
     return [css`
@@ -61,11 +62,8 @@ class KanaFast extends LitElement {
     onkeydown = e => this.keyDown(e);
   }
   keyDown(e) {
-    if (e.key.length == 1) {
-      this.input += e.key;
-    } else if (e.key == 'Backspace') {
-      this.input = this.input.substr(0, this.input.length - 2);
-    }
+    if (e.key.length != 1) return;   
+    this.input += e.key;
     if (this.input.length && !this.item.test.startsWith(this.input)) {
       this.failed = true;
       this.input = '';
