@@ -127,6 +127,12 @@ class KanaFast extends LitElement {
       this.next();
       return;
     }
+    let totalScore = 0;
+    for (const {score} of this.data.items) {
+      totalScore += Math.min(10, score);
+    }
+    this.progress = (totalScore / (this.data.items.length * 10)) * 100;
+    this.progress -= this.progress % 0.01;
     this.item = enabled[n];
     this.failed = false;
     this.input = '';
@@ -140,7 +146,7 @@ class KanaFast extends LitElement {
   }
   render() {
     return html`
-      <div id=top>${formatSeconds(this.data.duration|0)}</div>
+      <div id=top>${formatSeconds(this.data.duration|0)} ${this.progress}%</div>
       <div id=prompt>${this.item.prompt}</div>
       <div id=test>${this.failed ? '❌ ' + this.item.test : ''}</div>
       <div id=input>${this.input}?</div>
