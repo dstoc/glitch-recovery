@@ -121,8 +121,22 @@ class KanaFast extends LitElement {
       }
     }
     enabled = enabled.sort((a, b) => b.score - a.score);
-    const n = Math.sqrt(Math.random() * enabled.length * enabled.length)|0;
-    const newItem = enabled[n];
+    let range = 0;
+    for (const {score} of enabled) {
+      range += 1 / score;
+    }
+    const choice = Math.random() * range;
+    let target = 0;
+    let newItem = null;
+    for (const item of enabled) {
+      target += 1 / item.score;
+      if (choice <= target) {
+        newItem = item;
+        break;
+      }
+    }
+    // const n = Math.sqrt(Math.random() * enabled.length * enabled.length)|0;
+    // const newItem = enabled[n];
     if (enabled.length > 1 && newItem.test == this.item.test) {
       this.next();
       return;
@@ -133,7 +147,7 @@ class KanaFast extends LitElement {
     }
     this.progress = (totalScore / (this.data.items.length * 10)) * 100;
     this.progress = this.progress.toFixed(2);
-    this.item = enabled[n];
+    this.item = newItem;
     this.failed = false;
     this.input = '';
     this.requestUpdate();
