@@ -3,20 +3,21 @@ import {LitElement, html, css} from 'https://unpkg.com/@polymer/lit-element@late
 const hiragana = `
  a あ   i い   u う   e え   o お
 ka か  ki き  ku く  ke け  ko こ
-ga が  gi ぎ  gu ぐ  ge げ  go ご
 sa さ shi し  su す  se せ  so そ
-za ざ  ji じ  zu ず  ze ぜ  zo ぞ
 ta た chi ち tsu つ  te て  to と
 da だ  di ぢ  du づ  de で  do ど
 na な  ni に  nu ぬ  ne ね  no の
 ha は  hi ひ  fu ふ  he へ  ho ほ
-ba ば  bi び  bu ぶ  be べ  bo ぼ
-pa ぱ  pi ぴ  pu ぷ  pe ぺ  po ぽ
 ma ま  mi み  mu む  me め  mo も
 ya や         yu ゆ        yo よ
 ra ら  ri り  ru る  re れ  ro ろ
 wa わ                       o を
- n ん`;
+ n ん
+ga が  gi ぎ  gu ぐ  ge げ  go ご
+za ざ  ji じ  zu ず  ze ぜ  zo ぞ
+ba ば  bi び  bu ぶ  be べ  bo ぼ
+pa ぱ  pi ぴ  pu ぷ  pe ぺ  po ぽ
+`;
 
 const cards = hiragana.match(/[^\s]+\s+[^\s]+/g).map(res => res.split(/\s+/));
 
@@ -73,7 +74,7 @@ class KanaFast extends LitElement {
       if (!this.failed) {
         this.item.score++;
       } else {
-        this.item.score = 0;
+        this.item.score = this.item.score/2 |0;
       }
       this.save();
       this.next();
@@ -84,13 +85,23 @@ class KanaFast extends LitElement {
     localStorage.setItem('data', JSON.stringify(this.data)); 
   }
   next() {
-    const enabled = data.filter(item => item.enabled);
-    this.data = this.data.sort((a, b) => b.score - a.score);
-    const n = Math.sqrt(Math.random() * this.data.length * this.data.length)|0;
-    this.item = this.data[n];
+    let enabled = this.data.filter(item => item.enabled);
+    const bad = enabled.filter(item => item.score < 2).length;
+    if (bad <= 0) {
+      for (const item of this.data) {
+        if (!item.enabled) {
+          item.enabled = true;
+          return this.next();
+        }
+      }
+    }
+    enabled = enabled.sort((a, b) => b.score - a.score);
+    const n = Math.sqrt(Math.random() * enabled.length * enabled.length)|0;
+    this.item = enabled[n];
     this.failed = false;
     this.input = '';
     this.requestUpdate();
+    this.animate({opacity: [0, 1]}, 800);
   }
   render() {
     return html`
