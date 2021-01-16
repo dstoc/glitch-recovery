@@ -38,7 +38,7 @@ function formatSeconds(durationSeconds) {
   const seconds = durationSeconds % 60;
   const totalMinutes = (durationSeconds - seconds) / 60;
   const minutes = totalMinutes % 60;
-  const hours = minutes / 60 |0;
+  const hours = totalMinutes / 60 |0;
   return [
     hours,
     ('0' + minutes).slice(-2),
