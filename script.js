@@ -39,7 +39,20 @@ class KanaFast extends LitElement {
   static get styles() {
     return [css`
       :host {
-        display: block;
+        display: grid;
+        font-size: 30px;
+        font-family: roboto;
+      }
+      #prompt {
+        font-size: 200px;
+        place-self: center;
+      }
+      #input {
+        place-self: center;
+      }
+      #test {
+        color: red;
+        place-self: center;
       }
     `];
   }
@@ -63,12 +76,18 @@ class KanaFast extends LitElement {
       } else {
         this.item.score = 0;
       }
+      this.save();
       this.next();
     }
     this.requestUpdate();
   }
+  save() {
+    
+  }
   next() {
-    this.item = this.data[Math.random() * this.data.length |0];
+    this.data = this.data.sort((a, b) => a.score - b.score);
+    const n = Math.sqrt(Math.random() * this.data.length * this.data.length)|0;
+    this.item = this.data[n];
     this.failed = false;
     this.input = '';
     this.requestUpdate();
@@ -76,13 +95,8 @@ class KanaFast extends LitElement {
   render() {
     return html`
       <div id=prompt>${this.item.prompt}</div>
-      <div id=test>${this.failed ? this.}
-      <div id=input>${this.input}</div>
-      
-      input: ${this.input}<br>
-      prompt: ${this.item.prompt}<br>
-      test: ${this.item.test}<br>
-      failed: ${this.failed}<br>
+      <div id=test>${this.failed ? '❌ ' + this.item.test : ''}</div>
+      <div id=input>${this.input}?</div>
     `;
   }
 }
