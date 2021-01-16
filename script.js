@@ -1,6 +1,6 @@
 import {LitElement, html, css} from 'https://unpkg.com/@polymer/lit-element@latest/lit-element.js?module';
 
-const data = `
+const hiragana = `
  a あ   i い   u う   e え   o お
 ka か  ki き  ku く  ke け  ko こ
 ga が  gi ぎ  gu ぐ  ge げ  go ご
@@ -18,11 +18,25 @@ ra ら  ri り  ru る  re れ  ro ろ
 wa わ                       o を
  n ん`;
 
-const cards = data.match(/[^\s]+\s+[^\s]+/g).map(res => res.split(/\s+/));
+const cards = hiragana.match(/[^\s]+\s+[^\s]+/g).map(res => res.split(/\s+/));
 
 // prompt, test, score
 
+function initData() {
+  return cards.map(([ro, c]) => ({
+    prompt: c,
+    test: ro,
+    score: 0,
+  }));
+}
+
 class KanaFast extends LitElement {
+  data = localStorage.getItem('data') || initData();
+  failed = false;
+  input = '';
+  prompt = '';
+  test = '';
+  
   static get styles() {
     return [css`
       :host {
@@ -31,11 +45,24 @@ class KanaFast extends LitElement {
       }
     `];
   }
+  constructor() {
+    super();
+    this.next();
+    onkeydown = e => console.log(e);
+  }
   next() {
-    
+    this.failed = false;
+    this.input = '';
+    this.prompt = this.data[0].prompt;
+    this.test = this.data[0].test;
   }
   render() {
-    return html`<pre>${data}`;
+    return html`
+      input: ${this.input}<br>
+      prompt: ${this.prompt}<br>
+      test: ${this.test}<br>
+      failed: ${this.failed}<br>
+    `;
   }
 }
 
