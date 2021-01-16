@@ -89,6 +89,10 @@ class KanaFast extends LitElement {
     if (this.input.length && !this.item.test.startsWith(this.input)) {
       this.failed = true;
       this.input = '';
+      this.animate({
+        transform: ['rotatez(0)', 'rotatez(720deg)'],
+      }, {duration: 600, easing: 'ease-in-out'});
+
     }
     if (this.input == this.item.test) {
       if (!this.failed) {
