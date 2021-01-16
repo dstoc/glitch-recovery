@@ -5,7 +5,6 @@ const hiragana = `
 ka か  ki き  ku く  ke け  ko こ
 sa さ shi し  su す  se せ  so そ
 ta た chi ち tsu つ  te て  to と
-da だ  di ぢ  du づ  de で  do ど
 na な  ni に  nu ぬ  ne ね  no の
 ha は  hi ひ  fu ふ  he へ  ho ほ
 ma ま  mi み  mu む  me め  mo も
@@ -15,6 +14,7 @@ wa わ                       o を
  n ん
 ga が  gi ぎ  gu ぐ  ge げ  go ご
 za ざ  ji じ  zu ず  ze ぜ  zo ぞ
+da だ  di ぢ  du づ  de で  do ど
 ba ば  bi び  bu ぶ  be べ  bo ぼ
 pa ぱ  pi ぴ  pu ぷ  pe ぺ  po ぽ
 `;
@@ -40,8 +40,10 @@ function formatSeconds(durationSeconds) {
   const minutes = totalMinutes % 60;
   const hours = minutes / 60 |0;
   return [
-    
-  ]
+    hours,
+    ('0' + minutes).slice(-2),
+    ('0' + seconds).slice(-2),
+  ].join(':');
 }
 
 class KanaFast extends LitElement {
@@ -115,15 +117,25 @@ class KanaFast extends LitElement {
     }
     enabled = enabled.sort((a, b) => b.score - a.score);
     const n = Math.sqrt(Math.random() * enabled.length * enabled.length)|0;
+    const newItem = enabled[n];
+    if (enabled.length > 1 && newItem.test == this.item.test) {
+      this.next();
+      return;
+    }
     this.item = enabled[n];
     this.failed = false;
     this.input = '';
     this.requestUpdate();
-    this.animate({opacity: [0, 1]}, 800);
+    this.animate({
+      opacity: [0, 1],
+    }, {duration: 600, easing: 'ease-in'});
+    this.animate({
+      transform: ['scale(0.9)', 'scale(1.05)', 'scale(1.0)']
+    }, {duration: 300, easing: 'ease-in'});
   }
   render() {
     return html`
-      <div id=top>${this.data.duration|0}</div>
+      <div id=top>${formatSeconds(this.data.duration|0)}</div>
       <div id=prompt>${this.item.prompt}</div>
       <div id=test>${this.failed ? '❌ ' + this.item.test : ''}</div>
       <div id=input>${this.input}?</div>
