@@ -32,35 +32,56 @@ function initData() {
 
 class KanaFast extends LitElement {
   data = localStorage.getItem('data') || initData();
+  item = {};
   failed = false;
   input = '';
-  prompt = '';
-  test = '';
   
   static get styles() {
     return [css`
       :host {
         display: block;
-        background: red;
       }
     `];
   }
   constructor() {
     super();
     this.next();
-    onkeydown = e => console.log(e);
+    onkeydown = e => this.keyDown(e);
+  }
+  keyDown(e) {
+    if (e.key.length == 1) {
+      this.input += e.key;
+    } else if (e.key == 'Backspace') {
+      this.input = this.input.substr(0, this.input.length - 2);
+    }
+    if (this.input.length && !this.item.test.startsWith(this.input)) {
+      this.failed = true;
+    }
+    if (this.input == this.item.test) {
+      if (!this.failed) {
+        this.item.score++;
+      } else {
+        this.item.score = 0;
+      }
+      this.next();
+    }
+    this.requestUpdate();
   }
   next() {
+    this.item = this.data[Math.random() * this.data.length |0];
     this.failed = false;
     this.input = '';
-    this.prompt = this.data[0].prompt;
-    this.test = this.data[0].test;
+    this.requestUpdate();
   }
   render() {
     return html`
+      <div id=prompt>${this.item.prompt}</div>
+      <div id=test>${this.failed ? this.}
+      <div id=input>${this.input}</div>
+      
       input: ${this.input}<br>
-      prompt: ${this.prompt}<br>
-      test: ${this.test}<br>
+      prompt: ${this.item.prompt}<br>
+      test: ${this.item.test}<br>
       failed: ${this.failed}<br>
     `;
   }
