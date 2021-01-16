@@ -20,8 +20,6 @@ wa わ                       o を
 
 const cards = hiragana.match(/[^\s]+\s+[^\s]+/g).map(res => res.split(/\s+/));
 
-// prompt, test, score
-
 function initData() {
   return cards.map(([ro, c]) => ({
     prompt: c,
@@ -31,7 +29,7 @@ function initData() {
 }
 
 class KanaFast extends LitElement {
-  data = localStorage.getItem('data') || initData();
+  data = JSON.parse(localStorage.getItem('data') || 'null') || initData();
   item = {};
   failed = false;
   input = '';
@@ -69,6 +67,7 @@ class KanaFast extends LitElement {
     }
     if (this.input.length && !this.item.test.startsWith(this.input)) {
       this.failed = true;
+      this.input = '';
     }
     if (this.input == this.item.test) {
       if (!this.failed) {
@@ -82,10 +81,11 @@ class KanaFast extends LitElement {
     this.requestUpdate();
   }
   save() {
-    
+    localStorage.setItem('data', JSON.stringify(this.data)); 
   }
   next() {
-    this.data = this.data.sort((a, b) => a.score - b.score);
+    const enabled = data.filter(item => item.enabled);
+    this.data = this.data.sort((a, b) => b.score - a.score);
     const n = Math.sqrt(Math.random() * this.data.length * this.data.length)|0;
     this.item = this.data[n];
     this.failed = false;
