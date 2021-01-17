@@ -19,6 +19,10 @@ ba ば  bi び  bu ぶ  be べ  bo ぼ
 pa ぱ  pi ぴ  pu ぷ  pe ぺ  po ぽ
 `;
 
+if (location.protocol != 'https:') {
+  location.protocol = 'https:';
+}
+
 const cards = hiragana.match(/[^\s]+\s+[^\s]+/g).map(res => res.split(/\s+/));
 
 function initData() {
