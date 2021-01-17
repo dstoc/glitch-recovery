@@ -81,7 +81,7 @@ class KanaFast extends LitElement {
   keyDown(e) {
     const duration = (e.timeStamp - (this.lastKeyTime || 0)) / 1000;
     this.lastKeyTime = e.timeStamp;
-    if (duration <= 30) {
+    if (duration <= 15) {
       this.data.duration = (this.data.duration || 0) + duration;
     }
     
