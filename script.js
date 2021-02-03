@@ -14,7 +14,7 @@ wa わ                       o を
  n ん
 ga が  gi ぎ  gu ぐ  ge げ  go ご
 za ざ  ji じ  zu ず  ze ぜ  zo ぞ
-da だ  di ぢ  du づ  de で  do ど
+da だ  ji ぢ  zu づ  de で  do ど
 ba ば  bi び  bu ぶ  be べ  bo ぼ
 pa ぱ  pi ぴ  pu ぷ  pe ぺ  po ぽ
 `;
