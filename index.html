@@ -1,14 +1,17 @@
 <!DOCTYPE html>
-<script>
-console.log(1);
-</script>
-<script type=module>
-  import "./b.js";
-console.log(2);
-</script>
-<script>
-console.log(3);
-</script>
-<script>
-document.write('hello');
-</script>
+<style>
+  html {
+    background: red;
+  }
+</style>
+
+<meta http-equiv="Content-Security-Policy" content="script-src 'sha256-ZWJdRffy1oYLZRHTlVWs9Biepe6tDM5zZIFdSq+LdUU=' 'unsafe-eval' 'strict-dynamic' https:">
+
+<script src="app_bin.js"></script>
+
+
+<!-- 
+<script>const script = document.createElement('script');
+script.src = 'app_bin.js';
+document.head.appendChild(script);</script>
+ -->
