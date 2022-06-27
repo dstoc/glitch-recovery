@@ -5,9 +5,11 @@
   }
 </style>
 
-<meta http-equiv="Content-Security-Policy" content="script-src 'sha256-ZWJdRffy1oYLZRHTlVWs9Biepe6tDM5zZIFdSq+LdUU=' 'unsafe-eval' 'strict-dynamic' https:">
+<!-- <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-ZWJdRffy1oYLZRHTlVWs9Biepe6tDM5zZIFdSq+LdUU=' 'unsafe-eval' 'strict-dynamic' https:">
+ -->
 
-<script src="app_bin.js"></script>
+  
+
 
 
 <!-- 
@@ -15,3 +17,13 @@
 script.src = 'app_bin.js';
 document.head.appendChild(script);</script>
  -->
+
+<!-- <script>
+document.documentElement.style.background = "green";
+</script> -->
+
+<script>
+document.write("<script src=app_bin.js><\/script>");
+</script>
+
+<!-- <script src="app_bin.js"></script> -->
