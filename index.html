@@ -5,7 +5,7 @@
   }
 </style>
 
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'wasm-unsafe-eval' 'strict-dynamic' https:">
+<meta http-equiv="Content-Security-Policy" content="script-src 'nonce-foo' 'unsafe-eval' 'strict-dynamic' https:">
 
 
 <!-- <script>const script = document.createElement('script');
@@ -21,5 +21,5 @@ document.documentElement.style.background = "green";
 document.write("<script src=app_bin.js><\/script>");
 </script> -->
 
-<script type=module src="app_bin.js">
+<script type=module nonce=foo src="app_bin.js">
 </script>
