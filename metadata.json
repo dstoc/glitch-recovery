@@ -1,0 +1,14 @@
+{
+  "slug": "shadow-feels",
+  "glitch_project_id": "e94312aa-f7f8-4037-a4bd-010f9839bb18",
+  "created_at_utc": "2017-10-03T01:38:54.534Z",
+  "app_type": "static",
+  "glitch_user_id": 382698,
+  "glitch_access_level": "30",
+  "description": "Static Glitch project with no specific description in the catalog.",
+  "archived_description": "A genial project that does faithful things",
+  "recovery": "metadata only",
+  "recovered_commit_count": "",
+  "branch": "https://github.com/dstoc/glitch-recovery/tree/shadow-feels",
+  "metadata_snapshot": "https://web.archive.org/web/20250630id_/https://api.glitch.com/v1/projects/?limit=1000&orderKey=createdAt&orderDirection=ASC&lastOrderValue=2017-10-01T17%3A29%3A31.419Z"
+}
