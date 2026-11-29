@@ -1,0 +1,14 @@
+{
+  "slug": "boiling-fold",
+  "glitch_project_id": "a6a224d3-c907-4fd7-92e6-03f7a28c60cc",
+  "created_at_utc": "2017-07-20T08:05:12.741Z",
+  "app_type": "static",
+  "glitch_user_id": 382698,
+  "glitch_access_level": "30",
+  "description": "Static Glitch project with no specific description in the catalog.",
+  "archived_description": "A bold project that does tropical things",
+  "recovery": "metadata only",
+  "recovered_commit_count": "",
+  "branch": "https://github.com/dstoc/glitch-recovery/tree/boiling-fold",
+  "metadata_snapshot": "https://web.archive.org/web/20250630id_/https://api.glitch.com/v1/projects/?limit=1000&orderKey=createdAt&orderDirection=ASC&lastOrderValue=2017-07-18T19%3A26%3A03.920Z"
+}
