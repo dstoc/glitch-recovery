@@ -1,0 +1,14 @@
+{
+  "slug": "volcano-shark",
+  "glitch_project_id": "9142fe03-397d-456c-852f-c02ebe34796a",
+  "created_at_utc": "2017-10-24T02:20:32.691Z",
+  "app_type": "static",
+  "glitch_user_id": 382698,
+  "glitch_access_level": "30",
+  "description": "Static Glitch project with no specific description in the catalog.",
+  "archived_description": "A genial project that does faithful things",
+  "recovery": "metadata only",
+  "recovered_commit_count": "",
+  "branch": "https://github.com/dstoc/glitch-recovery/tree/volcano-shark",
+  "metadata_snapshot": "https://web.archive.org/web/20250630id_/https://api.glitch.com/v1/projects/?limit=1000&orderKey=createdAt&orderDirection=ASC&lastOrderValue=2017-10-23T18%3A33%3A24.348Z"
+}
