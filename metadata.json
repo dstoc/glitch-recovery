@@ -1,0 +1,14 @@
+{
+  "slug": "real-paper",
+  "glitch_project_id": "533147d9-b409-47b0-bf54-cd60b712b278",
+  "created_at_utc": "2017-07-05T03:48:02.394Z",
+  "app_type": "static",
+  "glitch_user_id": 382698,
+  "glitch_access_level": "30",
+  "description": "The Glitch listing describes an A-Frame and WebVR starter for experiments.",
+  "archived_description": "A base project for starting new experiments in #aframevr #webvr",
+  "recovery": "metadata only",
+  "recovered_commit_count": "",
+  "branch": "https://github.com/dstoc/glitch-recovery/tree/real-paper",
+  "metadata_snapshot": "https://web.archive.org/web/20250630id_/https://api.glitch.com/v1/projects/?limit=1000&orderKey=createdAt&orderDirection=ASC&lastOrderValue=2017-07-03T16%3A22%3A49.584Z"
+}
