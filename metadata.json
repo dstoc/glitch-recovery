@@ -1,0 +1,14 @@
+{
+  "slug": "resonant-stock",
+  "glitch_project_id": "dc3e2f2b-5395-4608-a7ad-c6a66cd8516e",
+  "created_at_utc": "2019-02-06T21:11:11.691Z",
+  "app_type": "static",
+  "glitch_user_id": 382698,
+  "glitch_access_level": "30",
+  "description": "Static Glitch project with no specific description in the catalog.",
+  "archived_description": "Your very own basic web page, ready for you to customize.",
+  "recovery": "metadata only",
+  "recovered_commit_count": "",
+  "branch": "https://github.com/dstoc/glitch-recovery/tree/resonant-stock",
+  "metadata_snapshot": "https://web.archive.org/web/20250630id_/https://api.glitch.com/v1/projects/?limit=1000&orderKey=createdAt&orderDirection=ASC&lastOrderValue=2019-02-06T18%3A49%3A37.417Z"
+}
