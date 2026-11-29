@@ -1,0 +1,14 @@
+{
+  "slug": "steep-pony",
+  "glitch_project_id": "f55fabd8-287e-4b45-8dbb-09f5fcc09ee7",
+  "created_at_utc": "2018-08-22T01:15:11.388Z",
+  "app_type": "static",
+  "glitch_user_id": 382698,
+  "glitch_access_level": "30",
+  "description": "Static Glitch project with no specific description in the catalog.",
+  "archived_description": "Your very own basic web page, ready for you to customize.",
+  "recovery": "metadata only",
+  "recovered_commit_count": "",
+  "branch": "https://github.com/dstoc/glitch-recovery/tree/steep-pony",
+  "metadata_snapshot": "https://web.archive.org/web/20250630id_/https://api.glitch.com/v1/projects/?limit=1000&orderKey=createdAt&orderDirection=ASC&lastOrderValue=2018-08-21T20%3A19%3A28.400Z"
+}
