@@ -1,0 +1,14 @@
+{
+  "slug": "elfin-ink",
+  "glitch_project_id": "3763af1f-3457-4373-bddb-e54a42b684e6",
+  "created_at_utc": "2018-06-22T02:52:06.700Z",
+  "app_type": "",
+  "glitch_user_id": 382698,
+  "glitch_access_level": "30",
+  "description": "Glitch project with no specific description in the catalog.",
+  "archived_description": "Your very own basic web page, ready for you to customize.",
+  "recovery": "metadata only",
+  "recovered_commit_count": "",
+  "branch": "https://github.com/dstoc/glitch-recovery/tree/elfin-ink",
+  "metadata_snapshot": "https://web.archive.org/web/20250630id_/https://api.glitch.com/v1/projects/?limit=1000&orderKey=createdAt&orderDirection=ASC&lastOrderValue=2018-06-21T15%3A28%3A25.114Z"
+}
