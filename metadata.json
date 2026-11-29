@@ -1,0 +1,14 @@
+{
+  "slug": "abc-fast",
+  "glitch_project_id": "a5a67395-a539-4cd1-b95f-a8fa24327ad0",
+  "created_at_utc": "2023-03-25T00:09:14.392Z",
+  "app_type": "static",
+  "glitch_user_id": 382698,
+  "glitch_access_level": "30",
+  "description": "Static Glitch project with no specific description in the catalog.",
+  "archived_description": "Your very own basic web page, ready for you to customize.",
+  "recovery": "metadata only",
+  "recovered_commit_count": "",
+  "branch": "https://github.com/dstoc/glitch-recovery/tree/abc-fast",
+  "metadata_snapshot": "https://web.archive.org/web/20250630id_/https://api.glitch.com/v1/projects/?limit=1000&orderKey=createdAt&orderDirection=ASC&lastOrderValue=2023-03-24T19%3A53%3A40.928Z"
+}
