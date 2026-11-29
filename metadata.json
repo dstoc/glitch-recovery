@@ -1,0 +1,14 @@
+{
+  "slug": "hhkb",
+  "glitch_project_id": "2b3285c5-ae8d-48b4-8f87-b31cdb5c9334",
+  "created_at_utc": "2017-07-07T02:09:28.701Z",
+  "app_type": "static",
+  "glitch_user_id": 382698,
+  "glitch_access_level": "30",
+  "description": "Static Glitch project with no specific description in the catalog.",
+  "archived_description": "A humane project that does moral things",
+  "recovery": "metadata only",
+  "recovered_commit_count": "",
+  "branch": "https://github.com/dstoc/glitch-recovery/tree/hhkb",
+  "metadata_snapshot": "https://web.archive.org/web/20250630id_/https://api.glitch.com/v1/projects/?limit=1000&orderKey=createdAt&orderDirection=ASC&lastOrderValue=2017-07-05T20%3A49%3A03.631Z"
+}
