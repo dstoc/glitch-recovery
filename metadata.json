@@ -1,0 +1,14 @@
+{
+  "slug": "elfin-hammer",
+  "glitch_project_id": "716c6be2-71d5-4407-8cc1-49d5c4aff283",
+  "created_at_utc": "2018-06-26T23:54:32.193Z",
+  "app_type": "",
+  "glitch_user_id": 382698,
+  "glitch_access_level": "30",
+  "description": "Minimal service worker experiment, per the Glitch listing.",
+  "archived_description": "trival service worker",
+  "recovery": "metadata only",
+  "recovered_commit_count": "",
+  "branch": "https://github.com/dstoc/glitch-recovery/tree/elfin-hammer",
+  "metadata_snapshot": "https://web.archive.org/web/20250630id_/https://api.glitch.com/v1/projects/?limit=1000&orderKey=createdAt&orderDirection=ASC&lastOrderValue=2018-06-26T21%3A05%3A27.573Z"
+}
