@@ -1,0 +1,14 @@
+{
+  "slug": "calico-rotate",
+  "glitch_project_id": "d428088f-bd88-4b58-8d59-f6024d07af51",
+  "created_at_utc": "2017-07-31T02:35:50.461Z",
+  "app_type": "static",
+  "glitch_user_id": 382698,
+  "glitch_access_level": "30",
+  "description": "Static Glitch project with no specific description in the catalog.",
+  "archived_description": "A brave project that does sober things",
+  "recovery": "metadata only",
+  "recovered_commit_count": "",
+  "branch": "https://github.com/dstoc/glitch-recovery/tree/calico-rotate",
+  "metadata_snapshot": "https://web.archive.org/web/20250630id_/https://api.glitch.com/v1/projects/?limit=1000&orderKey=createdAt&orderDirection=ASC&lastOrderValue=2017-07-30T20%3A18%3A25.450Z"
+}
