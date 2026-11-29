@@ -1,0 +1,14 @@
+{
+  "slug": "clear-veil",
+  "glitch_project_id": "0d99b678-b3b1-4818-802b-1a53bf43d9d6",
+  "created_at_utc": "2017-07-11T09:04:07.745Z",
+  "app_type": "static",
+  "glitch_user_id": 382698,
+  "glitch_access_level": "30",
+  "description": "Listed on Glitch as “A game or something.”",
+  "archived_description": "A game or something",
+  "recovery": "metadata only",
+  "recovered_commit_count": "",
+  "branch": "https://github.com/dstoc/glitch-recovery/tree/clear-veil",
+  "metadata_snapshot": "https://web.archive.org/web/20250630id_/https://api.glitch.com/v1/projects/?limit=1000&orderKey=createdAt&orderDirection=ASC&lastOrderValue=2017-07-10T15%3A28%3A09.901Z"
+}
