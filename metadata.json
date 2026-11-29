@@ -1,0 +1,14 @@
+{
+  "slug": "almond-lion",
+  "glitch_project_id": "a56c39de-2be5-4f2b-8367-83162c9a3b74",
+  "created_at_utc": "2018-06-22T02:05:29.927Z",
+  "app_type": "static",
+  "glitch_user_id": 382698,
+  "glitch_access_level": "30",
+  "description": "Static Glitch project with no specific description in the catalog.",
+  "archived_description": "Your very own basic web page, ready for you to customize.",
+  "recovery": "metadata only",
+  "recovered_commit_count": "",
+  "branch": "https://github.com/dstoc/glitch-recovery/tree/almond-lion",
+  "metadata_snapshot": "https://web.archive.org/web/20250630id_/https://api.glitch.com/v1/projects/?limit=1000&orderKey=createdAt&orderDirection=ASC&lastOrderValue=2018-06-21T15%3A28%3A25.114Z"
+}
