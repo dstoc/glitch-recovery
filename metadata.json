@@ -1,0 +1,14 @@
+{
+  "slug": "brook-square",
+  "glitch_project_id": "d7bf5e8c-c2b5-4c42-b8e4-3673676b6d86",
+  "created_at_utc": "2017-07-07T02:04:51.282Z",
+  "app_type": "node",
+  "glitch_user_id": 382698,
+  "glitch_access_level": "30",
+  "description": "Node.js Glitch project with no specific description in the catalog.",
+  "archived_description": "A fervent project that does whimsical things",
+  "recovery": "metadata only",
+  "recovered_commit_count": "",
+  "branch": "https://github.com/dstoc/glitch-recovery/tree/brook-square",
+  "metadata_snapshot": "https://web.archive.org/web/20250630id_/https://api.glitch.com/v1/projects/?limit=1000&orderKey=createdAt&orderDirection=ASC&lastOrderValue=2017-07-05T20%3A49%3A03.631Z"
+}
