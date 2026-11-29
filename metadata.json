@@ -1,0 +1,14 @@
+{
+  "slug": "accidental-radar",
+  "glitch_project_id": "4a49b7e2-9511-4a4c-be8e-5cf42e387da5",
+  "created_at_utc": "2018-06-01T10:58:21.631Z",
+  "app_type": "",
+  "glitch_user_id": 382698,
+  "glitch_access_level": "30",
+  "description": "Worker experiment listed on Glitch as “worker + bc.”",
+  "archived_description": "worker + bc",
+  "recovery": "metadata only",
+  "recovered_commit_count": "",
+  "branch": "https://github.com/dstoc/glitch-recovery/tree/accidental-radar",
+  "metadata_snapshot": "https://web.archive.org/web/20250630id_/https://api.glitch.com/v1/projects/?limit=1000&orderKey=createdAt&orderDirection=ASC&lastOrderValue=2018-05-31T13%3A58%3A09.526Z"
+}
