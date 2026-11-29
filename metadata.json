@@ -1,0 +1,14 @@
+{
+  "slug": "river-separated",
+  "glitch_project_id": "37c9184e-e27a-446f-bb55-61ef6baa32ca",
+  "created_at_utc": "2018-09-25T05:40:27.989Z",
+  "app_type": "",
+  "glitch_user_id": 382698,
+  "glitch_access_level": "30",
+  "description": "OffscreenCanvas experiment, per the Glitch listing.",
+  "archived_description": "offscreen canvas",
+  "recovery": "metadata only",
+  "recovered_commit_count": "",
+  "branch": "https://github.com/dstoc/glitch-recovery/tree/river-separated",
+  "metadata_snapshot": "https://web.archive.org/web/20250630id_/https://api.glitch.com/v1/projects/?limit=1000&orderKey=createdAt&orderDirection=ASC&lastOrderValue=2018-09-24T21%3A25%3A13.677Z"
+}
