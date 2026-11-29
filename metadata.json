@@ -1,0 +1,14 @@
+{
+  "slug": "cala",
+  "glitch_project_id": "ca803c79-c6e7-47e7-a1ed-fe6ededd41b8",
+  "created_at_utc": "2018-10-24T01:38:07.331Z",
+  "app_type": "static",
+  "glitch_user_id": 382698,
+  "glitch_access_level": "30",
+  "description": "Canvas latency test, per the Glitch listing.",
+  "archived_description": "canvas-latency",
+  "recovery": "metadata only",
+  "recovered_commit_count": "",
+  "branch": "https://github.com/dstoc/glitch-recovery/tree/cala",
+  "metadata_snapshot": "https://web.archive.org/web/20250630id_/https://api.glitch.com/v1/projects/?limit=1000&orderKey=createdAt&orderDirection=ASC&lastOrderValue=2018-10-23T15%3A49%3A07.443Z"
+}
